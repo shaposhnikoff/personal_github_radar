@@ -2,17 +2,15 @@
 
 ```mermaid
 flowchart TD
-  Start[Schedule or manual run] --> Mode{Run mode}
-  Mode -->|Pages only| Build[Build GitHub Pages]
-  Mode -->|Publish| Existing{Both archive files exist}
-  Existing -->|Yes| Build
-  Existing -->|No| Discover[Verify public GitHub sources]
-  Mode -->|Preview| Discover
+  Start[Schedule, manual run or website push] --> Discover[Verify public GitHub sources]
   Discover --> Draft[Generate and validate the DeepSeek draft]
   Draft --> Artifact[Upload article and evidence]
-  Artifact --> Publish{Publish mode}
-  Publish -->|No| Review[Preview in GitHub Actions]
-  Publish -->|Yes| Save[Check current main and commit the pair]
+  Artifact --> Saved{This run already has a version}
+  Saved -->|Yes| Build[Build GitHub Pages from main]
+  Saved -->|No| Legacy{Existing article predates versions}
+  Legacy -->|Yes| Preserve[Archive original article and data as v1]
+  Legacy -->|No| Save[Commit next version and update the daily page]
+  Preserve --> Save
   Save --> Build
-  Build --> Site[Deploy the index and dated articles]
+  Build --> Site[Deploy the index, daily pages and all published versions]
 ```

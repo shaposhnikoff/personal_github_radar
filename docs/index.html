@@ -9,7 +9,7 @@ layout: base
 {% assign latest = site.posts.first %}
 {% if latest %}
   <section class="latest" aria-labelledby="latest-title">
-    <p class="section-label">Последний выпуск</p>
+    <p class="section-label">Последний выпуск{% if latest.issue_version %} · v{{ latest.issue_version }}{% endif %}</p>
     <h2 id="latest-title">
       <a href="{{ latest.url | relative_url }}"><time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%d.%m.%Y' }}</time></a>
     </h2>

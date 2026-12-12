@@ -101,19 +101,21 @@ def parse_trending(page: str, url: str, period: str, captured: str) -> dict:
 
 
 def prior_signals(archive: Path, today: date) -> dict[str, set[str]]:
-    """Read signal links from the previous fourteen dated files in both archive formats."""
+    """Read signal links from every archived revision in the last fourteen days."""
     seen: dict[str, set[str]] = {}
     for offset in range(1, 15):
-        path = archive / f"{today - timedelta(days=offset)}.json"
-        if not path.is_file():
-            continue
-        for edition in json.loads(path.read_text(encoding="utf-8"))["editions"]:
-            for project in edition["projects"]:
-                repo = project["repository"].lower()
-                links = seen.setdefault(repo, set())
-                links.update(source["url"] for source in project["sources"])
-                signal = project.get("verified_signal", {})
-                links.update(signal[key] for key in ("url", "date") if key in signal)
+        day = today - timedelta(days=offset)
+        paths = list((archive / str(day)).glob("v*.json")) or [archive / f"{day}.json"]
+        for path in paths:
+            if not path.is_file():
+                continue
+            for edition in json.loads(path.read_text(encoding="utf-8"))["editions"]:
+                for project in edition["projects"]:
+                    repo = project["repository"].lower()
+                    links = seen.setdefault(repo, set())
+                    links.update(source["url"] for source in project["sources"])
+                    signal = project.get("verified_signal", {})
+                    links.update(signal[key] for key in ("url", "date") if key in signal)
     return seen
 
 

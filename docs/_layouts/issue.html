@@ -1,15 +1,27 @@
 ---
 layout: base
 ---
+{% assign issue_date = page.issue_day | default: page.date | date: '%Y-%m-%d' %}
+{% assign versions = site.pages | where: 'issue_day', issue_date | sort: 'issue_version' | reverse %}
+{% capture daily_url %}/issues/{{ issue_date }}/{% endcapture %}
+{% capture evidence_url %}/evidence/{{ issue_date }}{% if page.issue_version %}/v{{ page.issue_version }}{% endif %}.json{% endcapture %}
 <article class="issue">
   <header class="issue-header">
     <a class="back" href="{{ '/' | relative_url }}">← Все выпуски</a>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.issue_version %}<p class="section-label">Версия v{{ page.issue_version }}</p>{% endif %}
   </header>
   {{ content }}
-  {% assign issue_date = page.date | date: '%Y-%m-%d' %}
   <footer class="issue-footer">
-    <a href="https://github.com/shaposhnikoff/personal_github_radar/blob/main/evidence/{{ issue_date }}.json">Данные и источники выпуска</a>
+    <a href="https://github.com/shaposhnikoff/personal_github_radar/blob/main{{ evidence_url }}">Данные и источники выпуска</a>
+    {% if versions.size > 0 %}
+      <nav aria-label="Версии выпуска" class="issue-neighbors">
+        {% if page.url != daily_url %}<a href="{{ daily_url | relative_url }}">Последняя версия</a>{% endif %}
+        {% for version in versions %}
+          <a href="{{ version.url | relative_url }}"{% if version.url == page.url %} aria-current="page"{% endif %}>v{{ version.issue_version }}</a>
+        {% endfor %}
+      </nav>
+    {% endif %}
     <nav aria-label="Соседние выпуски" class="issue-neighbors">
       {% if page.previous %}
         <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.date | date: '%d.%m.%Y' }}</a>
