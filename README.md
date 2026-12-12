@@ -1,6 +1,6 @@
 # GitHub Radar
 
-[Читать выпуски на GitHub Pages](https://shaposhnikoff.github.io/personal_github_radar/)
+[Читать выпуски GitHub Radar](https://github-radar.shaposhnikoff.dev/)
 
 Ежедневная сводка о DevOps, платформенной инженерии и AI Infrastructure. Даты выпусков указаны по часовому поясу Europe/Kyiv.
 
