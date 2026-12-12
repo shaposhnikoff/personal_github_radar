@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-12T14:53:53.415Z",
+      "context": "Срез за 24 часа к 09:09 по Киеву. В Prometheus 3.17 стоит проверить правила обнаружения Kubernetes-сервисов, а в Betterleaks — новую маскировку секретов в потоковых логах.",
+      "projects": [
+        {
+          "repository": "prometheus/prometheus",
+          "category": "Observability",
+          "summary": "Собирает метрики, обнаруживает цели мониторинга и вычисляет правила оповещений.",
+          "signal": "11 декабря вышел стабильный `v3.17.0` после `rc.1` из выпуска за 9 декабря. В Kubernetes discovery новая метка `__meta_kubernetes_service_loadbalancer_ips` берёт все IP из статуса `LoadBalancer`. Прежняя метка снова читает только `spec.loadBalancerIP` и объявлена устаревшей.",
+          "use_case": "Проверить правила `relabel_configs`, если blackbox-мониторинг использует адреса сервисов с несколькими IP.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/prometheus/prometheus"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
+            }
+          ]
+        },
+        {
+          "repository": "betterleaks/betterleaks",
+          "category": "CI/CD и секреты",
+          "summary": "Ищет секреты в файлах, Git-истории и контейнерных образах.",
+          "signal": "12 декабря по Киеву в `main` добавили построчную маскировку секретов в потоках для Python и Node.js и рабочие примеры SDK. В дневном Trending по Go — **+20 звёзд за день**.",
+          "use_case": "Маскировать тестовые секреты в потоке CI-логов до записи в хранилище.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/betterleaks/betterleaks"
+            },
+            {
+              "label": "Изменение SDK",
+              "url": "https://github.com/betterleaks/betterleaks/pull/627"
+            },
+            {
+              "label": "Примеры",
+              "url": "https://github.com/betterleaks/betterleaks/pull/628"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "ai-dynamo/dynamo",
+          "category": "Распределённый inference",
+          "summary": "Распределяет запросы и управляет воркерами vLLM, SGLang и TensorRT-LLM.",
+          "signal": "12 декабря в `main` добавили запуск функций из `--warmups` при старте SGLang-воркера в совмещённом режиме. Раньше Dynamo пропускал такой прогрев, и первые рабочие запросы могли ждать компиляции.",
+          "use_case": "Сравнить задержку первого запроса после перезапуска GPU-воркера с настроенным прогревом и без него.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ai-dynamo/dynamo"
+            },
+            {
+              "label": "Влитый PR #20678",
+              "url": "https://github.com/ai-dynamo/dynamo/pull/20678"
+            }
+          ]
+        },
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "category": "MCP и безопасность",
+          "summary": "Показывает возможности MCP-сервера и позволяет проверять его инструменты вручную или из CI.",
+          "signal": "В `2.19.0` от 11 декабря хост стал проверять, какие инструменты доступны MCP Apps, а сброс OAuth-состояния с включённым отзывом токенов теперь работает и при автоматически обнаруженных настройках сервера авторизации. Это новые исправления после `2.18.0` из выпуска за 5 декабря.",
+          "use_case": "Обновить общий стенд проверки внутренних MCP Apps перед тестированием видимости инструментов и отзыва токенов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/modelcontextprotocol/inspector"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.19.0"
+            }
+          ]
+        },
+        {
+          "repository": "siderolabs/talos",
+          "category": "Kubernetes и PKI",
+          "summary": "Предоставляет Linux-дистрибутив для узлов Kubernetes с управлением через API.",
+          "signal": "На срезе 12 декабря в дневном Trending по Go — **+11 звёзд за день**. В `v1.15.0-rc.0` от 9 декабря новые CA по умолчанию используют ECDSA P-384. Для CA Talos API можно отдельно включить ML-DSA. Существующие кластеры сохраняют свои CA.",
+          "use_case": "В архитектурном стенде проверить совместимость `talosctl` и размер конфигурации узла при загрузке в облаке.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/siderolabs/talos"
+            },
+            {
+              "label": "Предрелиз",
+              "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-rc.0"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "weave-os/router",
+          "category": "LLM-маршрутизация и FinOps",
+          "summary": "Выбирает модель для каждого запроса к API в формате OpenAI, Anthropic или Gemini.",
+          "signal": "На срезе 12 декабря в общем дневном Trending — **+33 звезды за день**.",
+          "use_case": "На фиксированном наборе простых и сложных запросов сравнить стоимость и качество автоматической маршрутизации с одной выбранной моделью.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/weave-os/router"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "langbot-app/LangBot",
+          "category": "Ассистенты в Telegram и Slack",
+          "summary": "Подключает языковые модели, базы знаний и плагины к ботам в мессенджерах.",
+          "signal": "На срезе 12 декабря в дневном Trending — **+1 556 звёзд за день**. В `v4.12.1` от 8 декабря журнал запусков начал показывать вебхуки плагинов и ответы на команды.",
+          "use_case": "На тестовом Telegram-боте проверить по журналу, дошёл ли алерт до чата и какой статус вернул обработчик.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/langbot-app/LangBot"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.1"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**Betterleaks, 15–20 минут.** Запусти пример `redact_lines` на синтетическом CI-логе, где один тестовый секрет разбит между двумя входными фрагментами. Результат — значение замаскировано, обычный текст и переводы строк сохранены. [Примеры Python и Node.js](https://github.com/betterleaks/betterleaks/tree/main/examples#python-and-nodejs)",
+        "**Prometheus, 15–25 минут при наличии тестового кластера.** На `v3.17.0` открой **Service Discovery** для задания с `role: service`. Выбери `LoadBalancer`, у которого заполнен `status.loadBalancer.ingress`, и сверь его IP с `__meta_kubernetes_service_loadbalancer_ips`. Результат — видно, какие адреса получат правила relabeling после обновления. [Документация Kubernetes discovery](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config)"
+      ]
+    },
+    {
+      "published_at": "2026-12-12T17:58:57.286Z",
+      "context": "Вечернее дополнение, срез на 19:56 по Киеву. **Фокус выпуска — как обновлять инженерных агентов и сохранять рабочий контекст.** Три находки по фокусу и две для homelab.",
+      "projects": [
+        {
+          "repository": "kagent-dev/kagent",
+          "category": "Сессии агентов в Kubernetes",
+          "summary": "Запускает агентов в Kubernetes и управляет их конфигурацией, инструментами и сессиями.",
+          "signal": "В `v1.1.0-beta1` от 11 декабря появилась команда `kagent session upgrade`. Она переводит сессию на новую успешную ревизию агента, сохраняя переписку и рабочую область. Сессию можно обновить между ходами.",
+          "use_case": "Обновить инструкции агента на стенде, пока он ведёт многошаговое расследование CI-сбоя, и продолжить ту же сессию.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/kagent-dev/kagent"
+            },
+            {
+              "label": "Предрелиз",
+              "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.1.0-beta1"
+            },
+            {
+              "label": "Поведение при обновлении",
+              "url": "https://github.com/kagent-dev/kagent/pull/3887"
+            }
+          ]
+        },
+        {
+          "repository": "agent-substrate/substrate",
+          "category": "Изоляция агентов",
+          "summary": "Запускает агентские процессы в изолированных средах на Kubernetes и поддерживает их приостановку и возобновление.",
+          "signal": "В `v1.1.0-rc.3` от 11 декабря обновили gVisor по умолчанию до `20261207.3`. При переходе на новую конфигурацию агенты, приостановленные на gVisor `v6` или `v7`, сохраняют файлы, но возобновляются без прежнего содержимого оперативной памяти.",
+          "use_case": "Проверить, что агент может продолжить задачу по сохранённым файлам после обновления песочницы.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/agent-substrate/substrate"
+            },
+            {
+              "label": "Предрелиз и порядок обновления",
+              "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3"
+            }
+          ]
+        },
+        {
+          "repository": "mksglu/context-mode",
+          "category": "Поиск по выводу инструментов",
+          "summary": "Индексирует длинный вывод инструментов локально и возвращает агенту нужные фрагменты.",
+          "signal": "В `v2.2.15` от 12 декабря исправили поиск по идентификатору источника. Теперь он ограничивает результаты одной конкретной записью, даже когда у нескольких записей одинаковая метка. В выпуске за 11 декабря речь шла об исправлениях диагностики в `v2.2.12`.",
+          "use_case": "Сравнивать два запуска CI без смешивания совпадений из старого и нового логов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/mksglu/context-mode"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.15"
+            },
+            {
+              "label": "Изменение и тесты",
+              "url": "https://github.com/mksglu/context-mode/compare/v2.2.14...v2.2.15"
+            }
+          ]
+        },
+        {
+          "repository": "pocket-id/pocket-id",
+          "category": "OIDC и homelab",
+          "summary": "Даёт локальным приложениям вход по passkey через OIDC.",
+          "signal": "В дневном GitHub Trending по Go на срезе 12 декабря — **+83 звезды за день**. В `v3.0.0` от 10 декабря добавили официальный Terraform-провайдер и режим высокой доступности на PostgreSQL.",
+          "use_case": "Описать OIDC-клиенты домашних сервисов в Terraform и видеть изменения конфигурации в плане.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/pocket-id/pocket-id"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Релиз и миграция",
+              "url": "https://github.com/pocket-id/pocket-id/releases/tag/v3.0.0"
+            }
+          ]
+        },
+        {
+          "repository": "garethgeorge/backrest",
+          "category": "Резервное копирование",
+          "summary": "Даёт веб-интерфейс для настройки бэкапов restic и восстановления из снимков.",
+          "signal": "В дневном GitHub Trending по Go на срезе 12 декабря — **+9 звёзд за день**. Ветка `1.15` добавила обнаружение томов Docker и Compose, а патч `v1.15.1` от 11 декабря исправил падение при запуске с некоторыми cron-расписаниями.",
+          "use_case": "Настроить отдельный план резервного копирования данных одного Compose-сервиса и проверить восстановление в пустой каталог.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/garethgeorge/backrest"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/garethgeorge/backrest/releases/tag/v1.15.1"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**Context Mode, 15 минут.** Возьми два коротких тестовых CI-лога с одной меткой и разными значениями `RUN_ID`. Проиндексируй их и найди `RUN_ID`, указав в `ctx_search` идентификатор второго источника. **Успех:** поиск возвращает значение только из второго лога. [Тесты фильтрации](https://github.com/mksglu/context-mode/compare/v2.2.14...v2.2.15)",
+        "**Backrest, 20–30 минут.** Возьми каталог с двумя тестовыми файлами и пустой локальный репозиторий. Запусти бэкап вручную, затем восстанови снимок в другой каталог. **Успех:** оба файла на месте, их контрольные суммы совпадают с исходными. [Документация Backrest](https://garethgeorge.github.io/backrest/)"
+      ]
+    }
+  ],
+  "version": 1
+}

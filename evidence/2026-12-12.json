@@ -2,18 +2,46 @@
   "schema_version": 1,
   "date": "2026-12-12",
   "timezone": "Europe/Kyiv",
-  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
   "editions": [
     {
-      "published_at": "2026-12-12T14:53:53.415Z",
-      "context": "Срез за 24 часа к 09:09 по Киеву. В Prometheus 3.17 стоит проверить правила обнаружения Kubernetes-сервисов, а в Betterleaks — новую маскировку секретов в потоковых логах.",
+      "observed_at": "2026-12-12T19:15:02+00:00",
+      "window_start": "2026-12-11T19:15:02+00:00",
+      "model": "deepseek-flash",
+      "focus": "Observability без догадок: как новые опции метрик и API поиска меняют повседневную настройку сбора и запросов",
+      "focus_repositories": [
+        "prometheus/prometheus",
+        "zitadel/zitadel"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-05"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending?since=weekly",
+        "https://github.com/trending/go?since=daily"
+      ],
+      "candidate_count": 67,
+      "verified_count": 45,
+      "limitations": [],
       "projects": [
         {
           "repository": "prometheus/prometheus",
           "category": "Observability",
-          "summary": "Собирает метрики, обнаруживает цели мониторинга и вычисляет правила оповещений.",
-          "signal": "11 декабря вышел стабильный `v3.17.0` после `rc.1` из выпуска за 9 декабря. В Kubernetes discovery новая метка `__meta_kubernetes_service_loadbalancer_ips` берёт все IP из статуса `LoadBalancer`. Прежняя метка снова читает только `spec.loadBalancerIP` и объявлена устаревшей.",
-          "use_case": "Проверить правила `relabel_configs`, если blackbox-мониторинг использует адреса сервисов с несколькими IP.",
+          "summary": "Система мониторинга и TSDB: сбор метрик по pull-модели, PromQL, правила и алерты.",
+          "change": "Добавлены API-эндпоинты поиска с параметром search_expr (AND, OR, NOT) и флаг metadata-default-time-range для применения диапазона по умолчанию.",
+          "use_case": "Ограничить выдачу метаданных серий по времени и шаблонам имен через новые параметры API, чтобы ускорить автодополнение в дашбордах",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+            "date": "2026-12-11T09:08:54Z",
+            "version": "v3.17.0",
+            "prerelease": false,
+            "notes": "### TL;DR\n### CHANGELOG\n- [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). #20156\n- [SECURITY] Dependencies: Bump `golang.org/x/net` to v0.62.0 (CVE-2026-78661 / GO-2026-6860, CVE-2026-97045 / GO-2026-6866). #20211\n- [SECURITY] UI: Fix open redirect in the `/graph` compatibility redirect, where `..` segments in the query string were resolved into the redirect target. #20055\n- [CHANGE] Kubernetes SD: `__meta_kubernetes_service_loadbalancer_ip` is again populated only from `spec.loadBalancerIP`, reverting the change from 3.15. It is deprecated in favor of `__meta_kubernetes_service_loadbalancer_ips` and will be removed in Prometheus 4.0. #20411\n- [CHANGE] OTLP: Deprecate the `otlp-deltatocumulative` feature flag in favor of `otlp-native-delta-ingestion`. #19950\n- [CHANGE] PromQL: Reject an empty data label selector in the experimental `info` function. Write `info(v)` instead of `info(v, {})`. #19820\n- [CHANGE] Relabel: Validate static `replacement` values for `target_label: __type__` against known OpenMetrics metric types. #20101\n- [CHANGE] Rules: Strip reserved `__type__` and `__unit__` schema labels from `Alert.Labels`, `ALERTS`, and `ALERTS_FOR_STATE`, including when explicitly set in alerting rule or group `labels`. #20407\n- [FEATURE] API: Add `metadata-default-time-range` feature flag. With it, the series, label names, label values and search endpoints apply a default time range when `start` or `end` is omitted, and return a warning. #20308\n- [FEATURE] API: Add a `search_expr` parameter with `AND`, `OR` and `NOT` to the experimental search endpoints. #20460\n- [FEATURE] AWS SD: Add MQ role (`mq`) for discovering Amazon MQ brokers. #19750\n- [FEATURE] Azure SD: Add `__meta_azure_machine_state` label with the VM power state. It is fetched with one additional subscription-wide request per refresh. #17851\n- [FEATURE] Kubernetes SD: Add `__meta_kubernetes_service_l",
+            "within_24_hours": false
+          },
+          "stars_total": 68410,
+          "license": "Apache-2.0",
           "sources": [
             {
               "label": "Репозиторий",
@@ -23,242 +51,137 @@
               "label": "Релиз",
               "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
             }
-          ]
+          ],
+          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. Добавлены API-эндпоинты поиска с параметром search_expr (AND, OR, NOT) и флаг metadata-default-time-range для применения диапазона по умолчанию."
         },
         {
-          "repository": "betterleaks/betterleaks",
-          "category": "CI/CD и секреты",
-          "summary": "Ищет секреты в файлах, Git-истории и контейнерных образах.",
-          "signal": "12 декабря по Киеву в `main` добавили построчную маскировку секретов в потоках для Python и Node.js и рабочие примеры SDK. В дневном Trending по Go — **+20 звёзд за день**.",
-          "use_case": "Маскировать тестовые секреты в потоке CI-логов до записи в хранилище.",
+          "repository": "zitadel/zitadel",
+          "category": "Identity/Observability",
+          "summary": "Платформа идентичности и доступа с SSO, MFA, passkeys, OIDC, SAML и мультитенантностью.",
+          "change": "Телеметрия позволяет отключать отдельные метрические инструменты через конфигурацию, а HTTP-метрики сервера сохраняют метод и статус.",
+          "use_case": "Снизить объём и стоимость метрик в self-hosted IAM, отключив лишние инструменты и сохранив разбивку по методу и коду ответа",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0",
+            "date": "2026-12-09T10:30:51Z",
+            "version": "v4.22.0",
+            "prerelease": false,
+            "notes": "# [4.22.0](https://github.com/zitadel/zitadel/compare/v4.21.0...v4.22.0) (2026-12-09)\n### Bug Fixes\n* **authz:** only remove the removed permission from the fields table ([#13084](https://github.com/zitadel/zitadel/issues/13084)) ([8e64d3d](https://github.com/zitadel/zitadel/commit/8e64d3d68f7e23e583c99d2a5e4e41fd7501e476)), closes [#13083](https://github.com/zitadel/zitadel/issues/13083)\n* **telemetry:** keep method and status on HTTP server metrics ([#13254](https://github.com/zitadel/zitadel/issues/13254)) ([f880ef0](https://github.com/zitadel/zitadel/commit/f880ef0fb5d9036863b7ff8215fbf01ee90db53f)), closes [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236)\n### Features\n* **telemetry:** allow dropping metric instruments via configuration ([#13236](https://github.com/zitadel/zitadel/issues/13236)) ([677102c](https://github.com/zitadel/zitadel/commit/677102cb3f923af11fb94b76298c88dffd8ea05c))\n### Performance Improvements\n* **api:** stop triggering the user grant projection on user delete ([#13231](https://github.com/zitadel/zitadel/issues/13231)) ([7a41c6e](https://github.com/zitadel/zitadel/commit/7a41c6e856e9b03602819ccccc6ebd581c0cc701)), closes [#5406](https://github.com/zitadel/zitadel/issues/5406)\n* **command:** load password hash events only from the last password change ([#13177](https://github.com/zitadel/zitadel/issues/13177)) ([3369cb3](https://github.com/zitadel/zitadel/commit/3369cb3789802a6e2da534a6f1fa77f38ea84e39)), closes [#13044](https://github.com/zitadel/zitadel/issues/13044) [#13105](https://github.com/zitadel/zitadel/issues/13105) [#13044](https://github.com/zitadel/zitadel/issues/13044) [#13105](https://github.com/zitadel/zitadel/issues/13105)",
+            "within_24_hours": false
+          },
+          "stars_total": 15798,
+          "license": "AGPL-3.0",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/betterleaks/betterleaks"
-            },
-            {
-              "label": "Изменение SDK",
-              "url": "https://github.com/betterleaks/betterleaks/pull/627"
-            },
-            {
-              "label": "Примеры",
-              "url": "https://github.com/betterleaks/betterleaks/pull/628"
-            },
-            {
-              "label": "Дневной Trending по Go",
-              "url": "https://github.com/trending/go?since=daily"
-            }
-          ]
-        },
-        {
-          "repository": "ai-dynamo/dynamo",
-          "category": "Распределённый inference",
-          "summary": "Распределяет запросы и управляет воркерами vLLM, SGLang и TensorRT-LLM.",
-          "signal": "12 декабря в `main` добавили запуск функций из `--warmups` при старте SGLang-воркера в совмещённом режиме. Раньше Dynamo пропускал такой прогрев, и первые рабочие запросы могли ждать компиляции.",
-          "use_case": "Сравнить задержку первого запроса после перезапуска GPU-воркера с настроенным прогревом и без него.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/ai-dynamo/dynamo"
-            },
-            {
-              "label": "Влитый PR #20678",
-              "url": "https://github.com/ai-dynamo/dynamo/pull/20678"
-            }
-          ]
-        },
-        {
-          "repository": "modelcontextprotocol/inspector",
-          "category": "MCP и безопасность",
-          "summary": "Показывает возможности MCP-сервера и позволяет проверять его инструменты вручную или из CI.",
-          "signal": "В `2.19.0` от 11 декабря хост стал проверять, какие инструменты доступны MCP Apps, а сброс OAuth-состояния с включённым отзывом токенов теперь работает и при автоматически обнаруженных настройках сервера авторизации. Это новые исправления после `2.18.0` из выпуска за 5 декабря.",
-          "use_case": "Обновить общий стенд проверки внутренних MCP Apps перед тестированием видимости инструментов и отзыва токенов.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/modelcontextprotocol/inspector"
+              "url": "https://github.com/zitadel/zitadel"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.19.0"
+              "url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0"
             }
-          ]
-        },
-        {
-          "repository": "siderolabs/talos",
-          "category": "Kubernetes и PKI",
-          "summary": "Предоставляет Linux-дистрибутив для узлов Kubernetes с управлением через API.",
-          "signal": "На срезе 12 декабря в дневном Trending по Go — **+11 звёзд за день**. В `v1.15.0-rc.0` от 9 декабря новые CA по умолчанию используют ECDSA P-384. Для CA Talos API можно отдельно включить ML-DSA. Существующие кластеры сохраняют свои CA.",
-          "use_case": "В архитектурном стенде проверить совместимость `talosctl` и размер конфигурации узла при загрузке в облаке.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/siderolabs/talos"
-            },
-            {
-              "label": "Предрелиз",
-              "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-rc.0"
-            },
-            {
-              "label": "Дневной Trending по Go",
-              "url": "https://github.com/trending/go?since=daily"
-            }
-          ]
-        },
-        {
-          "repository": "weave-os/router",
-          "category": "LLM-маршрутизация и FinOps",
-          "summary": "Выбирает модель для каждого запроса к API в формате OpenAI, Anthropic или Gemini.",
-          "signal": "На срезе 12 декабря в общем дневном Trending — **+33 звезды за день**.",
-          "use_case": "На фиксированном наборе простых и сложных запросов сравнить стоимость и качество автоматической маршрутизации с одной выбранной моделью.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/weave-os/router"
-            },
-            {
-              "label": "Дневной Trending",
-              "url": "https://github.com/trending?since=daily"
-            }
-          ]
-        },
-        {
-          "repository": "langbot-app/LangBot",
-          "category": "Ассистенты в Telegram и Slack",
-          "summary": "Подключает языковые модели, базы знаний и плагины к ботам в мессенджерах.",
-          "signal": "На срезе 12 декабря в дневном Trending — **+1 556 звёзд за день**. В `v4.12.1` от 8 декабря журнал запусков начал показывать вебхуки плагинов и ответы на команды.",
-          "use_case": "На тестовом Telegram-боте проверить по журналу, дошёл ли алерт до чата и какой статус вернул обработчик.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/langbot-app/LangBot"
-            },
-            {
-              "label": "Релиз",
-              "url": "https://github.com/langbot-app/LangBot/releases/tag/v4.12.1"
-            },
-            {
-              "label": "Дневной Trending",
-              "url": "https://github.com/trending?since=daily"
-            }
-          ]
-        }
-      ],
-      "practical_checks": [
-        "**Betterleaks, 15–20 минут.** Запусти пример `redact_lines` на синтетическом CI-логе, где один тестовый секрет разбит между двумя входными фрагментами. Результат — значение замаскировано, обычный текст и переводы строк сохранены. [Примеры Python и Node.js](https://github.com/betterleaks/betterleaks/tree/main/examples#python-and-nodejs)",
-        "**Prometheus, 15–25 минут при наличии тестового кластера.** На `v3.17.0` открой **Service Discovery** для задания с `role: service`. Выбери `LoadBalancer`, у которого заполнен `status.loadBalancer.ingress`, и сверь его IP с `__meta_kubernetes_service_loadbalancer_ips`. Результат — видно, какие адреса получат правила relabeling после обновления. [Документация Kubernetes discovery](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#kubernetes_sd_config)"
-      ]
-    },
-    {
-      "published_at": "2026-12-12T17:58:57.286Z",
-      "context": "Вечернее дополнение, срез на 19:56 по Киеву. **Фокус выпуска — как обновлять инженерных агентов и сохранять рабочий контекст.** Три находки по фокусу и две для homelab.",
-      "projects": [
-        {
-          "repository": "kagent-dev/kagent",
-          "category": "Сессии агентов в Kubernetes",
-          "summary": "Запускает агентов в Kubernetes и управляет их конфигурацией, инструментами и сессиями.",
-          "signal": "В `v1.1.0-beta1` от 11 декабря появилась команда `kagent session upgrade`. Она переводит сессию на новую успешную ревизию агента, сохраняя переписку и рабочую область. Сессию можно обновить между ходами.",
-          "use_case": "Обновить инструкции агента на стенде, пока он ведёт многошаговое расследование CI-сбоя, и продолжить ту же сессию.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/kagent-dev/kagent"
-            },
-            {
-              "label": "Предрелиз",
-              "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.1.0-beta1"
-            },
-            {
-              "label": "Поведение при обновлении",
-              "url": "https://github.com/kagent-dev/kagent/pull/3887"
-            }
-          ]
+          ],
+          "signal": "Релиз · 09.12.2026, версия `v4.22.0`. Телеметрия позволяет отключать отдельные метрические инструменты через конфигурацию, а HTTP-метрики сервера сохраняют метод и статус."
         },
         {
           "repository": "agent-substrate/substrate",
-          "category": "Изоляция агентов",
-          "summary": "Запускает агентские процессы в изолированных средах на Kubernetes и поддерживает их приостановку и возобновление.",
-          "signal": "В `v1.1.0-rc.3` от 11 декабря обновили gVisor по умолчанию до `20261207.3`. При переходе на новую конфигурацию агенты, приостановленные на gVisor `v6` или `v7`, сохраняют файлы, но возобновляются без прежнего содержимого оперативной памяти.",
-          "use_case": "Проверить, что агент может продолжить задачу по сохранённым файлам после обновления песочницы.",
+          "category": "Kubernetes/Песочницы",
+          "summary": "Zero-trust рантайм для массового запуска агентов в песочницах на Kubernetes.",
+          "change": "Сетевые политики WorkerPool разрешают исходящий трафик только к atenet-egress на TCP 443 и 8443 и DNS на порту 53.",
+          "use_case": "Спланировать дополнительную NetworkPolicy для пулов, которым нужен собственный egress-шлюз или прямой экспорт OTLP",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3",
+            "date": "2026-12-11T20:28:09Z",
+            "version": "v1.1.0-rc.3",
+            "prerelease": true,
+            "notes": "v1.1.0-rc.3 is the third release candidate for Substrate 1.1. On top of rc.2 it moves the default gVisor sandbox to release 20261207.3 for its security fixes. Upgrading from v1.0.x is supported; read the Breaking Changes and Upgrade Notes below first.\n## What's Changed\n### ⚠️ Breaking Changes\n* Each WorkerPool's NetworkPolicy now allows worker egress only to `atenet-egress` (TCP 443 and 8443) and DNS (port 53). If workers need anything else, such as a custom egress gateway, CoreDNS on 5353, or direct OTLP export with atelet's relay turned off, add a NetworkPolicy for `ate.dev/worker-pool` pods before step 4b by @destijl in https://github.com/agent-substrate/substrate/pull/4364\n* Creating or updating an egress policy now rejects a `credential_uri` with an uppercase scheme, a trailing `?` or `#`, `.` or `..` segments, or more than 1024 characters. Stored policies keep working, but an update to a policy that holds one fails until every such URI in it is fixed by @LiorLieberman in https://github.com/agent-substrate/substrate/pull/4210\n* On microVM, actor containers get EOF on stdin when they start, as on gVisor. An entrypoint that waits on stdin now exits by @ziyue-101 in https://github.com/agent-substrate/substrate/pull/3265\n### Upgrade Notes\n* Every WorkerPool rolls a second time in step 4b, because the worker pod template changed. Finish step 3 for every pool first: a microVM pool still on the 1.0 worker image exits at startup under the new template by @destijl, @EtiennePerot, @mccormickt in https://github.com/agent-substrate/substrate/pull/3466, https://github.com/agent-substrate/substrate/pull/3983, https://github.com/agent-substrate/substrate/pull/4358\n* While `ate-api-server` rolls between v1.0.x and v1.1, `UpdateActor` can fail with `INVALID_ARGUMENT`: `actor.status.worker_assignment: Invalid value: unknown field with protobuf tag 11`. This happens when a client r",
+            "within_24_hours": true
+          },
+          "stars_total": 8990,
+          "license": "Apache-2.0",
           "sources": [
             {
               "label": "Репозиторий",
               "url": "https://github.com/agent-substrate/substrate"
             },
             {
-              "label": "Предрелиз и порядок обновления",
+              "label": "Релиз",
               "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3"
             }
-          ]
+          ],
+          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Сетевые политики WorkerPool разрешают исходящий трафик только к atenet-egress на TCP 443 и 8443 и DNS на порту 53."
         },
         {
-          "repository": "mksglu/context-mode",
-          "category": "Поиск по выводу инструментов",
-          "summary": "Индексирует длинный вывод инструментов локально и возвращает агенту нужные фрагменты.",
-          "signal": "В `v2.2.15` от 12 декабря исправили поиск по идентификатору источника. Теперь он ограничивает результаты одной конкретной записью, даже когда у нескольких записей одинаковая метка. В выпуске за 11 декабря речь шла об исправлениях диагностики в `v2.2.12`.",
-          "use_case": "Сравнивать два запуска CI без смешивания совпадений из старого и нового логов.",
+          "repository": "kagent-dev/kagent",
+          "category": "Kubernetes/AI-агенты",
+          "summary": "Kubernetes-нативный фреймворк для сборки, деплоя и управления AI-агентами как CRD.",
+          "change": "Заголовки запросов больше не попадают в сохраняемое состояние сессии агента.",
+          "use_case": "Держать конфигурацию агентов в Git как custom resources и не опасаться утечки заголовков в историю сессий",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.0.2",
+            "date": "2026-12-11T22:06:28Z",
+            "version": "v1.0.2",
+            "prerelease": false,
+            "notes": "## What's Changed\n### Other Changes\n* [backport] fix(ui): bump nginx to 1.31.9 for HTTP/2 CVEs by @Charlesthebird in https://github.com/kagent-dev/kagent/pull/3732\n* [backport] fix(python): serve OpenAI, CrewAI, and LangGraph BYO agents over gRPC by @supreme-gg-gg in https://github.com/kagent-dev/kagent/pull/3795\n* [backport] [3509] - Treat the UI as an optional client of the 1.x platform by @fiunchinho in https://github.com/kagent-dev/kagent/pull/3845\n* [backport] fix(python): keep request headers out of stored session state by @shashankram in https://github.com/kagent-dev/kagent/pull/3989\n**Full Changelog**: https://github.com/kagent-dev/kagent/compare/v1.0.1...v1.0.2",
+            "within_24_hours": true
+          },
+          "stars_total": 4722,
+          "license": "Apache-2.0",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/mksglu/context-mode"
+              "url": "https://github.com/kagent-dev/kagent"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.15"
-            },
-            {
-              "label": "Изменение и тесты",
-              "url": "https://github.com/mksglu/context-mode/compare/v2.2.14...v2.2.15"
+              "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.0.2"
             }
-          ]
+          ],
+          "signal": "Релиз · 12.12.2026, версия `v1.0.2`. Заголовки запросов больше не попадают в сохраняемое состояние сессии агента."
         },
         {
-          "repository": "pocket-id/pocket-id",
-          "category": "OIDC и homelab",
-          "summary": "Даёт локальным приложениям вход по passkey через OIDC.",
-          "signal": "В дневном GitHub Trending по Go на срезе 12 декабря — **+83 звезды за день**. В `v3.0.0` от 10 декабря добавили официальный Terraform-провайдер и режим высокой доступности на PostgreSQL.",
-          "use_case": "Описать OIDC-клиенты домашних сервисов в Terraform и видеть изменения конфигурации в плане.",
+          "repository": "langfuse/langfuse",
+          "category": "AI Observability",
+          "summary": "Open-source платформа для трейсинга и оценки агентов, построенная на OpenTelemetry.",
+          "change": "В алертах появилась опция отключать уведомления о восстановлении.",
+          "use_case": "Убрать шум восстановлений в дежурном канале, оставив только срабатывания алертов по трейсам и стоимости",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0",
+            "date": "2026-12-11T21:49:19Z",
+            "version": "v4.98.0",
+            "prerelease": false,
+            "notes": "## What's Changed\n* feat(plan-locks): name the plan that lifts a limit, with one way forward by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21864\n* feat(web): offer one next step after the first trace by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21833\n* feat(web): make Traces the only tracing setup by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21835\n* chore: require maintainer review for database migrations by @hassiebp in https://github.com/langfuse/langfuse/pull/21861\n* feat(web): say what is missing on empty Sessions and Users pages by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21834\n* fix(transcript): preserve thread continuity when distinct historical media is replaced by @marliessophie in https://github.com/langfuse/langfuse/pull/21799\n* fix(ci): collect Chromium garbage between Storybook tests by @nkabardin in https://github.com/langfuse/langfuse/pull/21797\n* feat(plan-locks): show plan-gated settings and pages locked, with a banner by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21865\n* refactor(web): Remove design-system boundary exclusions by @bezbac in https://github.com/langfuse/langfuse/pull/21869\n* fix(dashboards): plot counts with ratios and explain grouping limits by @nkabardin in https://github.com/langfuse/langfuse/pull/21875\n* fix(ai-gateway): remove bold styling from virtual model route cells by @wochinge in https://github.com/langfuse/langfuse/pull/21876\n* feat(worker): export skill file count and total size in core data export by @tobi12345 in https://github.com/langfuse/langfuse/pull/21884\n* feat(alerts): option to silence recovery notifications by @marksalpeter in https://github.com/langfuse/langfuse/pull/21872\n* chore: remove CODEOWNERS entry for Postgres migrations by @marksalpeter in https://github.com/langfuse/langfuse/pull/21881\n* feat(topics): group topics by parent ",
+            "within_24_hours": true
+          },
+          "stars_total": 38523,
+          "license": "NOASSERTION",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/pocket-id/pocket-id"
-            },
-            {
-              "label": "Дневной Trending по Go",
-              "url": "https://github.com/trending/go?since=daily"
-            },
-            {
-              "label": "Релиз и миграция",
-              "url": "https://github.com/pocket-id/pocket-id/releases/tag/v3.0.0"
-            }
-          ]
-        },
-        {
-          "repository": "garethgeorge/backrest",
-          "category": "Резервное копирование",
-          "summary": "Даёт веб-интерфейс для настройки бэкапов restic и восстановления из снимков.",
-          "signal": "В дневном GitHub Trending по Go на срезе 12 декабря — **+9 звёзд за день**. Ветка `1.15` добавила обнаружение томов Docker и Compose, а патч `v1.15.1` от 11 декабря исправил падение при запуске с некоторыми cron-расписаниями.",
-          "use_case": "Настроить отдельный план резервного копирования данных одного Compose-сервиса и проверить восстановление в пустой каталог.",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/garethgeorge/backrest"
-            },
-            {
-              "label": "Дневной Trending по Go",
-              "url": "https://github.com/trending/go?since=daily"
+              "url": "https://github.com/langfuse/langfuse"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/garethgeorge/backrest/releases/tag/v1.15.1"
+              "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0"
             }
-          ]
+          ],
+          "signal": "Релиз · 11.12.2026, версия `v4.98.0`. В алертах появилась опция отключать уведомления о восстановлении."
         }
       ],
       "practical_checks": [
-        "**Context Mode, 15 минут.** Возьми два коротких тестовых CI-лога с одной меткой и разными значениями `RUN_ID`. Проиндексируй их и найди `RUN_ID`, указав в `ctx_search` идентификатор второго источника. **Успех:** поиск возвращает значение только из второго лога. [Тесты фильтрации](https://github.com/mksglu/context-mode/compare/v2.2.14...v2.2.15)",
-        "**Backrest, 20–30 минут.** Возьми каталог с двумя тестовыми файлами и пустой локальный репозиторий. Запусти бэкап вручную, затем восстанови снимок в другой каталог. **Успех:** оба файла на месте, их контрольные суммы совпадают с исходными. [Документация Backrest](https://garethgeorge.github.io/backrest/)"
+        {
+          "repository": "prometheus/prometheus",
+          "minutes": 25,
+          "inputs": "Локальный инстанс Prometheus с несколькими сериями метрик и тестовыми данными",
+          "action": "Включить флаг metadata-default-time-range, обратиться к эндпоинту поиска без параметров start и end и сравнить ответ с явным диапазоном",
+          "success": "Ответ применяет диапазон по умолчанию и возвращает предупреждение, а результаты с явными start-end совпадают"
+        }
       ]
     }
-  ]
+  ],
+  "version": 2,
+  "workflow_run_id": "49014918684"
 }
