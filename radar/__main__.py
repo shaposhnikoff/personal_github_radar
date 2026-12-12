@@ -66,63 +66,97 @@ def validate(draft: dict, candidates: list[dict]) -> dict:
         raise TypeError("DeepSeek returned an invalid report structure")
     verified = {project["repository"].lower(): project for project in candidates}
     projects = draft["projects"]
-    trials = draft["trials"]
-    focus_repositories = draft["focus_repositories"]
+    trials = draft.get("trials", [])
+    focus_repositories = draft.get("focus_repositories", [])
     if not all(isinstance(field, list) for field in (projects, trials, focus_repositories)):
         raise ValueError("Expected projects, trials and focus lists")
-    if len(projects) > 7 or len(trials) > 2 or len(focus_repositories) > 3:
-        raise ValueError("Selection exceeds report limits")
-
     picked = {}
-    older = 0
     for entry in projects:
-        repo = entry["repository"].lower()
-        project = verified[repo]
-        index = entry["signal_index"]
-        if repo in picked or type(index) is not int or not 0 <= index < len(project["signals"]):
-            raise ValueError("Duplicate repository or invalid source index")
-        event = project["signals"][index]
-        older += event.get("period") == "weekly" or event.get("within_24_hours") is False
-        picked[repo] = {
-            "repository": project["repository"],
-            "category": editorial_text(entry["category"], 66),
-            "summary": editorial_text(entry["summary"], 245),
-            "change": editorial_text(entry["change"], 320, required=event["kind"] == "release"),
-            "use_case": editorial_text(entry["use_case"], 280),
-            "verified_signal": event,
-            "stars_total": project["stars_total"],
-            "license": project["license"],
-        }
-    if older > 2 or (older and len(picked) - older >= 4):
-        raise ValueError("Too many week-only signals")
+        try:
+            repo = entry["repository"].lower()
+            project = verified[repo]
+            index = entry.get("signal_index", 0)
+            if repo in picked or type(index) is not int or not 0 <= index < len(project["signals"]):
+                continue
+            event = project["signals"][index]
+            picked[repo] = {
+                "repository": project["repository"],
+                "category": editorial_text(entry["category"], 66),
+                "summary": editorial_text(entry["summary"], 245),
+                "change": editorial_text(
+                    entry.get("change", ""), 320, required=event["kind"] == "release"
+                ),
+                "use_case": editorial_text(entry["use_case"], 280),
+                "verified_signal": event,
+                "stars_total": project["stars_total"],
+                "license": project["license"],
+            }
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    if projects and not picked:
+        raise ValueError("All proposed projects failed verification")
 
-    checks = []
+    def is_recent(project: dict) -> bool:
+        event = project["verified_signal"]
+        return event.get("period") != "weekly" and event.get("within_24_hours", True)
+
+    recent = sum(is_recent(project) for project in picked.values())
+    kept, week = {}, 0
+    for repo, project in picked.items():
+        older = not is_recent(project)
+        if older and (recent >= 4 or week == 2):
+            continue
+        kept[repo] = project
+        week += older
+        if len(kept) == 7:
+            break
+
+    checks = {}
     for trial in trials:
-        repo = trial["repository"].lower()
-        duration = trial["minutes"]
-        if type(duration) is not int or not 15 <= duration <= 30:
-            raise ValueError("Practical check must fit the 15–30 minute window")
-        if any(check["repository"].lower() == repo for check in checks):
-            raise ValueError("Duplicate practical check")
-        checks.append(
-            {
-                "repository": picked[repo]["repository"],
+        try:
+            repo = trial["repository"].lower()
+            duration = trial["minutes"]
+            if (
+                repo not in kept
+                or repo in checks
+                or type(duration) is not int
+                or not 15 <= duration <= 30
+            ):
+                continue
+            checks[repo] = {
+                "repository": kept[repo]["repository"],
                 "minutes": duration,
                 "inputs": editorial_text(trial["inputs"], 230),
                 "action": editorial_text(trial["action"], 360),
                 "success": editorial_text(trial["success"], 230),
             }
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        if len(checks) == 2:
+            break
+    focus_names = list(
+        dict.fromkeys(
+            kept[name.lower()]["repository"]
+            for name in focus_repositories
+            if isinstance(name, str) and name.lower() in kept
         )
-    focus = editorial_text(draft["focus"], 170, required=False)
-    focus_names = [picked[name.lower()]["repository"] for name in focus_repositories]
-    if bool(focus) != bool(focus_names) or len(set(focus_names)) != len(focus_names):
-        raise ValueError("Focus and its unique selected repositories must match")
+    )[:3]
+    try:
+        focus = editorial_text(draft.get("focus", ""), 170, required=False) if focus_names else ""
+    except (TypeError, ValueError):
+        focus = ""
+    try:
+        description = editorial_text(draft.get("description"), 155) if kept else ""
+    except (TypeError, ValueError):
+        description = ""
+    if not description:
+        description = ", ".join(project["repository"] for project in list(kept.values())[:3])[:155]
     return {
-        "description": editorial_text(draft["description"], 155),
+        "description": description or "Проверяемых находок для выпуска нет.",
         "focus": focus,
-        "focus_repositories": focus_names,
-        "projects": list(picked.values()),
-        "trials": checks,
+        "focus_repositories": focus_names if focus else [],
+        "projects": list(kept.values()),
+        "trials": list(checks.values()),
     }
 
 
@@ -156,12 +190,19 @@ def deepseek(key: str, model: str, research: dict) -> dict:
                 raise ValueError("Model response was incomplete")
             return validate(json.loads(reply["message"]["content"]), candidates)
         except HTTPError as error:
+            print(f"DeepSeek attempt {attempt + 1}: HTTP {error.code}", file=sys.stderr)
             if error.code not in {429, 500, 502, 503, 504}:
                 raise RuntimeError(f"DeepSeek API returned HTTP {error.code}") from None
             retry = "Повтори подготовку корректного JSON.\n"
         except (URLError, TimeoutError):
+            print(f"DeepSeek attempt {attempt + 1}: network error or timeout", file=sys.stderr)
             retry = "Повтори подготовку корректного JSON.\n"
-        except (ValueError, KeyError, TypeError, AttributeError, IndexError):
+        except json.JSONDecodeError:
+            print(f"DeepSeek attempt {attempt + 1}: empty or invalid JSON", file=sys.stderr)
+            retry = "Верни один непустой JSON-объект, как в примере.\n"
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as error:
+            details = str(error) if type(error) in (ValueError, TypeError) else type(error).__name__
+            print(f"DeepSeek attempt {attempt + 1}: {details}", file=sys.stderr)
             retry = "Проверь все поля, индексы, лимиты и формат JSON перед ответом.\n"
         if attempt == 0:
             time.sleep(2)
