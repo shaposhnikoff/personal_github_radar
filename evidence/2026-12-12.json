@@ -4,33 +4,44 @@
   "timezone": "Europe/Kyiv",
   "editions": [
     {
-      "observed_at": "2026-12-12T19:26:52+00:00",
-      "window_start": "2026-12-11T19:26:52+00:00",
+      "observed_at": "2026-12-12T19:33:37+00:00",
+      "window_start": "2026-12-11T19:33:37+00:00",
       "model": "deepseek-flash",
-      "focus": "Как изменилась телеметрия в свежих релизах платформенных проектов и что стоит проверить первым",
+      "focus": "Как совместить метрики OTel-сбора с экспозицией Prometheus без дублирования конфигурации?",
       "focus_repositories": [
-        "prometheus/prometheus",
-        "grafana/alloy"
+        "prometheus/prometheus"
+      ],
+      "search_topics": [
+        "Observability и Linux",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
       ],
       "queries": [
         "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-05",
-        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-05"
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-05",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-05"
       ],
       "trending": [
         "https://github.com/trending?since=daily",
-        "https://github.com/trending?since=weekly",
-        "https://github.com/trending/go?since=daily"
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
       ],
-      "candidate_count": 67,
-      "verified_count": 46,
+      "candidate_count": 89,
+      "verified_count": 54,
       "limitations": [],
       "projects": [
         {
           "repository": "prometheus/prometheus",
-          "category": "Observability / Metrics TSDB",
-          "summary": "Система мониторинга и TSDB с PromQL, pull-моделью и сервис-дискавери.",
-          "change": "Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение.",
-          "use_case": "Проверить поведение метаданных API на тестовом инстансе при запросах без явного диапазона времени.",
+          "category": "Observability и Linux",
+          "summary": "Система мониторинга и TSDB с PromQL, pull-моделью и алертингом",
+          "change": "В Kubernetes SD метка loadbalancer_ip снова берётся только из spec.loadBalancerIP, устаревшая в пользу loadbalancer_ips",
+          "use_case": "Обновить дашборды и правила, завязанные на IP балансировщика сервисов",
           "verified_signal": {
             "kind": "release",
             "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
@@ -52,43 +63,43 @@
               "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
             }
           ],
-          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение."
+          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. В Kubernetes SD метка loadbalancer_ip снова берётся только из spec.loadBalancerIP, устаревшая в пользу loadbalancer_ips"
         },
         {
-          "repository": "grafana/alloy",
-          "category": "Observability / OTel Collector",
-          "summary": "Дистрибутив OpenTelemetry Collector с программируемыми пайплайнами и интеграцией Prometheus, Loki и Pyroscope.",
-          "change": "Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR.",
-          "use_case": "Прогнать текущий конфиг пайплайна на RC-сборке в изолированном окружении перед обновлением.",
+          "repository": "siderolabs/talos",
+          "category": "IaC и Kubernetes-платформа",
+          "summary": "Иммутабельный Linux для Kubernetes с управлением исключительно через API и mTLS",
+          "change": "Gen secrets и gen config для 1.15 выпускают CA на ECDSA P-384 вместо Ed25519 и P-256, есть режим with-pqc",
+          "use_case": "Проверить сгенерированный talosconfig и kubeconfig на новых типах ключей перед раскаткой",
           "verified_signal": {
             "kind": "release",
-            "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0",
-            "date": "2026-12-10T09:39:19Z",
-            "version": "v1.23.0-rc.0",
+            "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-rc.0",
+            "date": "2026-12-09T18:42:33Z",
+            "version": "v1.15.0-rc.0",
             "prerelease": true,
-            "notes": "## Release Candidate 0 for v1.23.0\nThis is a **release candidate** and should be used for testing purposes only.\n**⚠️ This is a pre-release. Do not use in production.**\n### Changes\nSee the [release PR #7709](https://github.com/grafana/alloy/pull/7709) for the full changelog.\n## Upgrading\nRead the [release notes] for specific instructions on upgrading from older versions:\n[release notes]: https://grafana.com/docs/alloy/v1.23/release-notes/\n## Installation\nRefer to our [installation guide] for how to install Grafana Alloy.\n[installation guide]: https://grafana.com/docs/alloy/v1.23/get-started/install/",
+            "notes": "## [Talos 1.15.0-rc.0](https://github.com/siderolabs/talos/releases/tag/v1.15.0-rc.0) (2026-12-09)\nWelcome to the v1.15.0-rc.0 release of Talos!\n*This is a pre-release of Talos*\nPlease try out the release binaries and report any issues at\nhttps://github.com/siderolabs/talos/issues.\n### Component Updates\nLinux: 7.3.8\nKubernetes: 1.38.0-rc.0\ncontainerd: 2.3.8\nrunc: 1.6.0\nCoreDNS: 1.15.0\nsystemd-udevd: 262\netcd: 3.7.4\nFlannel CNI: 0.28.11\nKube-network-policies: 1.1.3\nCNI plugins: 1.10.0\nTalos is built with Go 1.27.5.\n### PKI Key Types\nTalos 1.15 changes the key types of the certificate authorities generated by `talosctl gen secrets`, `talosctl gen config` and `talosctl cluster create`,\nreplacing P-256 and Ed25519 (128-bit security level) with stronger algorithms, considering the recent news about the security of these elliptic curves.\nThe certificates Talos issues from a CA (apid, trustd, etcd, Kubernetes control plane certificates, `talosconfig` and `kubeconfig` client certificates) follow the key type of the CA.\n| PKI | Talos 1.14 and older | Talos 1.15+ (default) | Talos 1.15+ with `--with-pqc` |\n|-----|----------------------|-----------------------|-------------------------------|\n| Talos API | Ed25519 | ECDSA P-384 | ML-DSA-65 (ML-DSA-87 in FIPS mode) |\n| etcd | ECDSA P-256 | ECDSA P-384 | ECDSA P-384 |\n| Kubernetes, Kubernetes aggregator (front-proxy) | ECDSA P-256 | ECDSA P-384 | ECDSA P-384 |\n| Kubernetes service account key (when generated as ECDSA instead of the default RSA) | ECDSA P-256 | ECDSA P-384 | ECDSA P-384 |\nThe new key types are used only when the configuration is generated for Talos 1.15+ (see `--talos-version`).\nExisting clusters keep their current CAs: the change applies only to newly generated secrets, or to the CAs replaced with `talosctl rotate-ca`.\nKubernetes components which generate their own keys (e.g. the kubelet client certificate request",
             "within_24_hours": false
           },
-          "stars_total": 3758,
-          "license": "Apache-2.0",
+          "stars_total": 11680,
+          "license": "MPL-2.0",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/grafana/alloy"
+              "url": "https://github.com/siderolabs/talos"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0"
+              "url": "https://github.com/siderolabs/talos/releases/tag/v1.15.0-rc.0"
             }
           ],
-          "signal": "Релиз · 10.12.2026, предрелиз `v1.23.0-rc.0`. Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR."
+          "signal": "Релиз · 09.12.2026, предрелиз `v1.15.0-rc.0`. Gen secrets и gen config для 1.15 выпускают CA на ECDSA P-384 вместо Ed25519 и P-256, есть режим with-pqc"
         },
         {
           "repository": "agent-substrate/substrate",
-          "category": "Platform / Agent Sandboxing",
-          "summary": "Zero-trust рантайм для песочниц агентов на Kubernetes с микро-VM и gVisor.",
-          "change": "Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами.",
-          "use_case": "Поднять тестовый WorkerPool и проверить, что агентские воркеры стартуют и завершаются в новой песочнице.",
+          "category": "Платформа и sandboxing",
+          "summary": "Zero-trust рантайм для изолированных агентов на Kubernetes с microVM и gVisor",
+          "change": "Дефолтный gVisor-песочница переведена на релиз 20261207.3 с security-фиксами",
+          "use_case": "Оценить плотность и время возобновления песочниц под нагрузку агентов",
           "verified_signal": {
             "kind": "release",
             "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3",
@@ -110,20 +121,78 @@
               "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3"
             }
           ],
-          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами."
+          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Дефолтный gVisor-песочница переведена на релиз 20261207.3 с security-фиксами"
+        },
+        {
+          "repository": "MaxGramser/homeassistant_espscreen",
+          "category": "ESP32",
+          "summary": "Конструктор тач-экранов для Home Assistant на панелях ESP32 без YAML и MQTT",
+          "change": "Буфер отрисовки цифровых часов перенесён в PSRAM, экран больше не перезагружается при загрузке плиток",
+          "use_case": "Обновить прошивку панели с широкими цифровыми часами и проверить отсутствие рестартов",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/MaxGramser/homeassistant_espscreen/releases/tag/screens-v0.4.123",
+            "date": "2026-12-12T10:22:43Z",
+            "version": "screens-v0.4.123",
+            "prerelease": false,
+            "notes": "## Tessera 0.4.123 · firmware 0.77.0\nA hotfix for screens with a wide digital clock: the screen no longer restarts as its tiles load.\n### What was broken\nSince firmware 0.74.0 the clock tile's digital face is drawn in dots. On a tile five or six cells wide those are more than a thousand dots, and the list of them asked for 64 KB of the chip's own memory in one piece. A screen that has no such piece free restarted while its tiles loaded. After an update that happened within the first minute, so the screen went back to the firmware it had before, every time.\nWhat a clock face draws is now kept in the large memory beside the chip. That holds for every face, on a tile and on the screensaver.\n### Tested\n- **The cause.** A troubleshooting report from a Waveshare 7-inch 7B carried the page it happened on and five restarts in a row, each a crash in the firmware. That page was replayed with the real firmware on a computer, with large pieces of the chip's own memory refused: it stopped while drawing this clock. With the fix it draws. The crash's own details were lost when the screen went back to its older firmware, and the fix has not yet run on a 7B itself.\n- **The upgrade.** A 10.1-inch Guition (ESP32-P4) built this release from GitHub and took it over Wi-Fi from firmware 0.76.0. It came back with its pages and settings as they were, and showed the dots clock over its full width without a restart.\n- **The builds.** The Waveshare 7B builds with the fix, and so do the Waveshare 4-inch V4.0, the SenseCAP Indicator and the reTerminal E1001. Every other board builds in CI after this release.\n### How to get it\nUpdate Tessera Screen Manager in Home Assistant, then use **Update** on each screen.\nThank you to the person who sent the report and answered every question. It made the cause plain.",
+            "within_24_hours": true
+          },
+          "stars_total": 1541,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/MaxGramser/homeassistant_espscreen"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/MaxGramser/homeassistant_espscreen/releases/tag/screens-v0.4.123"
+            }
+          ],
+          "signal": "Релиз · 12.12.2026, версия `screens-v0.4.123`. Буфер отрисовки цифровых часов перенесён в PSRAM, экран больше не перезагружается при загрузке плиток"
+        },
+        {
+          "repository": "skizzophrenic/SquachWatch-CYD",
+          "category": "ESP32",
+          "summary": "Прошивка для CYD, ищущая по Wi-Fi и BLE известные сигнатуры камер и трекеров",
+          "change": "Лог wardriving на T-Deck и Wio хранится в памяти платы примерно на 64 тысячи записей и переживает перезагрузку",
+          "use_case": "Собрать лог наблюдений в поездке без SD-карты и выгрузить его на WiGLE",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/tag/v1.53.0",
+            "date": "2026-12-12T17:13:28Z",
+            "version": "v1.53.0",
+            "prerelease": false,
+            "notes": "**Follow the Black Cat.** She was only ever meant to live on the CYDs. Then she found the spare room on six more boards and moved in: no SD card, no forwarding address. Squachy followed her down the hole to see how deep it goes, and came back with a LoRa page that can calm down, a wardrive log that needs no card, menus that remember where you were, and five boards built by the community. \"Nobody offered me a red pill or a blue one. There was just the cat. I followed the cat.\"\n**The T-Deck's LoRa page has four looks.** LORA SETTINGS has a new SCREEN section with one row, **LOOK**: **FANCY** (the radar and all the trimmings, as before), **CALM** (the same page with the effects switched off), **PLAIN** (a list of who it heard instead of the radar) and **CHATS** (the conversation gets the whole screen). The three quiet ones draw about three times faster, which is kinder to the battery. On the Wio Tracker too. \"Some days you want the radar. Some days you just want to read your messages in peace.\"\n**ALLEY CAT moved in on six more boards.** The T-Deck Plus, Wio Tracker L2 Pro, MeowKit, Freenove S3 2.8\", NM-CYD-C5 and Marauder V8 all have room to spare, so her alley now lives in the board's own memory: no SD card needed. **ADD ART PACKS** on the flasher or **UPDATE OVER WIFI** puts her there, and updates leave her alone. A full erase from the flasher clears her out; ADD ART PACKS brings her back. On a screen turned upright she now says so instead of quietly showing nothing. \"She chose six more houses. She did not ask. She never asks.\"\n**Wardriving with no card on the T-Deck and Wio.** The log lives in the board's own memory now, with room for about 64,000 sightings; when it fills, the oldest go first. It survives restarts and updates, and gets off the board the usual ways: UPLOAD NOW or AUTO UPLOAD to WiGLE over WiFi, or the flasher's **DOWNLOAD WIGLE FILE**. The WARDRIVE pag",
+            "within_24_hours": true
+          },
+          "stars_total": 630,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/skizzophrenic/SquachWatch-CYD"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/skizzophrenic/SquachWatch-CYD/releases/tag/v1.53.0"
+            }
+          ],
+          "signal": "Релиз · 12.12.2026, версия `v1.53.0`. Лог wardriving на T-Deck и Wio хранится в памяти платы примерно на 64 тысячи записей и переживает перезагрузку"
         }
       ],
       "practical_checks": [
         {
           "repository": "prometheus/prometheus",
           "minutes": 25,
-          "inputs": "Тестовый инстанс Prometheus с несколькими сериями, доступ к HTTP API и включённый флаг metadata-default-time-range",
-          "action": "Запросить series и label values без start и end, затем повторить с явным диапазоном",
-          "success": "Ответы приходят с предупреждением и ограничены окном по умолчанию, а с явным диапазоном ведут себя как раньше"
+          "inputs": "Локальный запуск бинарника Prometheus последней версии и конфиг с kubernetes_sd_configs для тестового кластера",
+          "action": "Проверить, что relabel на __meta_kubernetes_service_loadbalancer_ips строится корректно, и запустить promtool check rules для правил на loadbalancer_ip",
+          "success": "Правила проходят проверку, а в target-лейблах виден loadbalancer_ips на тестовом сервисе"
         }
       ]
     }
   ],
-  "version": 3,
-  "workflow_run_id": "49016136748"
+  "version": 4,
+  "workflow_run_id": "49016840976"
 }
