@@ -1,0 +1,10 @@
+{% assign version_day = include.issue.issue_day | default: include.issue.date | date: '%Y-%m-%d' %}
+{% assign issue_versions = site.pages | where: 'issue_day', version_day | sort: 'issue_version' %}
+{% if issue_versions.size > 0 %}
+  <nav class="version-links" aria-label="Версии выпуска за {{ version_day | date: '%d.%m.%Y' }}">
+    <span class="version-label">Версии</span>
+    {% for issue_version in issue_versions %}
+      <a href="{{ issue_version.url | relative_url }}">v{{ issue_version.issue_version }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}

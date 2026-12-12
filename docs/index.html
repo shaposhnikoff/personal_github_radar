@@ -15,6 +15,7 @@ layout: base
     </h2>
     {% if latest.description %}<p>{{ latest.description | escape }}</p>{% endif %}
     <a class="read-link" href="{{ latest.url | relative_url }}">Читать выпуск <span aria-hidden="true">→</span></a>
+    {% include issue-version-links.html issue=latest %}
   </section>
   {% if site.posts.size > 1 %}
     <section class="archive" aria-labelledby="archive-title">
@@ -27,6 +28,7 @@ layout: base
               <span class="entry-topics">{{ post.description | escape }}</span>
               <span class="entry-arrow" aria-hidden="true">→</span>
             </a>
+            {% include issue-version-links.html issue=post %}
           </li>
         {% endfor %}
       </ol>

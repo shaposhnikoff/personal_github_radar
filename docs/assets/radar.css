@@ -51,16 +51,34 @@ h3 { font-size: 1.25rem; }
 .latest h2 a:hover { color: var(--accent); }
 .latest p:not(.section-label) { margin: 0.65rem 0 1rem; }
 .read-link { font-weight: 650; }
+.version-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.version-label { color: var(--muted); font-size: 0.9rem; }
+.version-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2rem;
+  padding-inline: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--background);
+  font: 0.875rem var(--mono);
+  text-decoration: none;
+}
+.version-links a:hover { border-color: var(--accent); text-decoration: underline; }
+.latest .version-links { margin-block-start: 0.85rem; }
 
 .archive { margin-block-start: 3rem; }
 .archive-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.archive-list > li { border-bottom: 1px solid var(--line); }
+.archive-list .version-links { padding-block-end: 0.95rem; }
 .archive-entry {
   display: grid;
   grid-template-columns: 8rem 1fr auto;
   align-items: baseline;
   gap: 0.5rem 1rem;
   padding-block: 0.95rem;
-  border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .archive-entry:hover time { text-decoration: underline; }

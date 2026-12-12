@@ -13,4 +13,7 @@ flowchart TD
   Preserve --> Save
   Save --> Build
   Build --> Site[Deploy the index, daily pages and all published versions]
+  Site --> Index[Show each date and its version links]
+  Index -->|Date| Latest[Open the latest version for the date]
+  Index -->|Version link| Revision[Open the selected version]
 ```
