@@ -1,0 +1,22 @@
+---
+layout: base
+---
+<article class="issue">
+  <header class="issue-header">
+    <a class="back" href="{{ '/' | relative_url }}">← Все выпуски</a>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {{ content }}
+  {% assign issue_date = page.date | date: '%Y-%m-%d' %}
+  <footer class="issue-footer">
+    <a href="https://github.com/shaposhnikoff/personal_github_radar/blob/main/evidence/{{ issue_date }}.json">Данные и источники выпуска</a>
+    <nav aria-label="Соседние выпуски" class="issue-neighbors">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.date | date: '%d.%m.%Y' }}</a>
+      {% endif %}
+      {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.date | date: '%d.%m.%Y' }} →</a>
+      {% endif %}
+    </nav>
+  </footer>
+</article>

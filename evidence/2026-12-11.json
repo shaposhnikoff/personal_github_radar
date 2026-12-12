@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-11T05:59:58.730Z",
+      "context": "Срез за 24 часа к 07:57 по Киеву. Для платформенной команды главные новости — патч безопасности BuildKit, проверка OCI-артефактов во Flux и изменения доступа к новым базам CloudNativePG. Среди инструментов для агентов выделился Hindsight с **+2 235 звёздами за день**.",
+      "projects": [
+        {
+          "repository": "moby/buildkit",
+          "category": "Сборка контейнеров",
+          "summary": "Собирает контейнерные образы и переиспользует кеш между сборками.",
+          "signal": "В `v0.35.2` от 10 декабря усилили проверку Git-источников и ограничили запись временных файлов каталогом состояния BuildKit.",
+          "use_case": "Обновить общий сборщик CI и проверить, что штатная сборка по Git-тегу и кеширование работают на исправленной версии.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/moby/buildkit"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/moby/buildkit/releases/tag/v0.35.2"
+            }
+          ]
+        },
+        {
+          "repository": "fluxcd/flux2",
+          "category": "GitOps и OCI",
+          "summary": "Синхронизирует Kubernetes с конфигурацией из Git и OCI-реестров.",
+          "signal": "В `v2.10.2` от 10 декабря `source-controller` проверяет дайджест каждого слоя OCI-артефакта после извлечения. Также Flux теперь применяет `CSIDriver` на первом этапе, чтобы драйвер и использующие его нагрузки могли прийти одной ревизией. В дневном Trending по Go — **+12 звёзд за день**.",
+          "use_case": "Хранить конфигурацию среды в OCI и выкатывать драйвер хранения вместе с приложением в одной `Kustomization`.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/fluxcd/flux2"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/fluxcd/flux2/releases/tag/v2.10.2"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "cloudnative-pg/cloudnative-pg",
+          "category": "PostgreSQL в Kubernetes",
+          "summary": "Управляет кластерами PostgreSQL, репликацией и переключением на резервную реплику.",
+          "signal": "После `rc2` из выпуска за 5 декабря вышел стабильный `v1.31.0` от 10 декабря. Для новых баз, создаваемых оператором, по умолчанию отзывается `CONNECT` у роли `PUBLIC`. Права существующих баз сохраняются, а обновление вызывает один rolling restart подов каждого кластера.",
+          "use_case": "Перед обновлением проверить, какие роли смогут подключаться к новым базам, включая роль аутентификации PgBouncer.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/cloudnative-pg/cloudnative-pg"
+            },
+            {
+              "label": "Релиз и примечания к обновлению",
+              "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.31.0"
+            }
+          ]
+        },
+        {
+          "repository": "hindsightai/hindsight",
+          "category": "Память агентов",
+          "summary": "Хранит факты и наблюдения, которые агент может извлечь в следующей сессии.",
+          "signal": "В `v1.3.2` от 10 декабря добавили `HindsightMemory` для Pydantic AI с автоматическим извлечением релевантных записей перед запуском агента. Совместимость с Pydantic AI 2.x теперь проверяется в CI. В дневном Trending — **+2 235 звёзд за день**.",
+          "use_case": "Проверить, может ли SRE-ассистент вспомнить принятое в прошлой сессии решение о порядке диагностики.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/hindsightai/hindsight"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/hindsightai/hindsight/releases/tag/v1.3.2"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "esphome/esphome",
+          "category": "ESP32 и homelab",
+          "summary": "Собирает прошивки для микроконтроллеров из YAML и подключает устройства к системам домашней автоматизации.",
+          "signal": "В `2026.11.3`, опубликованном 11 декабря по Киеву, Docker-образ получил Device Builder `1.28.2` с заменой `orjson` на исправленный `meteorjson`. В том же релизе исправили обработку ошибки инициализации Ethernet PHY.",
+          "use_case": "Обновить контейнер Device Builder и проверить сборку существующей конфигурации ESP32 с Ethernet.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/esphome/esphome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.11.3"
+            }
+          ]
+        },
+        {
+          "repository": "superplanehq/superplane",
+          "category": "CI/CD и инженерные агенты",
+          "summary": "Запускает описанные в YAML процессы, в которых агенты, проверки CI и ручное ревью работают над одной задачей.",
+          "signal": "В `runner/v0.4.0` от 10 декабря добавили ротацию учётных данных инструментов раннера и включили Cursor SDK в Docker-раннеры. В дневном Trending по Go — **+32 звезды за день**.",
+          "use_case": "В тестовом репозитории провести задачу от issue до PR через обязательную проверку и ручное ревью.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/superplanehq/superplane"
+            },
+            {
+              "label": "Релиз раннера",
+              "url": "https://github.com/superplanehq/superplane/releases/tag/runner/v0.4.0"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "mksglu/context-mode",
+          "category": "Контекст инженерных агентов",
+          "summary": "Индексирует длинный вывод инструментов локально в SQLite и возвращает агенту нужные фрагменты.",
+          "signal": "В `v2.2.12` от 10 декабря диагностика для Codex и Gemini стала явно отмечать пропущенную проверку, если клиент не запускается, и показывать команду переустановки. В дневном Trending — **+438 звёзд за день**.",
+          "use_case": "При разборе длинного CI-лога найти первую ошибку и соседние строки без загрузки всего лога в контекст.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/mksglu/context-mode"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.12"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**BuildKit, 15–25 минут.** Создай отдельный Buildx builder с образом `moby/buildkit:v0.35.2` и проверь версию через `buildx inspect --bootstrap`. Дважды собери неизменённый тестовый Dockerfile на этом builder. Ожидаемый результат — обе сборки проходят, а во второй неизменённые шаги помечены `CACHED`. [Драйвер Buildx `docker-container`](https://docs.docker.com/build/builders/drivers/docker-container/)",
+        "**Hindsight, 20–30 минут при доступном LLM-бэкенде.** Через `retain` запиши в тестовый банк вымышленное правило «при алерте R17 сначала проверить очередь экспорта». Затем через `recall` спроси другими словами, с чего начать диагностику R17. Ожидаемый результат — поиск возвращает запись с нужным шагом. [Быстрый старт](https://github.com/hindsightai/hindsight/tree/v1.3.2#quick-start)"
+      ]
+    }
+  ]
+}

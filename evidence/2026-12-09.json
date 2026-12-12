@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-09T05:57:53.153Z",
+      "context": "Срез за 24 часа к 07:55 по Киеву. Для платформенной команды выделяются новый лимит рядов в Grafana и патч Kubernetes. Для inference-стенда — проверка готовности генерации в vLLM.",
+      "projects": [
+        {
+          "repository": "grafana/grafana",
+          "category": "Observability",
+          "summary": "Строит дашборды и оповещения на основе метрик, логов и трасс.",
+          "signal": "В `v13.4.0` от 8 декабря добавили `[dataproxy] series_limit`. Если запрос к Prometheus возвращает больше рядов, чем разрешено, Grafana останавливает обработку с ошибкой. В дневном Trending по Go — **+25 звёзд за день**.",
+          "use_case": "Ограничить нагрузку от дашборда, который по ошибке запрашивает тысячи рядов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/grafana/grafana"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/grafana/grafana/releases/tag/v13.4.0"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "vllm-project/vllm",
+          "category": "GPU inference",
+          "summary": "Обслуживает языковые модели через API, совместимый с OpenAI.",
+          "signal": "В `v0.35.0` от 8 декабря добавили `/health_generate` для проверки готовности к генерации. Релизные контейнеры перешли на Python 3.14, а сборка CUDA по умолчанию — на 13.2.1.",
+          "use_case": "На тестовом GPU-пуле проверить новый образ и подключить проверку генерации к readiness-пробе.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+            },
+            {
+              "label": "Проверка готовности",
+              "url": "https://github.com/vllm-project/vllm/pull/60505"
+            }
+          ]
+        },
+        {
+          "repository": "kubernetes/kubernetes",
+          "category": "Управление GPU-ресурсами",
+          "summary": "Планирует контейнерные нагрузки и управляет их жизненным циклом в кластере.",
+          "signal": "9 декабря вышел `v1.37.4`. В этом патче административный доступ к устройству через Dynamic Resource Allocation перестал помечать его как занятое.",
+          "use_case": "На DRA-стенде проверить, что диагностическая задача с административным доступом не мешает планированию обычной GPU-нагрузки.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/kubernetes/kubernetes"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4"
+            },
+            {
+              "label": "Изменение DRA",
+              "url": "https://github.com/kubernetes/kubernetes/commit/8d6157613bf1f2fa2802c49cb61981da8f96f34e"
+            }
+          ]
+        },
+        {
+          "repository": "kubernetes-sigs/kueue",
+          "category": "Очереди GPU-задач",
+          "summary": "Управляет очередями пакетных задач в Kubernetes и допускает их к запуску с учётом квот.",
+          "signal": "8 декабря в `main` исправили метрики ожидания допуска для задач с отложенным выбором топологии. Например, после `ProvisioningRequest` гистограммы теперь учитывают время с момента резервирования квоты, где раньше записывался ноль.",
+          "use_case": "Оценить реальное ожидание пакетных задач, которым перед запуском нужно выделить GPU-узлы.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/kubernetes-sigs/kueue"
+            },
+            {
+              "label": "Влитый PR #20576",
+              "url": "https://github.com/kubernetes-sigs/kueue/pull/20576"
+            }
+          ]
+        },
+        {
+          "repository": "prometheus/prometheus",
+          "category": "Доставка метрик",
+          "summary": "Собирает метрики и отправляет их во внешнее хранилище через Remote Write.",
+          "signal": "В `v3.17.0-rc.1` от 8 декабря появилась экспериментальная настройка `queue_config.shard_by_labels` для распределения рядов по очередям на основе меток. Это новое изменение после патча `v3.13.6` из выпуска за 3 декабря. В дневном Trending — **+43 звезды за день**.",
+          "use_case": "На копии потока метрик сравнить задержку доставки и размер очередей с распределением по меткам и без него.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/prometheus/prometheus"
+            },
+            {
+              "label": "Предрелиз",
+              "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0-rc.1"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "goharbor/harbor",
+          "category": "Контейнерный реестр",
+          "summary": "Хранит контейнерные образы и другие OCI-артефакты, управляет доступом и запускает сканирование.",
+          "signal": "На срезе 9 декабря в общем дневном Trending — **+24 звезды за день**.",
+          "use_case": "В тестовом реестре организовать отдельный проект для образов CI и проверить доступ на публикацию и скачивание с разными ролями.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/goharbor/harbor"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "matthart1983/netwatch",
+          "category": "Сетевая диагностика",
+          "summary": "Показывает в терминале соединения, скорость трафика и счётчики ошибок по сетевым интерфейсам.",
+          "signal": "На срезе 9 декабря в дневном Trending по Rust — **+20 звёзд за день**.",
+          "use_case": "Во время передачи файла на домашний сервер проверить, через какой интерфейс идёт трафик и растут ли счётчики ошибок.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/matthart1983/netwatch"
+            },
+            {
+              "label": "Дневной Trending по Rust",
+              "url": "https://github.com/trending/rust?since=daily"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**Grafana, 15–25 минут.** На тестовой `v13.4.0` задай `[dataproxy] series_limit = 10`. В Explore выполни два Prometheus-запроса, которые возвращают 5 и 20 рядов. Ожидаемый результат — первый открывается, второй выдаёт ошибку превышения лимита. [Настройка и поведение лимита](https://github.com/grafana/grafana/pull/137921)",
+        "**netwatch, 15 минут.** Запусти `netwatch` без повышения привилегий, открой экран **Interfaces** и скопируй тестовый файл на домашний сервер. Ожидаемый результат — на нужном интерфейсе виден всплеск исходящего трафика, а после передачи скорость возвращается к исходной. [Установка и режимы запуска](https://github.com/matthart1983/netwatch#install)"
+      ]
+    }
+  ]
+}

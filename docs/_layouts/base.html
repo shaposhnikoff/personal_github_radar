@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+    <title>{{ page.title | default: site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/assets/radar.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">К содержанию</a>
+    <header class="topbar">
+      <nav class="shell topbar-inner" aria-label="Навигация">
+        <a class="brand" href="{{ '/' | relative_url }}">GitHub Radar</a>
+        <a href="https://github.com/shaposhnikoff/personal_github_radar">Репозиторий</a>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      {{ content }}
+    </main>
+  </body>
+</html>

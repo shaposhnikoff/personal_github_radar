@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-07T06:47:35.830Z",
+      "context": "Срез за 24 часа к 08:45 по Киеву. Главный сигнал для платформенной команды — патчи безопасности Helm 3 и 4. Для homelab стоит посмотреть Beszel, а для стенда с NVIDIA Blackwell — новый Basalt.",
+      "projects": [
+        {
+          "repository": "helm/helm",
+          "category": "Kubernetes и безопасность поставки",
+          "summary": "Устанавливает Kubernetes-приложения из чартов и управляет их обновлениями.",
+          "signal": "7 декабря вышли `v4.3.3` и `v3.22.2`. Обе версии исправляют проверку происхождения зависимостей чарта. В Helm 4 также исправили проверку хеша при кешировании чартов. В выпуске за 4 декабря речь шла об отдельном исправлении rollback в `main`.",
+          "use_case": "Проверить версию Helm в CI-образах, которые собирают чарты с зависимостями из внешних репозиториев.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/helm/helm"
+            },
+            {
+              "label": "Helm 4.3.3",
+              "url": "https://github.com/helm/helm/releases/tag/v4.3.3"
+            },
+            {
+              "label": "Helm 3.22.2",
+              "url": "https://github.com/helm/helm/releases/tag/v3.22.2"
+            }
+          ]
+        },
+        {
+          "repository": "coder/coder",
+          "category": "Платформенная инженерия и MCP",
+          "summary": "Создаёт управляемые окружения для разработчиков и инженерных агентов.",
+          "signal": "7 декабря в `main` добавили регистрацию OAuth-клиентов MCP через Client ID Metadata Documents. Это позволяет подключаться к серверам, которые поддерживают такой способ регистрации без Dynamic Client Registration.",
+          "use_case": "На стенде проверить подключение агентских окружений к внутреннему MCP-сервису с таким OAuth-провайдером.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/coder/coder"
+            },
+            {
+              "label": "Влитый PR #32622",
+              "url": "https://github.com/coder/coder/pull/32622"
+            }
+          ]
+        },
+        {
+          "repository": "jesdga95/basalt",
+          "category": "Inference на NVIDIA Blackwell",
+          "summary": "Запускает MoE-модели на Blackwell и размещает веса экспертов, которые не помещаются в VRAM, в оперативной памяти.",
+          "signal": "В `v0.7.1`, опубликованном 7 декабря по Киеву, исправили потерю хвоста длинного запроса в первой сборке Qwen4-35B-A3B и падение при всплеске из 64 запросов. В дневном Trending — **+304 звезды за день**.",
+          "use_case": "На GPU-стенде сравнить ответы одной модели при одиночном и пакетном запуске.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/jesdga95/basalt"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/jesdga95/basalt/releases/tag/v0.7.1"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "henrygd/beszel",
+          "category": "Мониторинг homelab",
+          "summary": "Собирает метрики хостов и контейнеров, хранит историю и отправляет оповещения.",
+          "signal": "На срезе 7 декабря в дневном Trending по Go — **+21 звезда за день**.",
+          "use_case": "На домашнем Docker-хосте определить, какой контейнер расходует память в часы пик.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/henrygd/beszel"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Быстрый старт",
+              "url": "https://beszel.dev/guide/getting-started"
+            }
+          ]
+        },
+        {
+          "repository": "Niko1221/Strata",
+          "category": "Локальные модели",
+          "summary": "Упрощает загрузку и запуск локальных моделей на Windows, Linux и macOS.",
+          "signal": "На срезе 7 декабря возглавил дневной Trending с **+1 170 звёздами за день**. В `v0.2.28` от 5 декабря появились очередь загрузок, возобновление прерванной загрузки и распознавание уже скачанных файлов.",
+          "use_case": "Подготовить локальный inference-стенд на машине с нестабильным интернетом и использовать уже скачанные веса.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Niko1221/Strata"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28"
+            }
+          ]
+        },
+        {
+          "repository": "Asymptote-Labs/agent-beacon",
+          "category": "Память инженерных агентов",
+          "summary": "Собирает историю сессий разных coding-агентов и позволяет сохранять проверенные решения для повторного использования.",
+          "signal": "В `v1.3.70` от 7 декабря добавили хуки для JetBrains Junie CLI и Amp. На дневном Trending по Go — **+65 звёзд за день**.",
+          "use_case": "Проверить на учебном репозитории, сможет ли второй агент повторить уже найденный способ диагностики CI-сбоя.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Asymptote-Labs/agent-beacon"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Asymptote-Labs/agent-beacon/releases/tag/v1.3.70"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "restic/restic",
+          "category": "Резервное копирование",
+          "summary": "Создаёт зашифрованные резервные копии с дедупликацией и восстанавливает файлы из снимков.",
+          "signal": "На срезе 7 декабря в дневном Trending по Go — **+37 звёзд за день**.",
+          "use_case": "Выборочно восстановить конфигурацию одного homelab-сервиса в отдельный каталог и подтвердить, что копия читается.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/restic/restic"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Документация по восстановлению",
+              "url": "https://restic.readthedocs.io/en/stable/050_restore.html"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**Helm, 15–20 минут.** Отрендери один штатный чарт с одинаковыми values и уже загруженными зависимостями текущей и исправленной версиями Helm. Сравни YAML. Результат — пустой diff для детерминированного чарта или список отличий перед обновлением CI-образа. [Документация `helm template`](https://helm.sh/docs/helm/helm_template/)",
+        "**Beszel, 20–30 минут.** Подключи один тестовый Docker-хост к хабу и на минуту запусти CPU-нагрузку в тестовом контейнере. Проверь, что рост виден на графике нужного контейнера и привязан ко времени теста. [Быстрый старт](https://beszel.dev/guide/getting-started)"
+      ]
+    }
+  ]
+}

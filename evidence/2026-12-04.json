@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-04T06:00:16.695Z",
+      "context": "Срез за 24 часа к 07:58 по Киеву. Проверил дневной и недельный GitHub Trending, README и источники событий. Вошли семь проектов без повторов из вчерашнего выпуска.",
+      "projects": [
+        {
+          "repository": "opentofu/opentofu",
+          "category": "Infrastructure as Code",
+          "summary": "Строит план изменений облачной инфраструктуры и применяет его с учётом сохранённого состояния.",
+          "signal": "3 декабря в `main` исправили перенос между типами ресурсов, которые используют `resource identity`. Теперь при преобразовании состояния OpenTofu обновляет идентификатор или поручает его преобразование провайдеру. Исправление пока в основной ветке.",
+          "use_case": "При миграции модуля на новый тип ресурса проверить на копии state, что план показывает перенос без пересоздания.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/opentofu/opentofu"
+            },
+            {
+              "label": "PR #4712",
+              "url": "https://github.com/opentofu/opentofu/pull/4712"
+            }
+          ]
+        },
+        {
+          "repository": "renovatebot/renovate",
+          "category": "CI/CD",
+          "summary": "Находит версии зависимостей в репозитории и предлагает обновления через PR.",
+          "signal": "В `45.14.0` от 3 декабря Renovate научился распознавать версии утилит в параметре `tool` у `taiki-e/install-action` и читать changelog из Azure DevOps.",
+          "use_case": "В общих GitHub Actions workflow автоматически обновлять версии Cosign, ShellCheck и других утилит, установленных через этот action.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.14.0"
+            }
+          ]
+        },
+        {
+          "repository": "langfuse/langfuse",
+          "category": "LLMOps",
+          "summary": "Собирает трассы LLM-приложений и показывает задержки, расходы и результаты оценок.",
+          "signal": "В `v4.93.0` от 3 декабря добавили виджеты с несколькими запросами и формулами. Редактор доступен через опцию **New dashboards** в Feature preview.",
+          "use_case": "На одном графике сравнить стоимость успешного ответа у двух моделей по данным одного набора оценок.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/langfuse/langfuse"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/langfuse/langfuse/releases/tag/v4.93.0"
+            },
+            {
+              "label": "Описание редактора",
+              "url": "https://github.com/langfuse/langfuse/pull/20730"
+            }
+          ]
+        },
+        {
+          "repository": "helm/helm",
+          "category": "Kubernetes",
+          "summary": "Устанавливает и обновляет Kubernetes-приложения из чартов, хранит историю их релизов.",
+          "signal": "4 декабря в `main` влили исправление для неудачного rollback. Ошибка хука или подготовки ресурсов теперь переводит ревизию в `failed`. Раньше `pending-rollback` мог блокировать следующие операции. Исправление пока в основной ветке.",
+          "use_case": "В стенде с Helm SDK проверить, что после сбоя rollback-хука оператор может повторить операцию.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/helm/helm"
+            },
+            {
+              "label": "PR #33001",
+              "url": "https://github.com/helm/helm/pull/33001"
+            }
+          ]
+        },
+        {
+          "repository": "ollama/ollama",
+          "category": "Локальный inference",
+          "summary": "Запускает языковые модели локально и предоставляет к ним HTTP API.",
+          "signal": "Версия `v0.40.21` от 4 декабря добавила `Qwen4-35B-A3B` и обновила движок `llama.cpp` до `b12973`.",
+          "use_case": "На inference-стенде с достаточной памятью сравнить новую модель с действующей по времени до первого токена и доле корректных JSON-ответов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ollama/ollama"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+            }
+          ]
+        },
+        {
+          "repository": "backnotprop/plannotator",
+          "category": "Ревью работы агентов",
+          "summary": "Открывает планы и диффы агентов в браузере, где можно оставить комментарии и вернуть их в рабочую сессию.",
+          "signal": "На срезе 4 декабря GitHub показал **+1 153 звезды за неделю**. В `v0.29.18`, вышедшем утром, обсуждение можно открыть в отдельной вкладке, а сессию Mistral Vibe — запустить из Inbox.",
+          "use_case": "Прокомментировать шаги миграции кластера до того, как агент начнёт менять манифесты.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/backnotprop/plannotator"
+            },
+            {
+              "label": "Недельный Trending",
+              "url": "https://github.com/trending?since=weekly"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.18"
+            }
+          ]
+        },
+        {
+          "repository": "getarcaneapp/arcane",
+          "category": "Homelab",
+          "summary": "Даёт веб-панель для управления контейнерами, Compose-проектами и резервными копиями на Docker-хостах.",
+          "signal": "На срезе 4 декабря в дневном Trending по Go — **+27 звёзд за день**. В релизе `v3.2.1` от 30 ноября глобальные задания резервного копирования проектов распространили на удалённые окружения.",
+          "use_case": "Централизованно запускать бэкапы Compose-проектов на двух домашних Docker-хостах.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/getarcaneapp/arcane"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/getarcaneapp/arcane/releases/tag/v3.2.1"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**Renovate, 15–20 минут.** В тестовом workflow добавь `taiki-e/install-action` с `tool: wasmtime@46.0.0`. Запусти Renovate `45.14.0` с `LOG_LEVEL=debug` и флагами `--platform=local --dry-run=extract`. Ожидаемый результат — `wasmtime` и версия `46.0.0` видны в журнале как отдельная зависимость. [Режим локальной проверки](https://docs.renovatebot.com/modules/platform/local/)",
+        "**Plannotator, 20–25 минут.** Открой через `plannotator review --patch-file` тестовый diff Helm-чарта. Оставь комментарий к строке, например к удалённому readiness probe, и проверь, что в результате ревью сохранилась привязка к файлу и строке. [Команды ревью](https://github.com/backnotprop/plannotator/tree/v0.29.18#code-review)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+---
+layout: base
+---
+<header class="masthead">
+  <h1>GitHub Radar</h1>
+  <p>{{ site.description | escape }}.</p>
+</header>
+
+{% assign latest = site.posts.first %}
+{% if latest %}
+  <section class="latest" aria-labelledby="latest-title">
+    <p class="section-label">Последний выпуск</p>
+    <h2 id="latest-title">
+      <a href="{{ latest.url | relative_url }}"><time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: '%d.%m.%Y' }}</time></a>
+    </h2>
+    {% if latest.description %}<p>{{ latest.description | escape }}</p>{% endif %}
+    <a class="read-link" href="{{ latest.url | relative_url }}">Читать выпуск <span aria-hidden="true">→</span></a>
+  </section>
+  {% if site.posts.size > 1 %}
+    <section class="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title">Архив выпусков</h2>
+      <ol class="archive-list">
+        {% for post in site.posts offset:1 %}
+          <li>
+            <a class="archive-entry" href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%d.%m.%Y' }}</time>
+              <span class="entry-topics">{{ post.description | escape }}</span>
+              <span class="entry-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+{% else %}
+  <p>Выпусков пока нет.</p>
+{% endif %}

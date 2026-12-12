@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-08T06:00:23.528Z",
+      "context": "Срез на 07:58 по Киеву. Перед обновлением стоит проверить запросы с `extra_filters` в VictoriaMetrics и межпровайдерные ссылки в Traefik. Из дневного Trending выделился Magnitude с поддержкой нескольких GPU.",
+      "projects": [
+        {
+          "repository": "VictoriaMetrics/VictoriaMetrics",
+          "category": "Observability",
+          "summary": "Хранит временные ряды и обслуживает запросы PromQL и MetricsQL.",
+          "signal": "`v1.158.0` опубликовали на GitHub 7 декабря, changelog датирован 4 декабря. Повторяющиеся параметры `extra_filters` теперь объединяются через `AND`. Для объединения через `OR` нужно передать одно выражение с `or`. Изменяющие состояние административные операции теперь требуют `POST`.",
+          "use_case": "Перед обновлением проверить запросы дашбордов с несколькими фильтрами и скрипты создания снимков.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/VictoriaMetrics/VictoriaMetrics"
+            },
+            {
+              "label": "Релиз и примечания к обновлению",
+              "url": "https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.158.0"
+            }
+          ]
+        },
+        {
+          "repository": "traefik/traefik",
+          "category": "Kubernetes ingress",
+          "summary": "Маршрутизирует трафик к приложениям в Kubernetes и Docker.",
+          "signal": "В `v3.8.1` от 7 декабря пустой список `crossProviderNamespaces` стал запрещать межпровайдерные ссылки. Также исправили обработку TLS-настроек для роутеров на общем entry point.",
+          "use_case": "Проверить ingress-конфигурации, где маршруты используют middleware другого провайдера.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/traefik/traefik"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/traefik/traefik/releases/tag/v3.8.1"
+            },
+            {
+              "label": "Миграция",
+              "url": "https://doc.traefik.io/traefik/v3.8/migrate/v3/#v381"
+            }
+          ]
+        },
+        {
+          "repository": "aws/karpenter-provider-aws",
+          "category": "AWS и масштабирование",
+          "summary": "Подбирает и запускает EC2-узлы для подов, которым не хватает ресурсов в кластере.",
+          "signal": "В `v1.15.4` от 7 декабря контроллер запускает узлы только из созданных им Launch Templates и ссылается на конкретные ID и версию шаблона. После перезапуска шаблоны создаются заново.",
+          "use_case": "На тестовом EKS проверить создание узлов после обновления контроллера и учесть смену шаблонов в операционных проверках.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/aws/karpenter-provider-aws"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.15.4"
+            },
+            {
+              "label": "Описание изменения",
+              "url": "https://github.com/aws/karpenter-provider-aws/pull/10023"
+            }
+          ]
+        },
+        {
+          "repository": "magnitudedev/magnitude",
+          "category": "Локальный inference",
+          "summary": "Распределяет веса моделей между GPU, оперативной памятью и SSD.",
+          "signal": "В `0.3.20` от 8 декабря добавили inference на нескольких GPU и предварительный просмотр размещения модели. На дневном Trending GitHub показал **+1 026 звёзд за день**.",
+          "use_case": "Оценить, как распределится одна модель по двум картам с разным объёмом видеопамяти.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/magnitudedev/magnitude"
+            },
+            {
+              "label": "Релиз CLI",
+              "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev%2Fcli%400.3.20"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "k3s-io/k3s",
+          "category": "Kubernetes на edge",
+          "summary": "Упаковывает Kubernetes и основные компоненты кластера в один бинарник.",
+          "signal": "8 декабря в `main` добавили режим `weighted-random` для распределения новых соединений агентов между здоровыми API-серверами. На дневном Trending по Go — **+25 звёзд за день**.",
+          "use_case": "На стенде с тремя control-plane узлами проверить, исчезнет ли перекос в числе соединений между API-серверами.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/k3s-io/k3s"
+            },
+            {
+              "label": "Влитый PR #15007",
+              "url": "https://github.com/k3s-io/k3s/pull/15007"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "home-assistant/core",
+          "category": "Homelab и локальные ассистенты",
+          "summary": "Объединяет домашние устройства и запускает автоматизации.",
+          "signal": "В `2026.12.1` от 7 декабря интеграция `llama.cpp` стала обрабатывать все фрагменты вызовов инструментов, пришедшие в одном блоке потока. Ранее часть аргументов могла теряться.",
+          "use_case": "Проверить команду локальному ассистенту, которая читает состояния двух датчиков за один запрос.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/home-assistant/core"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/home-assistant/core/releases/tag/2026.12.1"
+            },
+            {
+              "label": "Исправление #195880",
+              "url": "https://github.com/home-assistant/core/pull/195880"
+            }
+          ]
+        },
+        {
+          "repository": "mostlygeek/llama-swap",
+          "category": "Маршрутизация локальных моделей",
+          "summary": "Даёт единый API к локальным inference-серверам и загружает нужную модель по запросу.",
+          "signal": "На срезе 8 декабря в дневном Trending по Go — **+15 звёзд за день**. Версия `v280` от 7 декабря при освобождении памяти отдаёт приоритет простаивающим моделям и исправляет совместимость потоковых ответов с LiteLLM.",
+          "use_case": "На одном GPU обслуживать модели для чата и генерации кода, сохраняя активный запрос при переключении.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/mostlygeek/llama-swap"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/mostlygeek/llama-swap/releases/tag/v280"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**VictoriaMetrics, 15–20 минут.** На `v1.158.0` возьми три тестовых ряда: один совпадает только по `env`, второй только по `team`, третий по обоим. Сравни запрос с двумя параметрами `extra_filters` и запрос с одним выражением через `or`. Ожидаемый результат — один ряд в первом случае и три во втором. [Синтаксис фильтров](https://docs.victoriametrics.com/victoriametrics/keyconcepts/#filtering-by-multiple-or-filters)",
+        "**Magnitude, 20–30 минут на машине с двумя GPU.** Проверь в интерфейсе, что видны обе карты, и сравни предварительное размещение уже загруженной модели на одной карте и на двух. Результат — два плана размещения, по которым видно, задействована ли вторая карта и как распределяются веса. [Описание multi-GPU в релизе](https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev%2Fcli%400.3.20)"
+      ]
+    }
+  ]
+}

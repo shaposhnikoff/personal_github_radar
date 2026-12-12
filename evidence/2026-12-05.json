@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-05T16:41:37.801Z",
+      "context": "Срез за 24 часа к 18:39 по Киеву. Проверил дневной и недельный GitHub Trending, README и источники событий. Семь проектов без повторов из выпусков за 3 и 4 декабря.",
+      "projects": [
+        {
+          "repository": "sgl-project/sglang",
+          "category": "GPU inference",
+          "summary": "Обслуживает языковые и мультимодальные модели и распределяет запросы между воркерами.",
+          "signal": "5 декабря вышел `v1.0.0`. Rust-роутер `sgl-router` заменил `sgl-model-gateway`, административные маршруты требуют отдельного ключа, а часть ранее игнорируемых настроек теперь вызывает явную ошибку.",
+          "use_case": "Перед обновлением общего inference-кластера проверить параметры запуска и разделение ключей для приложений и операторов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/sgl-project/sglang"
+            },
+            {
+              "label": "Релиз и руководство по обновлению",
+              "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0"
+            }
+          ]
+        },
+        {
+          "repository": "Infisical/infisical",
+          "category": "Секреты и CI/CD",
+          "summary": "Централизует хранение секретов и доставляет их в приложения, Kubernetes и CI.",
+          "signal": "5 декабря вышел `v0.167.23` с синхронизацией секретов в Buildkite и сканированием только новых коммитов PR. В дневном Trending GitHub показал **+513 звёзд за день**.",
+          "use_case": "Проверить ротацию тестового секрета из одного источника до его использования в Buildkite pipeline.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Infisical/infisical"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Infisical/infisical/releases/tag/v0.167.23"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "cloudnative-pg/cloudnative-pg",
+          "category": "PostgreSQL в Kubernetes",
+          "summary": "Управляет кластерами PostgreSQL в Kubernetes, включая репликацию и переключение на резервную реплику.",
+          "signal": "4 декабря вышел `v1.31.0-rc2`. Оператор теперь публикует кворум для failover только после того, как достаточно синхронных реплик записали WAL до текущей позиции primary.",
+          "use_case": "На стенде с синхронной репликацией проверить, что при отставании реплик failover блокируется до восстановления кворума.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/cloudnative-pg/cloudnative-pg"
+            },
+            {
+              "label": "Предрелиз",
+              "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/tag/v1.31.0-rc2"
+            }
+          ]
+        },
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "category": "MCP и тестирование",
+          "summary": "Позволяет вручную или из CI проверить, какие инструменты публикует MCP-сервер и что он возвращает на вызовы.",
+          "signal": "В `2.18.0` от 5 декабря CLI типизирует `--tool-arg` по схеме инструмента. Терминальные клиенты также начали экранировать управляющие символы в ответах сервера.",
+          "use_case": "Добавить в CI проверку, что строковый идентификатор вроде `00123` доходит до внутреннего MCP-инструмента со всеми ведущими нулями.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/modelcontextprotocol/inspector"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.18.0"
+            }
+          ]
+        },
+        {
+          "repository": "jundot/omlx",
+          "category": "Локальный inference на Mac",
+          "summary": "Поднимает на Apple Silicon API для моделей с пакетной обработкой запросов и кешированием контекста в памяти и на SSD.",
+          "signal": "На срезе 5 декабря в дневном Trending — **+75 звёзд за день**. В `v0.8.5` от 4 декабря добавили Qwen4 и экспериментальный движок Transformers для моделей без порта на MLX.",
+          "use_case": "Замерить, насколько повторно используемый контекст ускоряет локального помощника, который читает одни и те же runbook.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/jundot/omlx"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/jundot/omlx/releases/tag/v0.8.5"
+            }
+          ]
+        },
+        {
+          "repository": "FiloSottile/age",
+          "category": "Шифрование файлов",
+          "summary": "Шифрует файлы и потоки данных из командной строки.",
+          "signal": "На срезе 5 декабря в дневном Trending по Go — **+49 звёзд за день**. Начиная с `v1.4.0` от 1 декабря, `age-keygen` по умолчанию создаёт постквантовые ключи, а `age` предупреждает об использовании прежних ключей.",
+          "use_case": "Перед переходом на новый тип ключей проверить, что среда восстановления бэкапов умеет расшифровывать новые архивы.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/FiloSottile/age"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/FiloSottile/age/releases/tag/v1.4.0"
+            }
+          ]
+        },
+        {
+          "repository": "grafana/agento11y",
+          "category": "Observability инженерных агентов",
+          "summary": "Собирает данные о сессиях coding-агентов, включая вызовы инструментов, расход токенов и стоимость.",
+          "signal": "На срезе 5 декабря появился в дневном Trending по Go с **+19 звёздами за день**. Доступен режим **Local only**, в котором сессии остаются на машине.",
+          "use_case": "Дать двум агентам одну тестовую задачу и сравнить число вызовов инструментов и расход токенов.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/grafana/agento11y"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Настройка локального режима",
+              "url": "https://github.com/grafana/agento11y/tree/main/plugins/agento11y#configure"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**oMLX, 20–30 минут.** На Mac с Apple Silicon загрузи небольшую MLX-модель и запусти встроенный бенчмарк с тестом частичного попадания в кеш префикса. Запиши скорость обработки входа и генерации в токенах в секунду. Результат — замер, по которому видно, даёт ли общий контекст выигрыш на твоём Mac. [Описание бенчмарка](https://github.com/jundot/omlx/tree/v0.8.5#performance-benchmark)",
+        "**age, 15–20 минут.** Сгенерируй тестовый ключ через `age-keygen` из `v1.4.0`, зашифруй небольшой файл и расшифруй его в среде, где обычно восстанавливаешь бэкапы. Сравни SHA-256 исходника и восстановленной копии. Результат — совпавшие хеши или конкретная ошибка совместимости. [Пример работы с age](https://github.com/FiloSottile/age/tree/v1.4.0#usage)"
+      ]
+    }
+  ]
+}

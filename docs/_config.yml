@@ -1,0 +1,14 @@
+title: GitHub Radar
+description: Ежедневная сводка о DevOps, платформенной инженерии и AI Infrastructure
+lang: ru
+timezone: Europe/Kyiv
+url: https://shaposhnikoff.github.io
+baseurl: /personal_github_radar
+permalink: /issues/:year-:month-:day/
+markdown: kramdown
+defaults:
+  - scope:
+      path: ''
+      type: posts
+    values:
+      layout: issue

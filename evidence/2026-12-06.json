@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "timezone": "Europe/Kyiv",
+  "provenance": "Восстановлено из текста опубликованной сводки. Исторические показатели Trending приведены по тексту на момент выпуска.",
+  "editions": [
+    {
+      "published_at": "2026-12-06T06:46:09.076Z",
+      "context": "Срез на 08:44 по Киеву. Проверил дневной и недельный GitHub Trending и сверил находки с выпусками за 3–5 декабря. Главные сигналы — исправление утечки секретов в GoReleaser и корректный учёт тарифов Bedrock в LiteLLM.",
+      "projects": [
+        {
+          "repository": "goreleaser/goreleaser",
+          "category": "CI/CD",
+          "summary": "Собирает релизные бинарники, упаковывает их и публикует артефакты из CI.",
+          "signal": "6 декабря вышел `v2.20.5`, который маскирует секреты в логах и сообщениях об ошибках. GitHub также показал **+11 звёзд за день** в Trending по Go.",
+          "use_case": "В общем workflow публикации CLI-утилит, где сборка использует токены реестра или ключи подписи.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/goreleaser/goreleaser"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/goreleaser/goreleaser/releases/tag/v2.20.5"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "BerriAI/litellm",
+          "category": "AI Infrastructure и FinOps",
+          "summary": "Даёт приложениям единый API к разным поставщикам моделей и учитывает расходы по ключам.",
+          "signal": "После выпуска от 3 декабря появился новый LTS-патч `v1.108.26`. Он вышел 5 декабря и исправил передачу уровня обслуживания в Bedrock Invoke и расчёт стоимости по тарифу, который Bedrock фактически применил.",
+          "use_case": "Сверить расходы команды в LiteLLM с данными Bedrock для запросов, отправленных с разными уровнями обслуживания.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/BerriAI/litellm"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.26"
+            },
+            {
+              "label": "Исправление Bedrock",
+              "url": "https://github.com/BerriAI/litellm/pull/56381"
+            }
+          ]
+        },
+        {
+          "repository": "ggml-org/llama.cpp",
+          "category": "Локальный inference",
+          "summary": "Запускает GGUF-модели на CPU и GPU и может обслуживать запросы через HTTP API.",
+          "signal": "В ночной сборке `b13024` от 6 декабря чтение весов экспертов MoE с диска и их передача на GPU теперь могут идти параллельно. В дневном Trending GitHub показал **+173 звезды за день**.",
+          "use_case": "На машине, где веса MoE не помещаются в память, сравнить обработку первого запроса до и после обновления с одной моделью и одинаковым контекстом.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            },
+            {
+              "label": "Сборка",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024"
+            },
+            {
+              "label": "Замеры авторов PR",
+              "url": "https://github.com/ggml-org/llama.cpp/pull/33698"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ]
+        },
+        {
+          "repository": "juanfont/headscale",
+          "category": "Сети и homelab",
+          "summary": "Позволяет самостоятельно управлять сетью из клиентов Tailscale.",
+          "signal": "На срезе 6 декабря в дневном Trending по Go — **+59 звёзд за день**.",
+          "use_case": "Подключить ноутбук к отдельной тестовой подсети homelab через subnet router и проверить ограничения доступа для второго клиента.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/juanfont/headscale"
+            },
+            {
+              "label": "Дневной Trending по Go",
+              "url": "https://github.com/trending/go?since=daily"
+            },
+            {
+              "label": "Документация по маршрутам",
+              "url": "https://headscale.net/stable/ref/routes/"
+            }
+          ]
+        },
+        {
+          "repository": "ChromeDevTools/chrome-devtools-mcp",
+          "category": "MCP и диагностика",
+          "summary": "Даёт инженерному агенту доступ к консоли, сетевым запросам и трассам производительности Chrome.",
+          "signal": "На срезе 6 декабря в дневном Trending — **+345 звёзд за день**. В `1.15.0` от 2 декабря добавили манифест плагина для Codex и завершение простаивающего CLI-демона по таймауту.",
+          "use_case": "Разобрать замедление страницы внутреннего портала по сетевым запросам и работе главного потока.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/releases/tag/chrome-devtools-mcp-v1.15.0"
+            }
+          ]
+        },
+        {
+          "repository": "unslothai/unsloth",
+          "category": "Дообучение моделей",
+          "summary": "Даёт локальный интерфейс для запуска и дообучения моделей.",
+          "signal": "На срезе 6 декабря в дневном Trending — **+181 звезда за день**. В бета-версии `v0.1.929-beta` от 4 декабря добавили обучение LoRA на скачанной GGUF-модели и запуск чата с полученным адаптером.",
+          "use_case": "Дообучить небольшую модель на примерах классификации CI-сбоев и сравнить точность базовой модели и адаптера на отложенных примерах.",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/unslothai/unsloth"
+            },
+            {
+              "label": "Дневной Trending",
+              "url": "https://github.com/trending?since=daily"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta"
+            }
+          ]
+        }
+      ],
+      "practical_checks": [
+        "**GoReleaser, 15–20 минут.** В тестовом Go-репозитории запусти `goreleaser release --snapshot` на `v2.20.5`. Ожидаемый результат — в `dist/` появились архивы и файл контрольных сумм, а публикация на GitHub не запускалась. [Быстрый старт](https://goreleaser.com/getting-started/quick-start/)",
+        "**Chrome DevTools MCP, 20–25 минут.** Сними трассу загрузки локальной страницы в отдельном профиле Chrome. Внеси одно изменение, например отложи загрузку некритичного скрипта, и повтори замер. Результат — две трассы, по которым можно сравнить время выполнения скрипта и длительность задач главного потока. [Пример записи трассы](https://github.com/ChromeDevTools/chrome-devtools-mcp/tree/chrome-devtools-mcp-v1.15.0#your-first-prompt)"
+      ]
+    }
+  ]
+}
