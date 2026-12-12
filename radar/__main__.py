@@ -157,7 +157,11 @@ def validate(draft: dict, candidates: list[dict]) -> dict:
     except (TypeError, ValueError):
         focus = ""
     try:
-        description = editorial_text(draft.get("description"), 155) if kept else ""
+        description = (
+            editorial_text(draft.get("description"), 155)
+            if kept and len(kept) == len(projects)
+            else ""
+        )
     except (TypeError, ValueError):
         description = ""
     if not description:

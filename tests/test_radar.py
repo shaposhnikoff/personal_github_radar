@@ -98,3 +98,11 @@ def test_model_cannot_add_unverified_markup_or_links(value):
     draft["projects"][0]["summary"] = value
     with pytest.raises(ValueError):
         validate(draft, [project])
+
+
+def test_index_description_excludes_projects_dropped_after_validation():
+    project, draft = sample()
+    discarded = {**draft["projects"][0], "repository": "unverified/project"}
+    draft["projects"].append(discarded)
+    draft["description"] = "Radar и unverified/project"
+    assert validate(draft, [project])["description"] == "owner/radar"
