@@ -2,7 +2,8 @@
 
 ```mermaid
 flowchart TD
-  Start[Schedule, manual run or website push] --> Discover[Verify public GitHub sources]
+  Start[Schedule, manual run or configuration push] --> Settings[Read topics and sources from radar.toml]
+  Settings --> Discover[Verify public GitHub sources]
   Discover --> Draft[Generate and validate the DeepSeek draft]
   Draft --> Artifact[Upload article and evidence]
   Artifact --> Saved{This run already has a version}

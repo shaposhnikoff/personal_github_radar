@@ -12,45 +12,9 @@ from typing import Any
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
+from radar.config import REPOSITORY, RadarConfig
+
 GITHUB = "https://github.com/"
-REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+"
-TOPICS = (
-    ("Kubernetes и GitOps", ("GitOps Kubernetes", "OCI Helm controller")),
-    ("CI/CD и supply chain", ("runner build cache", "SBOM artifact signing")),
-    ("IaC и FinOps", ("OpenTofu Terraform", "Kubernetes FinOps cost")),
-    ("Observability и Linux", ("OpenTelemetry collector", "eBPF observability")),
-    ("GPU и inference", ("GPU inference serving", "LLM inference benchmark")),
-    ("MCP и инженерные агенты", ("MCP inspector", "agent evaluation infrastructure")),
-    ("Homelab и edge", ("homelab self-hosted", "ESP32 Home Assistant")),
-)
-WATCH = (
-    "argoproj/argo-cd",
-    "fluxcd/flux2",
-    "helm/helm",
-    "kubernetes/kubernetes",
-    "opentofu/opentofu",
-    "pulumi/pulumi",
-    "aws/karpenter-provider-aws",
-    "opencost/opencost",
-    "grafana/alloy",
-    "prometheus/prometheus",
-    "open-telemetry/opentelemetry-collector",
-    "cilium/cilium",
-    "bpftrace/bpftrace",
-    "actions/runner",
-    "moby/buildkit",
-    "renovatebot/renovate",
-    "sigstore/cosign",
-    "anchore/syft",
-    "vllm-project/vllm",
-    "sgl-project/sglang",
-    "ggml-org/llama.cpp",
-    "modelcontextprotocol/inspector",
-    "kagent-dev/kagent",
-    "langfuse/langfuse",
-    "home-assistant/core",
-    "esphome/esphome",
-)
 SECRET = re.compile(r"gh[pousr]_[\w]{12,}|sk-[\w-]{12,}|-----BEGIN .*PRIVATE KEY-----")
 EXAMPLE = re.compile(
     r"quick[ -]?start|getting started|usage|installation|docker run|kubectl |\bexample",
@@ -161,9 +125,7 @@ def verified_release(releases: list[dict], name: str, now: datetime, seen: set[s
     return None
 
 
-def verify(
-    name: str, trends: list[dict], seen: set[str], now: datetime, is_focus: bool
-) -> dict | None:
+def verify(name: str, trends: list[dict], seen: set[str], now: datetime) -> dict | None:
     """Verify repository metadata, README and at least one dated signal."""
     repo = api(f"repos/{name}")
     if (
@@ -207,55 +169,81 @@ def verify(
         "license": (repo.get("license") or {}).get("spdx_id"),
         "stars_total": repo["stargazers_count"],
         "readme": document[:1_050],
-        "focus_search": is_focus,
         "signals": signals,
     }
 
 
-def discover(now: datetime, day: date, archive: Path) -> dict:
+def compose_query(term: str, day: date, min_stars: int) -> str:
+    """Apply default GitHub Search qualifiers unless the query defines them."""
+    defaults = {
+        "in": "name,description,readme",
+        "stars": f">={min_stars}",
+        "pushed": f">={day - timedelta(days=7)}",
+    }
+    qualifiers = [
+        f"{name}:{value}"
+        for name, value in defaults.items()
+        if not re.search(rf"(?:^|\s){name}:", term, re.IGNORECASE)
+    ]
+    return " ".join([term, *qualifiers])
+
+
+def discover(now: datetime, day: date, archive: Path, config: RadarConfig) -> dict:
     """Query Trending, GitHub Search and release feeds, then verify each candidate."""
     limitations = []
     trends: dict[str, list[dict]] = {}
     checked_trending = []
-    for language, period in (("", "daily"), ("", "weekly"), ("/go", "daily")):
-        url = f"{GITHUB}trending{language}?since={period}"
+    for period, language in config.feeds:
+        path = "" if language == "all" else "/" + quote(language, safe="")
+        url = f"{GITHUB}trending{path}?since={period}"
         try:
             found = parse_trending(fetch(url), url, period, now.isoformat())
         except (OSError, ValueError):
             found = {}
         if not found:
-            limitations.append(f"GitHub Trending {language or 'all'} ({period}) недоступен.")
+            limitations.append(f"GitHub Trending {language} ({period}) недоступен.")
             continue
         checked_trending.append(url)
         for name, signal in list(found.items())[:12]:
             trends.setdefault(name, []).append(signal)
 
-    focus, synonyms = TOPICS[(day.toordinal() // 2) % len(TOPICS)]
-    queries = [
-        f"{term} in:name,description,readme stars:>=15 pushed:>={day - timedelta(days=7)}"
-        for term in synonyms
-    ]
-    focus_repos = set()
-    for query in queries:
+    searchable = [topic for topic in config.topics if topic.queries]
+    rotating = [topic for topic in searchable if not topic.always_search] or searchable
+    focus = rotating[(day.toordinal() // 2) % len(rotating)] if rotating else None
+    active_topics = [topic for topic in searchable if topic == focus or topic.always_search]
+    queries: dict[str, set[str]] = {}
+    for topic in active_topics:
+        for term in topic.queries:
+            query = compose_query(term, day, config.min_stars)
+            queries.setdefault(query, set()).add(topic.name)
+
+    repository_topics: dict[str, set[str]] = {}
+    for topic in config.topics:
+        for repository in topic.repositories:
+            repository_topics.setdefault(repository.lower(), set()).add(topic.name)
+    for query, topics in queries.items():
         try:
             result = api(
-                "search/repositories?" + urlencode({"q": query, "sort": "updated", "per_page": 5})
+                "search/repositories?"
+                + urlencode({"q": query, "sort": "updated", "per_page": config.results_per_query})
             )
         except (RuntimeError, subprocess.TimeoutExpired):
             result = None
         if result is None:
             limitations.append("Один запрос GitHub Search недоступен.")
             continue
-        focus_repos.update(item["full_name"].lower() for item in result["items"])
+        for item in result["items"]:
+            repository_topics.setdefault(item["full_name"].lower(), set()).update(topics)
 
     seen = prior_signals(archive, day)
-    names = list(dict.fromkeys([*trends, *sorted(focus_repos), *(name.lower() for name in WATCH)]))
+    names = list(dict.fromkeys([*trends, *repository_topics]))
 
     def check(name: str) -> tuple[dict | None, bool]:
         try:
-            return verify(
-                name, trends.get(name, []), seen.get(name, set()), now, name in focus_repos
-            ), False
+            verified = verify(name, trends.get(name, []), seen.get(name, set()), now)
+            if verified:
+                verified["radar_topics"] = sorted(repository_topics.get(name, ()))
+            return verified, False
         except (RuntimeError, subprocess.TimeoutExpired, ValueError):
             return None, True
 
@@ -267,8 +255,10 @@ def discover(now: datetime, day: date, archive: Path) -> dict:
             f"GitHub API не позволил проверить {unavailable} из {len(names)} кандидатов."
         )
     return {
-        "focus_direction": focus,
-        "queries": queries,
+        "focus_direction": focus.name if focus else "",
+        "search_topics": [topic.name for topic in active_topics],
+        "priority_topics": [topic.name for topic in config.topics if topic.always_search],
+        "queries": list(queries),
         "checked_trending": checked_trending,
         "candidate_count": len(names),
         "verified": [project for project, _ in checked if project],

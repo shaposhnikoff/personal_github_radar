@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'radar/**'
+      - 'radar.toml'
       - '.github/workflows/pages.yml'
       - '.python-version'
       - 'pyproject.toml'

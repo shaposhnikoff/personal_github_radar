@@ -13,6 +13,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from radar.config import load_config
 from radar.sources import GITHUB, SECRET, discover, timestamp
 
 KYIV = ZoneInfo("Europe/Kyiv")
@@ -34,6 +35,9 @@ Cloud/Platform Architecture и изучает AI Infrastructure. Пиши по-�
  "trials":[{"repository":"owner/repo","minutes":20,"inputs":"Входные данные и необходимые условия",
  "action":"Краткое действие","success":"Наблюдаемый результат"}]}
 Отбери до семи записей по практической ценности, свежести и простоте проверки.
+Рассмотри находки для тем из priority_topics отдельно. При равной практической
+ценности учитывай эти темы. radar_topics показывает совпадения поисковых запросов
+или списков наблюдения, релевантность всё равно проверяй по описанию и README.
 Если сигналов мало, используй до двух сигналов за 7 дней. Сигнал за неделю или с
 within_24_hours=false учитывай как расширение. Если есть четыре свежие находки, обойдись ими.
 Для релиза укажи одно полезное изменение из notes, без догадок. Для тренда не придумывай обновление.
@@ -178,7 +182,11 @@ def validate(draft: dict, candidates: list[dict]) -> dict:
 def deepseek(key: str, model: str, research: dict) -> dict:
     """Ask DeepSeek for a bounded JSON draft and retry an invalid or transient response."""
     candidates = research["verified"]
-    data = {"focus_direction": research["focus_direction"], "verified_projects": candidates}
+    data = {
+        "focus_direction": research["focus_direction"],
+        "priority_topics": research["priority_topics"],
+        "verified_projects": candidates,
+    }
     retry = ""
     for attempt in range(2):
         request = Request(
@@ -306,6 +314,8 @@ def render(now: datetime, research: dict, report: dict, model: str | None) -> tu
         "model": model,
         "focus": report["focus"],
         "focus_repositories": report["focus_repositories"],
+        "search_topics": research.get("search_topics", []),
+        "priority_topics": research.get("priority_topics", []),
         "queries": research["queries"],
         "trending": research["checked_trending"],
         "candidate_count": research["candidate_count"],
@@ -327,6 +337,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--archive", type=Path, default=Path("evidence"))
+    parser.add_argument("--config", type=Path, default=Path("radar.toml"))
     parser.add_argument("--sources-only", action="store_true")
     parser.add_argument("--as-of", type=timestamp)
     args = parser.parse_args()
@@ -335,7 +346,7 @@ def main() -> None:
         raise RuntimeError("Configure the DEEPSEEK_API_KEY GitHub Actions secret")
     now = args.as_of or datetime.now(UTC)
     day = now.astimezone(KYIV).date()
-    research = discover(now, day, args.archive)
+    research = discover(now, day, args.archive, load_config(args.config))
     args.output.mkdir(parents=True, exist_ok=True)
     if args.sources_only:
         # The public preview contains verified metadata, without raw README text.
@@ -368,6 +379,6 @@ def main() -> None:
 if __name__ == "__main__":
     try:
         main()
-    except (RuntimeError, OSError, ValueError) as error:
+    except (RuntimeError, OSError, TypeError, ValueError) as error:
         print(f"Radar: {error}", file=sys.stderr)
         sys.exit(1)

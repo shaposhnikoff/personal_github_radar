@@ -1,0 +1,63 @@
+# GitHub Trending languages. "all" uses the global page.
+[trending]
+daily = ["all", "go"]
+weekly = ["all"]
+
+[search]
+results_per_query = 5
+min_stars = 15
+
+# One regular topic supplies the focus search. Set always_search for daily coverage.
+# Repositories are checked every run, regardless of the focus.
+[[topics]]
+name = "Kubernetes и GitOps"
+queries = ["GitOps Kubernetes", "OCI Helm controller"]
+repositories = ["argoproj/argo-cd", "fluxcd/flux2", "helm/helm", "kubernetes/kubernetes", "cilium/cilium"]
+
+[[topics]]
+name = "CI/CD и supply chain"
+queries = ["runner build cache", "SBOM artifact signing"]
+repositories = ["actions/runner", "moby/buildkit", "renovatebot/renovate", "sigstore/cosign", "anchore/syft"]
+
+[[topics]]
+name = "IaC и FinOps"
+queries = ["OpenTofu Terraform", "Kubernetes FinOps cost"]
+repositories = ["opentofu/opentofu", "pulumi/pulumi", "aws/karpenter-provider-aws", "opencost/opencost"]
+
+[[topics]]
+name = "Observability и Linux"
+queries = ["OpenTelemetry collector", "eBPF observability"]
+repositories = ["grafana/alloy", "prometheus/prometheus", "open-telemetry/opentelemetry-collector", "bpftrace/bpftrace"]
+
+[[topics]]
+name = "GPU и inference"
+queries = ["GPU inference serving", "LLM inference benchmark"]
+repositories = ["vllm-project/vllm", "sgl-project/sglang", "ggml-org/llama.cpp"]
+
+[[topics]]
+name = "MCP и инженерные агенты"
+queries = ["MCP inspector", "agent evaluation infrastructure"]
+repositories = ["modelcontextprotocol/inspector", "kagent-dev/kagent", "langfuse/langfuse"]
+
+[[topics]]
+name = "Homelab и edge"
+queries = ["homelab self-hosted", "Home Assistant edge"]
+repositories = ["home-assistant/core"]
+
+[[topics]]
+name = "ESP32"
+always_search = true
+queries = [
+  "ESP32 ESP-IDF",
+  "ESP32 ESPHome",
+  "ESP32 Matter",
+  "ESP32 GNSS stars:>=3",
+  "ESP32 GPS tracker stars:>=3",
+]
+repositories = [
+  "espressif/esp-idf",
+  "espressif/arduino-esp32",
+  "espressif/esp-matter",
+  "esphome/esphome",
+  "platformio/platform-espressif32",
+]
