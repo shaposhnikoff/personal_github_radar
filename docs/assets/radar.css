@@ -1,11 +1,11 @@
 :root {
-  color-scheme: dark;
-  --background: #10171d;
-  --panel: #17252a;
-  --text: #edf4f4;
-  --muted: #b7c6cc;
-  --line: #34474e;
-  --accent: #8ce1c1;
+  color-scheme: light;
+  --background: #ffffff;
+  --panel: #f4faf8;
+  --text: #182728;
+  --muted: #4c5f62;
+  --line: #d9e5e1;
+  --accent: #17634f;
   --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -76,7 +76,7 @@ h3 { font-size: 1.25rem; }
 .issue li + li { margin-block-start: 0.4rem; }
 .issue li { padding-inline-start: 0.15rem; }
 .issue ul, .issue ol { padding-inline-start: 1.4rem; }
-.issue code { color: #cfe9e3; background: var(--panel); border-radius: 0.25rem; padding: 0.1em 0.28em; font: 0.9em var(--mono); }
+.issue code { color: #215848; background: var(--panel); border-radius: 0.25rem; padding: 0.1em 0.28em; font: 0.9em var(--mono); }
 .issue pre { padding: 0.85rem; background: var(--panel); overflow-x: auto; }
 .issue-footer { margin-block-start: 3rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 .issue-neighbors { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 0.75rem; }

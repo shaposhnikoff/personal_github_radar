@@ -6,7 +6,16 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/pages.yml'
+  schedule:
+    - cron: '0 8 * * *'
+      timezone: Europe/Kyiv
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Build Pages, preview a DeepSeek issue, or publish today's issue
+        type: choice
+        options: [pages, preview, publish]
+        default: pages
 
 concurrency:
   group: radar-pages
@@ -16,13 +25,123 @@ permissions:
   contents: read
 
 jobs:
+  generate:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.mode == 'preview' || inputs.mode == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      date: ${{ steps.issue.outputs.date }}
+      needs_commit: ${{ steps.issue.outputs.needs_commit }}
+    steps:
+      - name: Check out the current archive
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check whether today's issue already exists
+        id: issue
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          as_of="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          issue_date="$(TZ=Europe/Kyiv date --date="$as_of" +%F)"
+          printf 'date=%s\nas_of=%s\n' "$issue_date" "$as_of" >> "$GITHUB_OUTPUT"
+          if [[ "$MODE" != preview && -f "docs/_posts/$issue_date-radar.md" && -f "evidence/$issue_date.json" ]]; then
+            echo 'needs_commit=false' >> "$GITHUB_OUTPUT"
+            echo "The archive already has the issue for $issue_date." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'needs_commit=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Set up uv
+        if: steps.issue.outputs.needs_commit == 'true'
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.6'
+      - name: Verify GitHub sources and generate the issue with DeepSeek
+        if: steps.issue.outputs.needs_commit == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AS_OF: ${{ steps.issue.outputs.as_of }}
+        run: uv run --locked --no-dev python -m radar --as-of "$AS_OF" --output "$RUNNER_TEMP/radar"
+      - name: Upload the issue for review or publication
+        if: steps.issue.outputs.needs_commit == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: radar-${{ steps.issue.outputs.date }}
+          path: ${{ runner.temp }}/radar/
+          if-no-files-found: error
+          retention-days: 7
+
+  save:
+    if: github.event_name == 'schedule' || inputs.mode == 'publish'
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      ref: ${{ steps.save.outputs.ref }}
+    steps:
+      - name: Download the new issue
+        if: needs.generate.outputs.needs_commit == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: radar-${{ needs.generate.outputs.date }}
+          path: ${{ runner.temp }}/radar
+      - name: Commit the article and evidence together
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_DATE: ${{ needs.generate.outputs.date }}
+        run: |
+          post="docs/_posts/$ISSUE_DATE-radar.md"
+          evidence="evidence/$ISSUE_DATE.json"
+          post_file="$RUNNER_TEMP/radar/$ISSUE_DATE-radar.md"
+          evidence_file="$RUNNER_TEMP/radar/$ISSUE_DATE.json"
+          for attempt in 1 2; do
+            head="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
+            tree="$(gh api "repos/$GITHUB_REPOSITORY/git/trees/$head?recursive=1")"
+            existing="$(jq --arg post "$post" --arg evidence "$evidence" \
+              '[.tree[] | select(.path == $post or .path == $evidence)] | length' <<< "$tree")"
+            if [[ "$existing" == 2 ]]; then
+              echo "ref=$head" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [[ "$existing" != 0 ]]; then
+              echo "::error::The issue has only one archive file. Both files must be reconciled."
+              exit 1
+            fi
+            jq -e --arg date "$ISSUE_DATE" '.date == $date and .timezone == "Europe/Kyiv"' "$evidence_file" >/dev/null
+            if result="$(jq -n --arg repo "$GITHUB_REPOSITORY" --arg head "$head" --arg date "$ISSUE_DATE" \
+              --arg post "$post" --arg evidence "$evidence" --rawfile markdown "$post_file" --rawfile data "$evidence_file" '
+              {query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+               variables: {input: {
+                 branch: {repositoryNameWithOwner: $repo, branchName: "main"},
+                 expectedHeadOid: $head,
+                 message: {headline: ("docs: publish GitHub Radar for " + $date)},
+                 fileChanges: {additions: [
+                   {path: $post, contents: ($markdown | @base64)},
+                   {path: $evidence, contents: ($data | @base64)}
+                 ]}
+               }}}' | gh api graphql --input - --jq '.data.createCommitOnBranch.commit.oid')"; then
+              echo "ref=$result" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Commit attempt $attempt failed. Rechecking main before retrying."
+          done
+          exit 1
+
   build:
+    needs: [generate, save]
+    if: ${{ !cancelled() && (github.event_name == 'push' || inputs.mode == 'pages' || needs.save.result == 'success') }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Check out the site
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          ref: ${{ needs.save.outputs.ref || github.sha }}
           persist-credentials: false
       - name: Build the Jekyll site
         uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
