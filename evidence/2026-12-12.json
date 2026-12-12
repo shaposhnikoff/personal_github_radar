@@ -4,13 +4,13 @@
   "timezone": "Europe/Kyiv",
   "editions": [
     {
-      "observed_at": "2026-12-12T19:15:02+00:00",
-      "window_start": "2026-12-11T19:15:02+00:00",
+      "observed_at": "2026-12-12T19:26:52+00:00",
+      "window_start": "2026-12-11T19:26:52+00:00",
       "model": "deepseek-flash",
-      "focus": "Observability без догадок: как новые опции метрик и API поиска меняют повседневную настройку сбора и запросов",
+      "focus": "Как изменилась телеметрия в свежих релизах платформенных проектов и что стоит проверить первым",
       "focus_repositories": [
         "prometheus/prometheus",
-        "zitadel/zitadel"
+        "grafana/alloy"
       ],
       "queries": [
         "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-05",
@@ -22,15 +22,15 @@
         "https://github.com/trending/go?since=daily"
       ],
       "candidate_count": 67,
-      "verified_count": 45,
+      "verified_count": 46,
       "limitations": [],
       "projects": [
         {
           "repository": "prometheus/prometheus",
-          "category": "Observability",
-          "summary": "Система мониторинга и TSDB: сбор метрик по pull-модели, PromQL, правила и алерты.",
-          "change": "Добавлены API-эндпоинты поиска с параметром search_expr (AND, OR, NOT) и флаг metadata-default-time-range для применения диапазона по умолчанию.",
-          "use_case": "Ограничить выдачу метаданных серий по времени и шаблонам имен через новые параметры API, чтобы ускорить автодополнение в дашбордах",
+          "category": "Observability / Metrics TSDB",
+          "summary": "Система мониторинга и TSDB с PromQL, pull-моделью и сервис-дискавери.",
+          "change": "Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение.",
+          "use_case": "Проверить поведение метаданных API на тестовом инстансе при запросах без явного диапазона времени.",
           "verified_signal": {
             "kind": "release",
             "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
@@ -52,43 +52,43 @@
               "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
             }
           ],
-          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. Добавлены API-эндпоинты поиска с параметром search_expr (AND, OR, NOT) и флаг metadata-default-time-range для применения диапазона по умолчанию."
+          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение."
         },
         {
-          "repository": "zitadel/zitadel",
-          "category": "Identity/Observability",
-          "summary": "Платформа идентичности и доступа с SSO, MFA, passkeys, OIDC, SAML и мультитенантностью.",
-          "change": "Телеметрия позволяет отключать отдельные метрические инструменты через конфигурацию, а HTTP-метрики сервера сохраняют метод и статус.",
-          "use_case": "Снизить объём и стоимость метрик в self-hosted IAM, отключив лишние инструменты и сохранив разбивку по методу и коду ответа",
+          "repository": "grafana/alloy",
+          "category": "Observability / OTel Collector",
+          "summary": "Дистрибутив OpenTelemetry Collector с программируемыми пайплайнами и интеграцией Prometheus, Loki и Pyroscope.",
+          "change": "Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR.",
+          "use_case": "Прогнать текущий конфиг пайплайна на RC-сборке в изолированном окружении перед обновлением.",
           "verified_signal": {
             "kind": "release",
-            "url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0",
-            "date": "2026-12-09T10:30:51Z",
-            "version": "v4.22.0",
-            "prerelease": false,
-            "notes": "# [4.22.0](https://github.com/zitadel/zitadel/compare/v4.21.0...v4.22.0) (2026-12-09)\n### Bug Fixes\n* **authz:** only remove the removed permission from the fields table ([#13084](https://github.com/zitadel/zitadel/issues/13084)) ([8e64d3d](https://github.com/zitadel/zitadel/commit/8e64d3d68f7e23e583c99d2a5e4e41fd7501e476)), closes [#13083](https://github.com/zitadel/zitadel/issues/13083)\n* **telemetry:** keep method and status on HTTP server metrics ([#13254](https://github.com/zitadel/zitadel/issues/13254)) ([f880ef0](https://github.com/zitadel/zitadel/commit/f880ef0fb5d9036863b7ff8215fbf01ee90db53f)), closes [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236) [#13236](https://github.com/zitadel/zitadel/issues/13236)\n### Features\n* **telemetry:** allow dropping metric instruments via configuration ([#13236](https://github.com/zitadel/zitadel/issues/13236)) ([677102c](https://github.com/zitadel/zitadel/commit/677102cb3f923af11fb94b76298c88dffd8ea05c))\n### Performance Improvements\n* **api:** stop triggering the user grant projection on user delete ([#13231](https://github.com/zitadel/zitadel/issues/13231)) ([7a41c6e](https://github.com/zitadel/zitadel/commit/7a41c6e856e9b03602819ccccc6ebd581c0cc701)), closes [#5406](https://github.com/zitadel/zitadel/issues/5406)\n* **command:** load password hash events only from the last password change ([#13177](https://github.com/zitadel/zitadel/issues/13177)) ([3369cb3](https://github.com/zitadel/zitadel/commit/3369cb3789802a6e2da534a6f1fa77f38ea84e39)), closes [#13044](https://github.com/zitadel/zitadel/issues/13044) [#13105](https://github.com/zitadel/zitadel/issues/13105) [#13044](https://github.com/zitadel/zitadel/issues/13044) [#13105](https://github.com/zitadel/zitadel/issues/13105)",
+            "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0",
+            "date": "2026-12-10T09:39:19Z",
+            "version": "v1.23.0-rc.0",
+            "prerelease": true,
+            "notes": "## Release Candidate 0 for v1.23.0\nThis is a **release candidate** and should be used for testing purposes only.\n**⚠️ This is a pre-release. Do not use in production.**\n### Changes\nSee the [release PR #7709](https://github.com/grafana/alloy/pull/7709) for the full changelog.\n## Upgrading\nRead the [release notes] for specific instructions on upgrading from older versions:\n[release notes]: https://grafana.com/docs/alloy/v1.23/release-notes/\n## Installation\nRefer to our [installation guide] for how to install Grafana Alloy.\n[installation guide]: https://grafana.com/docs/alloy/v1.23/get-started/install/",
             "within_24_hours": false
           },
-          "stars_total": 15798,
-          "license": "AGPL-3.0",
+          "stars_total": 3758,
+          "license": "Apache-2.0",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/zitadel/zitadel"
+              "url": "https://github.com/grafana/alloy"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/zitadel/zitadel/releases/tag/v4.22.0"
+              "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0"
             }
           ],
-          "signal": "Релиз · 09.12.2026, версия `v4.22.0`. Телеметрия позволяет отключать отдельные метрические инструменты через конфигурацию, а HTTP-метрики сервера сохраняют метод и статус."
+          "signal": "Релиз · 10.12.2026, предрелиз `v1.23.0-rc.0`. Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR."
         },
         {
           "repository": "agent-substrate/substrate",
-          "category": "Kubernetes/Песочницы",
-          "summary": "Zero-trust рантайм для массового запуска агентов в песочницах на Kubernetes.",
-          "change": "Сетевые политики WorkerPool разрешают исходящий трафик только к atenet-egress на TCP 443 и 8443 и DNS на порту 53.",
-          "use_case": "Спланировать дополнительную NetworkPolicy для пулов, которым нужен собственный egress-шлюз или прямой экспорт OTLP",
+          "category": "Platform / Agent Sandboxing",
+          "summary": "Zero-trust рантайм для песочниц агентов на Kubernetes с микро-VM и gVisor.",
+          "change": "Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами.",
+          "use_case": "Поднять тестовый WorkerPool и проверить, что агентские воркеры стартуют и завершаются в новой песочнице.",
           "verified_signal": {
             "kind": "release",
             "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3",
@@ -110,78 +110,20 @@
               "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3"
             }
           ],
-          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Сетевые политики WorkerPool разрешают исходящий трафик только к atenet-egress на TCP 443 и 8443 и DNS на порту 53."
-        },
-        {
-          "repository": "kagent-dev/kagent",
-          "category": "Kubernetes/AI-агенты",
-          "summary": "Kubernetes-нативный фреймворк для сборки, деплоя и управления AI-агентами как CRD.",
-          "change": "Заголовки запросов больше не попадают в сохраняемое состояние сессии агента.",
-          "use_case": "Держать конфигурацию агентов в Git как custom resources и не опасаться утечки заголовков в историю сессий",
-          "verified_signal": {
-            "kind": "release",
-            "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.0.2",
-            "date": "2026-12-11T22:06:28Z",
-            "version": "v1.0.2",
-            "prerelease": false,
-            "notes": "## What's Changed\n### Other Changes\n* [backport] fix(ui): bump nginx to 1.31.9 for HTTP/2 CVEs by @Charlesthebird in https://github.com/kagent-dev/kagent/pull/3732\n* [backport] fix(python): serve OpenAI, CrewAI, and LangGraph BYO agents over gRPC by @supreme-gg-gg in https://github.com/kagent-dev/kagent/pull/3795\n* [backport] [3509] - Treat the UI as an optional client of the 1.x platform by @fiunchinho in https://github.com/kagent-dev/kagent/pull/3845\n* [backport] fix(python): keep request headers out of stored session state by @shashankram in https://github.com/kagent-dev/kagent/pull/3989\n**Full Changelog**: https://github.com/kagent-dev/kagent/compare/v1.0.1...v1.0.2",
-            "within_24_hours": true
-          },
-          "stars_total": 4722,
-          "license": "Apache-2.0",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/kagent-dev/kagent"
-            },
-            {
-              "label": "Релиз",
-              "url": "https://github.com/kagent-dev/kagent/releases/tag/v1.0.2"
-            }
-          ],
-          "signal": "Релиз · 12.12.2026, версия `v1.0.2`. Заголовки запросов больше не попадают в сохраняемое состояние сессии агента."
-        },
-        {
-          "repository": "langfuse/langfuse",
-          "category": "AI Observability",
-          "summary": "Open-source платформа для трейсинга и оценки агентов, построенная на OpenTelemetry.",
-          "change": "В алертах появилась опция отключать уведомления о восстановлении.",
-          "use_case": "Убрать шум восстановлений в дежурном канале, оставив только срабатывания алертов по трейсам и стоимости",
-          "verified_signal": {
-            "kind": "release",
-            "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0",
-            "date": "2026-12-11T21:49:19Z",
-            "version": "v4.98.0",
-            "prerelease": false,
-            "notes": "## What's Changed\n* feat(plan-locks): name the plan that lifts a limit, with one way forward by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21864\n* feat(web): offer one next step after the first trace by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21833\n* feat(web): make Traces the only tracing setup by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21835\n* chore: require maintainer review for database migrations by @hassiebp in https://github.com/langfuse/langfuse/pull/21861\n* feat(web): say what is missing on empty Sessions and Users pages by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21834\n* fix(transcript): preserve thread continuity when distinct historical media is replaced by @marliessophie in https://github.com/langfuse/langfuse/pull/21799\n* fix(ci): collect Chromium garbage between Storybook tests by @nkabardin in https://github.com/langfuse/langfuse/pull/21797\n* feat(plan-locks): show plan-gated settings and pages locked, with a banner by @AbdallahAHO in https://github.com/langfuse/langfuse/pull/21865\n* refactor(web): Remove design-system boundary exclusions by @bezbac in https://github.com/langfuse/langfuse/pull/21869\n* fix(dashboards): plot counts with ratios and explain grouping limits by @nkabardin in https://github.com/langfuse/langfuse/pull/21875\n* fix(ai-gateway): remove bold styling from virtual model route cells by @wochinge in https://github.com/langfuse/langfuse/pull/21876\n* feat(worker): export skill file count and total size in core data export by @tobi12345 in https://github.com/langfuse/langfuse/pull/21884\n* feat(alerts): option to silence recovery notifications by @marksalpeter in https://github.com/langfuse/langfuse/pull/21872\n* chore: remove CODEOWNERS entry for Postgres migrations by @marksalpeter in https://github.com/langfuse/langfuse/pull/21881\n* feat(topics): group topics by parent ",
-            "within_24_hours": true
-          },
-          "stars_total": 38523,
-          "license": "NOASSERTION",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/langfuse/langfuse"
-            },
-            {
-              "label": "Релиз",
-              "url": "https://github.com/langfuse/langfuse/releases/tag/v4.98.0"
-            }
-          ],
-          "signal": "Релиз · 11.12.2026, версия `v4.98.0`. В алертах появилась опция отключать уведомления о восстановлении."
+          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами."
         }
       ],
       "practical_checks": [
         {
           "repository": "prometheus/prometheus",
           "minutes": 25,
-          "inputs": "Локальный инстанс Prometheus с несколькими сериями метрик и тестовыми данными",
-          "action": "Включить флаг metadata-default-time-range, обратиться к эндпоинту поиска без параметров start и end и сравнить ответ с явным диапазоном",
-          "success": "Ответ применяет диапазон по умолчанию и возвращает предупреждение, а результаты с явными start-end совпадают"
+          "inputs": "Тестовый инстанс Prometheus с несколькими сериями, доступ к HTTP API и включённый флаг metadata-default-time-range",
+          "action": "Запросить series и label values без start и end, затем повторить с явным диапазоном",
+          "success": "Ответы приходят с предупреждением и ограничены окном по умолчанию, а с явным диапазоном ведут себя как раньше"
         }
       ]
     }
   ],
-  "version": 2,
-  "workflow_run_id": "49014918684"
+  "version": 3,
+  "workflow_run_id": "49016136748"
 }

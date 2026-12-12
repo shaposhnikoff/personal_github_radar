@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-12",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-12T19:26:52+00:00",
+      "window_start": "2026-12-11T19:26:52+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как изменилась телеметрия в свежих релизах платформенных проектов и что стоит проверить первым",
+      "focus_repositories": [
+        "prometheus/prometheus",
+        "grafana/alloy"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-05",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-05"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending?since=weekly",
+        "https://github.com/trending/go?since=daily"
+      ],
+      "candidate_count": 67,
+      "verified_count": 46,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "prometheus/prometheus",
+          "category": "Observability / Metrics TSDB",
+          "summary": "Система мониторинга и TSDB с PromQL, pull-моделью и сервис-дискавери.",
+          "change": "Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение.",
+          "use_case": "Проверить поведение метаданных API на тестовом инстансе при запросах без явного диапазона времени.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0",
+            "date": "2026-12-11T09:08:54Z",
+            "version": "v3.17.0",
+            "prerelease": false,
+            "notes": "### TL;DR\n### CHANGELOG\n- [SECURITY] Build: Bump Go to 1.26.10 (CVE-2026-111943). #20156\n- [SECURITY] Dependencies: Bump `golang.org/x/net` to v0.62.0 (CVE-2026-78661 / GO-2026-6860, CVE-2026-97045 / GO-2026-6866). #20211\n- [SECURITY] UI: Fix open redirect in the `/graph` compatibility redirect, where `..` segments in the query string were resolved into the redirect target. #20055\n- [CHANGE] Kubernetes SD: `__meta_kubernetes_service_loadbalancer_ip` is again populated only from `spec.loadBalancerIP`, reverting the change from 3.15. It is deprecated in favor of `__meta_kubernetes_service_loadbalancer_ips` and will be removed in Prometheus 4.0. #20411\n- [CHANGE] OTLP: Deprecate the `otlp-deltatocumulative` feature flag in favor of `otlp-native-delta-ingestion`. #19950\n- [CHANGE] PromQL: Reject an empty data label selector in the experimental `info` function. Write `info(v)` instead of `info(v, {})`. #19820\n- [CHANGE] Relabel: Validate static `replacement` values for `target_label: __type__` against known OpenMetrics metric types. #20101\n- [CHANGE] Rules: Strip reserved `__type__` and `__unit__` schema labels from `Alert.Labels`, `ALERTS`, and `ALERTS_FOR_STATE`, including when explicitly set in alerting rule or group `labels`. #20407\n- [FEATURE] API: Add `metadata-default-time-range` feature flag. With it, the series, label names, label values and search endpoints apply a default time range when `start` or `end` is omitted, and return a warning. #20308\n- [FEATURE] API: Add a `search_expr` parameter with `AND`, `OR` and `NOT` to the experimental search endpoints. #20460\n- [FEATURE] AWS SD: Add MQ role (`mq`) for discovering Amazon MQ brokers. #19750\n- [FEATURE] Azure SD: Add `__meta_azure_machine_state` label with the VM power state. It is fetched with one additional subscription-wide request per refresh. #17851\n- [FEATURE] Kubernetes SD: Add `__meta_kubernetes_service_l",
+            "within_24_hours": false
+          },
+          "stars_total": 68410,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/prometheus/prometheus"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/prometheus/prometheus/releases/tag/v3.17.0"
+            }
+          ],
+          "signal": "Релиз · 11.12.2026, версия `v3.17.0`. Добавлен флаг metadata-default-time-range: series, label names, label values и search применяют окно по умолчанию при отсутствии start и end и возвращают предупреждение."
+        },
+        {
+          "repository": "grafana/alloy",
+          "category": "Observability / OTel Collector",
+          "summary": "Дистрибутив OpenTelemetry Collector с программируемыми пайплайнами и интеграцией Prometheus, Loki и Pyroscope.",
+          "change": "Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR.",
+          "use_case": "Прогнать текущий конфиг пайплайна на RC-сборке в изолированном окружении перед обновлением.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0",
+            "date": "2026-12-10T09:39:19Z",
+            "version": "v1.23.0-rc.0",
+            "prerelease": true,
+            "notes": "## Release Candidate 0 for v1.23.0\nThis is a **release candidate** and should be used for testing purposes only.\n**⚠️ This is a pre-release. Do not use in production.**\n### Changes\nSee the [release PR #7709](https://github.com/grafana/alloy/pull/7709) for the full changelog.\n## Upgrading\nRead the [release notes] for specific instructions on upgrading from older versions:\n[release notes]: https://grafana.com/docs/alloy/v1.23/release-notes/\n## Installation\nRefer to our [installation guide] for how to install Grafana Alloy.\n[installation guide]: https://grafana.com/docs/alloy/v1.23/get-started/install/",
+            "within_24_hours": false
+          },
+          "stars_total": 3758,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/grafana/alloy"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/grafana/alloy/releases/tag/v1.23.0-rc.0"
+            }
+          ],
+          "signal": "Релиз · 10.12.2026, предрелиз `v1.23.0-rc.0`. Выпущен release candidate v1.23.0-rc.0, предназначенный только для тестирования; полный changelog в соответствующем PR."
+        },
+        {
+          "repository": "agent-substrate/substrate",
+          "category": "Platform / Agent Sandboxing",
+          "summary": "Zero-trust рантайм для песочниц агентов на Kubernetes с микро-VM и gVisor.",
+          "change": "Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами.",
+          "use_case": "Поднять тестовый WorkerPool и проверить, что агентские воркеры стартуют и завершаются в новой песочнице.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3",
+            "date": "2026-12-11T20:28:09Z",
+            "version": "v1.1.0-rc.3",
+            "prerelease": true,
+            "notes": "v1.1.0-rc.3 is the third release candidate for Substrate 1.1. On top of rc.2 it moves the default gVisor sandbox to release 20261207.3 for its security fixes. Upgrading from v1.0.x is supported; read the Breaking Changes and Upgrade Notes below first.\n## What's Changed\n### ⚠️ Breaking Changes\n* Each WorkerPool's NetworkPolicy now allows worker egress only to `atenet-egress` (TCP 443 and 8443) and DNS (port 53). If workers need anything else, such as a custom egress gateway, CoreDNS on 5353, or direct OTLP export with atelet's relay turned off, add a NetworkPolicy for `ate.dev/worker-pool` pods before step 4b by @destijl in https://github.com/agent-substrate/substrate/pull/4364\n* Creating or updating an egress policy now rejects a `credential_uri` with an uppercase scheme, a trailing `?` or `#`, `.` or `..` segments, or more than 1024 characters. Stored policies keep working, but an update to a policy that holds one fails until every such URI in it is fixed by @LiorLieberman in https://github.com/agent-substrate/substrate/pull/4210\n* On microVM, actor containers get EOF on stdin when they start, as on gVisor. An entrypoint that waits on stdin now exits by @ziyue-101 in https://github.com/agent-substrate/substrate/pull/3265\n### Upgrade Notes\n* Every WorkerPool rolls a second time in step 4b, because the worker pod template changed. Finish step 3 for every pool first: a microVM pool still on the 1.0 worker image exits at startup under the new template by @destijl, @EtiennePerot, @mccormickt in https://github.com/agent-substrate/substrate/pull/3466, https://github.com/agent-substrate/substrate/pull/3983, https://github.com/agent-substrate/substrate/pull/4358\n* While `ate-api-server` rolls between v1.0.x and v1.1, `UpdateActor` can fail with `INVALID_ARGUMENT`: `actor.status.worker_assignment: Invalid value: unknown field with protobuf tag 11`. This happens when a client r",
+            "within_24_hours": true
+          },
+          "stars_total": 8990,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/agent-substrate/substrate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/agent-substrate/substrate/releases/tag/v1.1.0-rc.3"
+            }
+          ],
+          "signal": "Релиз · 11.12.2026, предрелиз `v1.1.0-rc.3`. Дефолтная песочница gVisor обновлена до релиза 20261207.3 с его security-фиксами."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "prometheus/prometheus",
+          "minutes": 25,
+          "inputs": "Тестовый инстанс Prometheus с несколькими сериями, доступ к HTTP API и включённый флаг metadata-default-time-range",
+          "action": "Запросить series и label values без start и end, затем повторить с явным диапазоном",
+          "success": "Ответы приходят с предупреждением и ограничены окном по умолчанию, а с явным диапазоном ведут себя как раньше"
+        }
+      ]
+    }
+  ],
+  "version": 3,
+  "workflow_run_id": "49016136748"
+}
