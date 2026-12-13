@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-13T01:27:17+00:00",
+      "window_start": "2026-12-12T01:27:17+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как собрать и проверить пайплайн наблюдаемости на Linux-хосте или в Kubernetes, прежде чем раскатывать на прод?",
+      "focus_repositories": [
+        "grafana/alloy",
+        "prometheus/prometheus"
+      ],
+      "search_topics": [
+        "Observability и Linux",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-06",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-06"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-06",
+        "topic:python stars:>=15 created:>=2026-12-06"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 102,
+      "verified_count": 64,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "grafana/alloy",
+          "category": "Observability и Linux",
+          "summary": "Дистрибутив OpenTelemetry Collector с программируемыми пайплайнами для метрик, логов, трейсов и профилей.",
+          "change": "В 1.22.1 конвертер Promtail использует значения по умолчанию для незаданных полей multiline, metrics и pack stage.",
+          "use_case": "Собрать локально конфиг Alloy и прогнать чтение файла логов с end-to-end проверкой на тестовом хосте.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/grafana/alloy/releases/tag/v1.22.1",
+            "date": "2026-12-10T03:04:31Z",
+            "version": "v1.22.1",
+            "prerelease": false,
+            "notes": "## [1.22.1](https://github.com/grafana/alloy/compare/v1.22.0...v1.22.1) (2026-12-09)\n### Bug Fixes 🐛\n* **converter:** Use Promtail defaults for unset multiline, metrics and pack stage fields [backport] ([#7728](https://github.com/grafana/alloy/issues/7728)) ([80a9d20](https://github.com/grafana/alloy/commit/80a9d20bd06eb2469a838244ecbcbf76067fbda7)) (@jaeminbird)\n* **database_observability.postgres:** Do not include the DSN in Postgres DSN parse errors [backport] ([#7885](https://github.com/grafana/alloy/issues/7885)) ([f2d12a8](https://github.com/grafana/alloy/commit/f2d12a8090ce7bdefd502509d75e38ff0ee2f60b)) (@cristiangreco)\n* **database_observability:** Avoid duplicate collection while a new cluster is forming [backport] ([#7726](https://github.com/grafana/alloy/issues/7726)) ([c08ccad](https://github.com/grafana/alloy/commit/c08ccad046d94987fbf9f84afe744d1b178d2886)) (@matthewnolf)\n* **loki.source.file:** Release pending buffer after long lines [backport] ([#7729](https://github.com/grafana/alloy/issues/7729)) ([6f80cf1](https://github.com/grafana/alloy/commit/6f80cf18f5e0def3dc23bdbbd204d73efc37be96)) (@yinchengjian)\n* **security:** Update x/crypto to v0.59.0 and otel/sdk/log to v1.47.0 [backport] ([#7777](https://github.com/grafana/alloy/issues/7777)) ([1e3aaea](https://github.com/grafana/alloy/commit/1e3aaea6ca069a7e634ed8e8aba50d47c025d43b)) (@dehaansa)\n## Upgrading\nRead the [release notes] for specific instructions on upgrading from older versions:\n[release notes]: https://grafana.com/docs/alloy/v1.22/release-notes/\n## Installation\nRefer to our [installation guide] for how to install Grafana Alloy.\n[installation guide]: https://grafana.com/docs/alloy/v1.22/get-started/install/",
+            "within_24_hours": false
+          },
+          "stars_total": 3761,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/grafana/alloy"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/grafana/alloy/releases/tag/v1.22.1"
+            }
+          ],
+          "signal": "Релиз · 10.12.2026, версия `v1.22.1`. В 1.22.1 конвертер Promtail использует значения по умолчанию для незаданных полей multiline, metrics и pack stage."
+        },
+        {
+          "repository": "prometheus/prometheus",
+          "category": "Observability и Linux",
+          "summary": "Система мониторинга и time series база с PromQL, pull-моделью и алертингом.",
+          "change": "В 3.13.7 исправлена сборка контейнерных образов: --platform задаётся для per-arch Docker-сборок, чтобы non-amd64 образы публиковались корректно.",
+          "use_case": "Развернуть Prometheus в Docker на amd64 и проверить, что multi-arch образ тянется и стартует с базовым конфигом.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/prometheus/prometheus/releases/tag/v3.13.7",
+            "date": "2026-12-09T17:47:15Z",
+            "version": "v3.13.7",
+            "prerelease": false,
+            "notes": "- [BUGFIX] Container images: Set `--platform` on per-arch Docker builds so non-amd64 images build and publish properly. #19437",
+            "within_24_hours": false
+          },
+          "stars_total": 68416,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/prometheus/prometheus"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/prometheus/prometheus/releases/tag/v3.13.7"
+            }
+          ],
+          "signal": "Релиз · 09.12.2026, версия `v3.13.7`. В 3.13.7 исправлена сборка контейнерных образов: --platform задаётся для per-arch Docker-сборок, чтобы non-amd64 образы публиковались корректно."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "grafana/alloy",
+          "minutes": 25,
+          "inputs": "Linux-хост с Docker, тестовый файл логов в /tmp и минимальный config.alloy",
+          "action": "Запустить Alloy в контейнере с конфигом, где loki.source.file читает тестовый файл, а вывод направлен в stdout или тестовый приёмник",
+          "success": "Alloy стартует без ошибок конфига, записи из файла появляются в пайплайне, а длинные строки не блокируют буфер после фикса релиза"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "49051147903"
+}
