@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-13T20:36:18+00:00",
+      "window_start": "2026-12-12T20:36:18+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как собрать проверяемые наблюдаемые артефакты для edge- и CI-инфраструктуры без лишних зависимостей",
+      "focus_repositories": [
+        "roblatour/ESP32TimeServer",
+        "grafana/alloy"
+      ],
+      "search_topics": [
+        "Observability и Linux",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-06",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-06",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-06"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-06",
+        "topic:python stars:>=15 created:>=2026-12-06"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 105,
+      "verified_count": 69,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "roblatour/ESP32TimeServer",
+          "category": "ESP32 и сетевая инфраструктура",
+          "summary": "ESP32 Stratum 1 сервер времени с GNSS, отдающий NTP v3/v4 и PTP L2/L3 для домашней сети",
+          "change": "Веб-UI показывает состояние синхронизации цветом и добавлена кнопка сброса самоподписанного сертификата без доступа к serial-консоли",
+          "use_case": "Локальный источник точного времени для homelab и устройств без выхода в интернет",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/roblatour/ESP32TimeServer/releases/tag/v4.2.1.0",
+            "date": "2026-12-13T19:18:53Z",
+            "version": "v4.2.1.0",
+            "prerelease": false,
+            "notes": "- corrected a missing comma related to gnss_unsynchronized in the MQTT published message\nwhich caused the entire message to be incorrectly formatted\n- Web UI device date and time now show:\nin red as 'Date and time not yet synchronized' before the initial GNSS synchronization,\nin black when synchronized,\nin yellow during startup while the PPS is initially being discipline,\nin orange for enabled NTP/PTP L2 holdover, and\nin red for enabled NTP/PTP free run.\n- added a Web UI 'Self-signed certificate reset' button as an alternative to the 'webui self-signed-certificate-reset'\nserial monitor console command - which means when the self signing certificate is nearing expiration the server won't\nneed to be taken offline to attach it to a serial monitor to issue the 'webui self-signed-certificate-reset' command.\n- when option 'Web UI Login Required' is disabled, the admin password can now be used as an alternative to the webui\nauthorize code for confirming changes requiring a restart, restarts, etc.\n- OTE updates can now be performed at startup before the initial GNSS sync has happened\n- OTE time to resume and restart are now updated on the LCD\n- the OTE script now reports how long it took to get a reply from ESP32TimeServer after an update has been sent;\nupdated the max wait time from 30 to 60 seconds.\n- the ESP32 profile switch script ( \\tools\\switch_esp32type_for_building.py ) now updates the Microsoft C/C++ compile commands path\nto match the correct build\n- various changes to improve memory usage as well as code readability\n- updated the Secure Web UI access setup documentation ( misc\\secured_WebUI_access_setup.md ) with setup instructions\nfor networks already using Caddy\n*********************************************************************************************************************************\n**Important Notes**\n- If upgrading from release 4.2 your version 4.2 settin",
+            "within_24_hours": true
+          },
+          "stars_total": 91,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/roblatour/ESP32TimeServer"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/roblatour/ESP32TimeServer/releases/tag/v4.2.1.0"
+            }
+          ],
+          "signal": "Релиз · 13.12.2026, версия `v4.2.1.0`. Веб-UI показывает состояние синхронизации цветом и добавлена кнопка сброса самоподписанного сертификата без доступа к serial-консоли"
+        },
+        {
+          "repository": "esphome/esphome",
+          "category": "ESP32 и домашняя автоматизация",
+          "summary": "Конфигурационная прошивка для ESP32/ESP8266 и других MCU, управляемая YAML и интегрированная с Home Assistant",
+          "change": "Docker-образ включает Device Builder 1.30.1 с заменой orjson на патченный meteorjson из-за раскрытых критических уязвимостей",
+          "use_case": "Сборка и OTA-обновление прошивки датчиков на тестовой плате",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/esphome/esphome/releases/tag/2026.12.0b3",
+            "date": "2026-12-10T20:36:00Z",
+            "version": "2026.12.0b3",
+            "prerelease": true,
+            "notes": "> [!IMPORTANT]\n> **Security update.** The Docker image now bundles ESPHome Device Builder 1.30.1, which replaces orjson with the patched [meteorjson](https://github.com/trailofbits/meteorjson) fork. orjson has [publicly disclosed critical vulnerabilities](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/) with no fixed release. Please update.\n- [i2s_audio] Use smaller speaker DMA buffers when code runs from PSRAM [esphome#23822](https://github.com/esphome/esphome/pull/23822) by [@kahrendt](https://github.com/kahrendt) (new-feature)\n- [adc] Set default_vref only on the ESP32 [esphome#23989](https://github.com/esphome/esphome/pull/23989) by [@swoboda1337](https://github.com/swoboda1337)\n- [bl0940] Go back to the configured power and energy scale when calibrations return to 0 % [esphome#24001](https://github.com/esphome/esphome/pull/24001) by [@bdraco](https://github.com/bdraco)\n- [esp32] Only erase the NVS partition for errors that an erase fixes [esphome#24045](https://github.com/esphome/esphome/pull/24045) by [@bdraco](https://github.com/bdraco)\n- [usb_audio] Bump usb_host_uac to 1.5.1 and allocate the driver ring buffer in PSRAM [esphome#24036](https://github.com/esphome/esphome/pull/24036) by [@ChristophCaina](https://github.com/ChristophCaina)\n- Bump bundled esphome-device-builder to 1.30.0 [esphome#24058](https://github.com/esphome/esphome/pull/24058) by [@esphome[bot]](https://github.com/apps/esphome)\n- [esp32] Keep overridden built-in components in the cached ESP-IDF component list [esphome#24051](https://github.com/esphome/esphome/pull/24051) by [@bdraco](https://github.com/bdraco)\n- [http_request] Send the request body without copying it [esphome#24050](https://github.com/esphome/esphome/pull/24050) by [@bdraco](https://github.com/bdraco)\n- [usb_audio] Expose USB speaker availability [esphome#24057](https://github.com/esphom",
+            "within_24_hours": false
+          },
+          "stars_total": 12277,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/esphome/esphome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.12.0b3"
+            }
+          ],
+          "signal": "Релиз · 10.12.2026, предрелиз `2026.12.0b3`. Docker-образ включает Device Builder 1.30.1 с заменой orjson на патченный meteorjson из-за раскрытых критических уязвимостей"
+        },
+        {
+          "repository": "geekgarage/dualmesh",
+          "category": "ESP32 и LoRa mesh",
+          "summary": "Прошивка для LilyGo T-Deck Plus с одновременной работой в MeshCore и Meshtastic на одном SX1262",
+          "change": "Исправлен скролл перетаскиванием в списках каналов и настроек, иконка батареи обновляется сразу при подключении USB",
+          "use_case": "Офлайн-переписка в двух LoRa-сетях с одного устройства без телефона",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/geekgarage/dualmesh/releases/tag/v0.1.13",
+            "date": "2026-12-13T01:42:25Z",
+            "version": "v0.1.13",
+            "prerelease": false,
+            "notes": "DualMesh 0.1.13 (9e8318f) for the LilyGo T-Deck Plus – MeshCore and Meshtastic on one radio.\n### Fixed\n- Touch: dragging a finger now scrolls the Channel and Contact lists, Settings, the subscreens and the\ngear menu (before, only the chat scrolled). The list moves with the finger; a drag never changes a\nsetting's value.\n- The battery icon in the tab bar changes at once when USB is plugged in or out (before: up to\n20 s later).\n**Install**\n- **In the browser (easiest):** open the [flash page](https://geekgarage.github.io/dualmesh/flash/) in Chrome or Edge, connect the T-Deck by USB and press *Install*.\n- **Update an existing DualMesh:** Settings > System > *Update firmware* (over WiFi).\n- **With a launcher:** put `dualmesh-tdeck_plus.bin` on the SD card and install it from the launcher.\n- **With esptool:**\n```\nesptool.py --chip esp32s3 write_flash 0x0 dualmesh-tdeck_plus-bootloader.bin 0x8000 dualmesh-tdeck_plus-partitions.bin 0xe000 dualmesh-tdeck_plus-boot_app0.bin 0x10000 dualmesh-tdeck_plus.bin\n```\n`dualmesh-tdeck_plus.bin`: 3682336 bytes, SHA-256 `c0f94beff5493fc04742a2409cc3b0930f56d8c786c88dc38ad7168552087914`.\n**Dansk:** installér i browseren via [flash-siden](https://geekgarage.github.io/dualmesh/flash/?lang=da), opdatér under Indst. > System > *Opdatér firmware*, eller læg `dualmesh-tdeck_plus.bin` på SD-kortet til en launcher.\nMap data © OpenStreetMap contributors (ODbL). License: MIT; third-party licenses in `dualmesh-licenses.zip`. See https://github.com/geekgarage/dualmesh#readme.",
+            "within_24_hours": true
+          },
+          "stars_total": 4,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/geekgarage/dualmesh"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/geekgarage/dualmesh/releases/tag/v0.1.13"
+            }
+          ],
+          "signal": "Релиз · 13.12.2026, версия `v0.1.13`. Исправлен скролл перетаскиванием в списках каналов и настроек, иконка батареи обновляется сразу при подключении USB"
+        },
+        {
+          "repository": "grafana/alloy",
+          "category": "Observability и Linux",
+          "summary": "Дистрибутив OpenTelemetry Collector с программируемыми пайплайнами для метрик, логов, трейсов и профилей",
+          "change": "Исправлена утечка буфера loki.source.file при длинных строках и убрана DSN из ошибок парсинга Postgres",
+          "use_case": "Сбор логов и метрик с узлов в единый пайплайн с фильтрацией на месте",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/grafana/alloy/releases/tag/v1.22.1",
+            "date": "2026-12-10T03:04:31Z",
+            "version": "v1.22.1",
+            "prerelease": false,
+            "notes": "## [1.22.1](https://github.com/grafana/alloy/compare/v1.22.0...v1.22.1) (2026-12-09)\n### Bug Fixes 🐛\n* **converter:** Use Promtail defaults for unset multiline, metrics and pack stage fields [backport] ([#7728](https://github.com/grafana/alloy/issues/7728)) ([80a9d20](https://github.com/grafana/alloy/commit/80a9d20bd06eb2469a838244ecbcbf76067fbda7)) (@jaeminbird)\n* **database_observability.postgres:** Do not include the DSN in Postgres DSN parse errors [backport] ([#7885](https://github.com/grafana/alloy/issues/7885)) ([f2d12a8](https://github.com/grafana/alloy/commit/f2d12a8090ce7bdefd502509d75e38ff0ee2f60b)) (@cristiangreco)\n* **database_observability:** Avoid duplicate collection while a new cluster is forming [backport] ([#7726](https://github.com/grafana/alloy/issues/7726)) ([c08ccad](https://github.com/grafana/alloy/commit/c08ccad046d94987fbf9f84afe744d1b178d2886)) (@matthewnolf)\n* **loki.source.file:** Release pending buffer after long lines [backport] ([#7729](https://github.com/grafana/alloy/issues/7729)) ([6f80cf1](https://github.com/grafana/alloy/commit/6f80cf18f5e0def3dc23bdbbd204d73efc37be96)) (@yinchengjian)\n* **security:** Update x/crypto to v0.59.0 and otel/sdk/log to v1.47.0 [backport] ([#7777](https://github.com/grafana/alloy/issues/7777)) ([1e3aaea](https://github.com/grafana/alloy/commit/1e3aaea6ca069a7e634ed8e8aba50d47c025d43b)) (@dehaansa)\n## Upgrading\nRead the [release notes] for specific instructions on upgrading from older versions:\n[release notes]: https://grafana.com/docs/alloy/v1.22/release-notes/\n## Installation\nRefer to our [installation guide] for how to install Grafana Alloy.\n[installation guide]: https://grafana.com/docs/alloy/v1.22/get-started/install/",
+            "within_24_hours": false
+          },
+          "stars_total": 3763,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/grafana/alloy"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/grafana/alloy/releases/tag/v1.22.1"
+            }
+          ],
+          "signal": "Релиз · 10.12.2026, версия `v1.22.1`. Исправлена утечка буфера loki.source.file при длинных строках и убрана DSN из ошибок парсинга Postgres"
+        },
+        {
+          "repository": "renovatebot/renovate",
+          "category": "CI/CD и supply chain",
+          "summary": "Автоматизация обновления зависимостей с генерацией PR по множеству менеджеров пакетов",
+          "change": "Обновлён базовый образ до v14.11.2",
+          "use_case": "Прогон self-hosted Renovate против тестового репозитория с dry-run",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/renovatebot/renovate/releases/tag/45.32.2",
+            "date": "2026-12-13T09:48:44Z",
+            "version": "45.32.2",
+            "prerelease": false,
+            "notes": "## [45.32.2](https://github.com/renovatebot/renovate/compare/45.32.1...45.32.2) (2026-12-13)\n### Bug Fixes\n* **deps:** update renovate-base-image to v14.11.2 (main) ([#48909](https://github.com/renovatebot/renovate/issues/48909)) ([d64bd2d](https://github.com/renovatebot/renovate/commit/d64bd2d8fc4f1148bd8e4963e46b785795b92dc3))",
+            "within_24_hours": true
+          },
+          "stars_total": 23487,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.32.2"
+            }
+          ],
+          "signal": "Релиз · 13.12.2026, версия `45.32.2`. Обновлён базовый образ до v14.11.2"
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "roblatour/ESP32TimeServer",
+          "minutes": 25,
+          "inputs": "Плата ESP32 с GNSS-модулем, доступ к веб-UI в локальной сети, ПК с ntpdate или chrony",
+          "action": "Прошить сборку, дождаться синхронизации GNSS и опросить сервер командой ntpdate -q с тестового хоста",
+          "success": "Сервер отвечает на NTP-запрос, в веб-UI дата и время показаны как синхронизированные, а смещение в ответе в пределах единиц миллисекунд"
+        },
+        {
+          "repository": "grafana/alloy",
+          "minutes": 20,
+          "inputs": "Тестовый хост с набором логов и конфигурация пайплайна loki.source.file с удалённым приёмником или локальным файлом вывода",
+          "action": "Запустить Alloy с конфигом, подать в наблюдаемый файл несколько очень длинных строк без перевода строки и просмотреть потребление памяти",
+          "success": "Буфер освобождается после обработки длинных строк, потребление памяти возвращается к исходному уровню"
+        }
+      ]
+    }
+  ],
+  "version": 2,
+  "workflow_run_id": "49160635707"
+}
