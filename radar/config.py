@@ -7,6 +7,7 @@ from pathlib import Path
 
 REPOSITORY = r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+"
 LANGUAGE = r"[A-Za-z0-9+.#_-]+"
+GITHUB_TOPIC = r"[a-z0-9][a-z0-9-]{0,49}"
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,8 @@ class RadarConfig:
     topics: tuple[Topic, ...]
     results_per_query: int
     min_stars: int
+    github_topics: tuple[str, ...] = ()
+    results_per_topic: int = 10
 
 
 def string_list(values: object, key: str) -> tuple[str, ...]:
@@ -44,8 +47,9 @@ def load_config(path: Path) -> RadarConfig:
         raw = tomllib.load(stream)
     trending = raw.get("trending", {})
     search = raw.get("search", {})
-    if not isinstance(trending, dict) or not isinstance(search, dict):
-        raise TypeError("[trending] and [search] must be TOML tables")
+    github = raw.get("github_topics", {})
+    if not all(isinstance(table, dict) for table in (trending, search, github)):
+        raise TypeError("[trending], [search] and [github_topics] must be TOML tables")
     feeds = []
     for period in ("daily", "weekly"):
         for language in string_list(trending.get(period, ["all"]), f"trending.{period}"):
@@ -58,6 +62,16 @@ def load_config(path: Path) -> RadarConfig:
         raise ValueError("search.results_per_query must be an integer from 1 to 100")
     if type(stars) is not int or stars < 0:
         raise ValueError("search.min_stars must be a non-negative integer")
+    github_topics = tuple(
+        dict.fromkeys(
+            name.lower() for name in string_list(github.get("names", []), "github_topics.names")
+        )
+    )
+    if any(not re.fullmatch(GITHUB_TOPIC, name) for name in github_topics):
+        raise ValueError("github_topics.names must use GitHub topic names such as awesome")
+    per_topic = github.get("results_per_topic", 10)
+    if type(per_topic) is not int or not 1 <= per_topic <= 100:
+        raise ValueError("github_topics.results_per_topic must be an integer from 1 to 100")
     blocks = raw.get("topics", [])
     if not isinstance(blocks, list) or any(not isinstance(block, dict) for block in blocks):
         raise ValueError("Each topic must be declared as a [[topics]] table")
@@ -77,4 +91,6 @@ def load_config(path: Path) -> RadarConfig:
         if type(always) is not bool:
             raise ValueError(f"{name}.always_search must be true or false")
         topics.append(Topic(name, queries, repositories, always))
-    return RadarConfig(tuple(dict.fromkeys(feeds)), tuple(topics), results, stars)
+    return RadarConfig(
+        tuple(dict.fromkeys(feeds)), tuple(topics), results, stars, github_topics, per_topic
+    )

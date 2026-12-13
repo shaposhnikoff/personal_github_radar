@@ -7,6 +7,12 @@ weekly = ["all"]
 results_per_query = 5
 min_stars = 15
 
+# GitHub topic pages, for example https://github.com/topics/awesome.
+# Each run checks the most-starred repositories created in the last 7 days.
+[github_topics]
+names = ["awesome", "python"]
+results_per_topic = 10
+
 # One regular topic supplies the focus search. Set always_search for daily coverage.
 # Repositories are checked every run, regardless of the focus.
 [[topics]]

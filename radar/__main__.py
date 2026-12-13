@@ -41,6 +41,8 @@ Cloud/Platform Architecture и изучает AI Infrastructure. Пиши по-�
 Если сигналов мало, используй до двух сигналов за 7 дней. Сигнал за неделю или с
 within_24_hours=false учитывай как расширение. Если есть четыре свежие находки, обойдись ими.
 Для релиза укажи одно полезное изменение из notes, без догадок. Для тренда не придумывай обновление.
+Сигнал topic означает новый репозиторий из топика GitHub. Оцени его пользу по описанию и README,
+изменение оставь пустым.
 Укажи signal_index с нуля. Используй только переданные репозитории.
 Для фокуса выбери до трёх записей при наличии подходящих находок. Иначе оставь фокус пустым.
 Предложи до двух реально выполнимых проверок на 15–30 минут, каждая для выбранного проекта.
@@ -246,6 +248,11 @@ def signal_text(event: dict, change: str) -> str:
         return f"Релиз · {day}, {stage} `{safe(event['version'].replace(chr(96), ''))}`. {safe(change)}"
     if event["kind"] == "new":
         return f"Новый проект · {day}, создан публичный репозиторий с примером в README."
+    if event["kind"] == "topic":
+        stars = f"{event['stars']:,}".replace(",", " ")
+        return (
+            f"Новый проект в топике `{event['topic']}` · {day}, {stars} звёзд с момента создания."
+        )
     period = "за день" if event["period"] == "daily" else "за неделю"
     return f"Тренд · {day}, GitHub Trending {period}."
 
@@ -277,9 +284,13 @@ def render(now: datetime, research: dict, report: dict, model: str | None) -> tu
     for project in projects:
         repo = project["repository"]
         event = project["verified_signal"]
-        label = {"release": "Релиз", "trend": "GitHub Trending", "new": "Рабочий пример"}[
-            event["kind"]
-        ]
+        label = (
+            f"Топик {event['topic']}"
+            if event["kind"] == "topic"
+            else {"release": "Релиз", "trend": "GitHub Trending", "new": "Рабочий пример"}[
+                event["kind"]
+            ]
+        )
         source = event.get("example_url") or event["url"]
         project["sources"] = [
             {"label": "Репозиторий", "url": GITHUB + repo},
@@ -317,6 +328,7 @@ def render(now: datetime, research: dict, report: dict, model: str | None) -> tu
         "search_topics": research.get("search_topics", []),
         "priority_topics": research.get("priority_topics", []),
         "queries": research["queries"],
+        "github_topic_queries": research.get("github_topic_queries", []),
         "trending": research["checked_trending"],
         "candidate_count": research["candidate_count"],
         "verified_count": len(research["verified"]),

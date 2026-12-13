@@ -3,8 +3,17 @@
 ```mermaid
 flowchart TD
   Start[Schedule, manual run or configuration push] --> Settings[Read topics and sources from radar.toml]
-  Settings --> Discover[Verify public GitHub sources]
-  Discover --> Draft[Generate and validate the DeepSeek draft]
+  Settings --> Trending[GitHub Trending pages]
+  Settings --> Search[GitHub Search queries of the focus and daily topics]
+  Settings --> GitHubTopics[GitHub topics: most-starred repositories created in 7 days]
+  Settings --> Watch[Watched repositories]
+  Trending --> Verify
+  Search --> Verify
+  GitHubTopics --> Verify
+  Watch --> Verify
+  Verify[Verify metadata, README and a dated signal] --> Signal{Signal found}
+  Signal -->|Release, trend, new project or new topic repository| Draft[Generate and validate the DeepSeek draft]
+  Signal -->|None| Skip[Drop the candidate]
   Draft --> Artifact[Upload article and evidence]
   Artifact --> Saved{This run already has a version}
   Saved -->|Yes| Build[Build GitHub Pages from main]

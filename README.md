@@ -12,7 +12,7 @@ GitHub Actions собирает сайт из `main:/docs` и публикует
 ## Ежедневный запуск
 
 Workflow **Publish GitHub Radar** работает в GitHub Actions в 08:00 по `Europe/Kyiv`.
-Сборщик проверяет GitHub Trending, результаты GitHub Search, README и релизы.
+Сборщик проверяет GitHub Trending, результаты GitHub Search, топики GitHub, README и релизы.
 DeepSeek `deepseek-flash` получает проверенные открытые данные и подготавливает текст.
 Ключ берётся из секрета GitHub Actions `DEEPSEEK_API_KEY`.
 
@@ -31,6 +31,7 @@ DeepSeek `deepseek-flash` получает проверенные открыты
 - Каждый блок `[[topics]]` задаёт имя темы, запросы `queries` и репозитории `repositories` в формате `owner/repo`. Репозитории из всех блоков проверяются в каждом выпуске.
 - `always_search = true` добавляет поисковые запросы темы к каждому выпуску. Остальные темы участвуют в ротации фокуса.
 - `search.min_stars` и `search.results_per_query` управляют отбором кандидатов GitHub Search. Например, `stars:>=3` в отдельном запросе задаёт свой порог для него.
+- `github_topics.names` задаёт топики GitHub, например [awesome](https://github.com/topics/awesome) и [python](https://github.com/topics/python). В каждом выпуске проверяются `github_topics.results_per_topic` самых популярных репозиториев топика, созданных за последние 7 дней, с порогом `search.min_stars`. Такой репозиторий получает сигнал «Новый проект в топике», пример в README для него не требуется.
 
 Для ESP32 уже настроен ежедневный поиск по ESP-IDF, ESPHome, Matter и GNSS/GPS.
 В статью попадают проекты со свежим подтверждённым сигналом и понятным сценарием применения.

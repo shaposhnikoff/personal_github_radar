@@ -125,7 +125,13 @@ def verified_release(releases: list[dict], name: str, now: datetime, seen: set[s
     return None
 
 
-def verify(name: str, trends: list[dict], seen: set[str], now: datetime) -> dict | None:
+def verify(
+    name: str,
+    trends: list[dict],
+    seen: set[str],
+    now: datetime,
+    github_topics: tuple[str, ...] = (),
+) -> dict | None:
     """Verify repository metadata, README and at least one dated signal."""
     repo = api(f"repos/{name}")
     if (
@@ -150,7 +156,8 @@ def verify(name: str, trends: list[dict], seen: set[str], now: datetime) -> dict
     fresh_trends = [trend for trend in trends if trend["url"] not in seen] if not seen else []
     signals = ([release] if release else []) + fresh_trends
     created = timestamp(repo["created_at"])
-    if not seen and now - timedelta(days=7) <= created <= now and EXAMPLE.search(document):
+    fresh = not seen and now - timedelta(days=7) <= created <= now
+    if fresh and EXAMPLE.search(document):
         signals.append(
             {
                 "kind": "new",
@@ -158,6 +165,18 @@ def verify(name: str, trends: list[dict], seen: set[str], now: datetime) -> dict
                 "date": repo["created_at"],
                 "within_24_hours": now - created <= timedelta(hours=24),
                 "example_url": GITHUB + name + "#readme",
+            }
+        )
+    listed = [topic for topic in github_topics if topic in repo.get("topics", [])]
+    if fresh and listed:
+        signals.append(
+            {
+                "kind": "topic",
+                "url": GITHUB + "topics/" + listed[0],
+                "date": repo["created_at"],
+                "topic": listed[0],
+                "stars": repo["stargazers_count"],
+                "within_24_hours": now - created <= timedelta(hours=24),
             }
         )
     if not signals:
@@ -188,8 +207,25 @@ def compose_query(term: str, day: date, min_stars: int) -> str:
     return " ".join([term, *qualifiers])
 
 
+def topic_query(topic: str, day: date, min_stars: int) -> str:
+    """Select repositories created in the last week under one GitHub topic."""
+    return f"topic:{topic} stars:>={min_stars} created:>={day - timedelta(days=7)}"
+
+
+def search_repositories(query: str, sort: str, limit: int) -> list[dict] | None:
+    """Return GitHub Search results, or None when the request is unavailable."""
+    try:
+        result = api(
+            "search/repositories?"
+            + urlencode({"q": query, "sort": sort, "order": "desc", "per_page": limit})
+        )
+    except (RuntimeError, subprocess.TimeoutExpired):
+        return None
+    return None if result is None else result["items"]
+
+
 def discover(now: datetime, day: date, archive: Path, config: RadarConfig) -> dict:
-    """Query Trending, GitHub Search and release feeds, then verify each candidate."""
+    """Query Trending, GitHub Search, GitHub topics and releases, then verify each candidate."""
     limitations = []
     trends: dict[str, list[dict]] = {}
     checked_trending = []
@@ -222,25 +258,32 @@ def discover(now: datetime, day: date, archive: Path, config: RadarConfig) -> di
         for repository in topic.repositories:
             repository_topics.setdefault(repository.lower(), set()).add(topic.name)
     for query, topics in queries.items():
-        try:
-            result = api(
-                "search/repositories?"
-                + urlencode({"q": query, "sort": "updated", "per_page": config.results_per_query})
-            )
-        except (RuntimeError, subprocess.TimeoutExpired):
-            result = None
-        if result is None:
+        items = search_repositories(query, "updated", config.results_per_query)
+        if items is None:
             limitations.append("Один запрос GitHub Search недоступен.")
             continue
-        for item in result["items"]:
+        for item in items:
             repository_topics.setdefault(item["full_name"].lower(), set()).update(topics)
 
+    topic_queries = []
+    topic_candidates = []
+    for github_topic in config.github_topics:
+        query = topic_query(github_topic, day, config.min_stars)
+        items = search_repositories(query, "stars", config.results_per_topic)
+        if items is None:
+            limitations.append(f"Топик GitHub {github_topic} недоступен.")
+            continue
+        topic_queries.append(query)
+        topic_candidates += [item["full_name"].lower() for item in items]
+
     seen = prior_signals(archive, day)
-    names = list(dict.fromkeys([*trends, *repository_topics]))
+    names = list(dict.fromkeys([*trends, *repository_topics, *topic_candidates]))
 
     def check(name: str) -> tuple[dict | None, bool]:
         try:
-            verified = verify(name, trends.get(name, []), seen.get(name, set()), now)
+            verified = verify(
+                name, trends.get(name, []), seen.get(name, set()), now, config.github_topics
+            )
             if verified:
                 verified["radar_topics"] = sorted(repository_topics.get(name, ()))
             return verified, False
@@ -259,6 +302,7 @@ def discover(now: datetime, day: date, archive: Path, config: RadarConfig) -> di
         "search_topics": [topic.name for topic in active_topics],
         "priority_topics": [topic.name for topic in config.topics if topic.always_search],
         "queries": list(queries),
+        "github_topic_queries": topic_queries,
         "checked_trending": checked_trending,
         "candidate_count": len(names),
         "verified": [project for project, _ in checked if project],
