@@ -4,13 +4,13 @@
   "timezone": "Europe/Kyiv",
   "editions": [
     {
-      "observed_at": "2026-12-16T01:43:41+00:00",
-      "window_start": "2026-12-15T01:43:41+00:00",
+      "observed_at": "2026-12-16T16:28:30+00:00",
+      "window_start": "2026-12-15T16:28:30+00:00",
       "model": "deepseek-flash",
-      "focus": "Как быстро проверить MCP-сервер и поведение сессии на тестовых данных",
+      "focus": "MCP-серверы и агентные инструменты: что надёжно отдаёт данные агенту и как это проверить",
       "focus_repositories": [
-        "modelcontextprotocol/inspector",
-        "es617/obsidian-sync-mcp"
+        "mksglu/context-mode",
+        "FrameOS/frameos"
       ],
       "search_topics": [
         "MCP и инженерные агенты",
@@ -37,55 +37,55 @@
         "https://github.com/trending/go?since=daily",
         "https://github.com/trending?since=weekly"
       ],
-      "candidate_count": 110,
-      "verified_count": 71,
+      "candidate_count": 115,
+      "verified_count": 75,
       "limitations": [],
       "projects": [
         {
-          "repository": "es617/obsidian-sync-mcp",
-          "category": "MCP-серверы и агентные интеграции",
-          "summary": "MCP-сервер для доступа AI-агентов к Obsidian vault локально или через CouchDB Self-hosted LiveSync.",
-          "change": "В v0.15.1 хранимые ответы для возобновления stream ограничены 8 МБ и добавлен keepalive SSE каждые 15 с для простаивающих потоков.",
-          "use_case": "Дать Claude Code или другому MCP-клиенту читать заметки из локального vault по MCP.",
+          "repository": "mksglu/context-mode",
+          "category": "MCP и инженерные агенты",
+          "summary": "Локальный плагин для 11 кодинг-агентов: выносит вывод инструментов из контекста в песочницу и SQLite FTS5.",
+          "change": "В v2.2.21 исправлено разбиение больших spooled-выводов на части и ранжирование слишком крупных строк recall.",
+          "use_case": "Запускать шумные команды в Claude Code или Codex и оставлять в контексте только выжимку.",
           "verified_signal": {
             "kind": "release",
-            "url": "https://github.com/es617/obsidian-sync-mcp/releases/tag/v0.15.1",
-            "date": "2026-12-16T01:43:13Z",
-            "version": "v0.15.1",
+            "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.21",
+            "date": "2026-12-16T12:58:57Z",
+            "version": "v2.2.21",
             "prerelease": false,
-            "notes": "### Fixes\n- **Memory no longer grows with MCP sessions a client never closes.** Stored responses for stream resumption are capped at 8 MB across all sessions, and broken half-open sessions are cleaned up. Idle sessions can also be closed with `MCP_SESSION_IDLE_TIMEOUT_SECONDS` (off by default). Thanks @Nerodacles.\n- **Idle event streams get a `: keepalive` every 15 s** (`MCP_SSE_KEEPALIVE_SECONDS`, `0` = off), so clients such as Claude Code no longer drop and reopen the `GET /mcp` stream every few minutes (#84).\n- Dependency updates, including `cross-spawn` 7.1.2 for GHSA-ghv9-86vm-4v8m.",
+            "notes": "### Fixes\n- fix: the ctx_doctor report on OpenCode 1.19 names the 1.19 install line, and AGENT_ISSUE.md names both (#1549)\n- fix: a hook past its drain time lands a small piece, and a landing run makes only what it writes (#1536)\n- fix: docs link the test files that exist (#1547)\n- fix: a first qwen setup runs the disableAllHooks gate, reads Qwen's scope order and names qwen hooks enable --all (#1546)\n- fix: a large PostToolUse output answers first and lands in pieces from a claimed spool file (#1545)\n- fix: a working Microsoft Store python alias that stat cannot read runs ctx_execute (#1543)\n- fix: recall ranks a row too large for the recall block on the part the block could hold (#1544)\n- fix: gemini doctor and setup name the update or the hook key this Gemini version reads (#1539)\n- fix: the read deny and hook-fail hints show a literal ctx_execute call (#1538)\n- fix: setup passes only the link flags this Gemini accepts (#1537)\n- fix: a large spooled output lands in pieces over hook runs, with its progress in the store (#1536)\n- fix: one run clock per hook, so the ranking deadline and the spool drain count from the hook start (#1536)\n- fix: whole Read stub names the file line count, no more bytes (#1526)\n- fix: D2 and NODE_TOO_OLD name the node file that runs and the steps that take effect (#1530)\n- fix: qwen whose model is not in its catalog is SKIPPED with its own /model step (#1535)\n- fix: pi and omp MCP server resolve the project from the dir it works in (#1529)\n- fix: the MCP server reads the session its host resumed after claude --continue (#1531)\n- fix: a config that does not parse is named with the parser's reason and no text from the file (#1527)\n- fix: ctx_purge session also deletes the sources and chunks that session indexed (#1527)\n- fix: retention deletes expired sources with one pass per table, after the first reply (#1524)\n- fix: a stem or accent hit ",
             "within_24_hours": true
           },
-          "stars_total": 81,
-          "license": "MIT",
+          "stars_total": 41674,
+          "license": "NOASSERTION",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/es617/obsidian-sync-mcp"
+              "url": "https://github.com/mksglu/context-mode"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/es617/obsidian-sync-mcp/releases/tag/v0.15.1"
+              "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.21"
             }
           ],
-          "signal": "Релиз · 16.12.2026, версия `v0.15.1`. В v0.15.1 хранимые ответы для возобновления stream ограничены 8 МБ и добавлен keepalive SSE каждые 15 с для простаивающих потоков."
+          "signal": "Релиз · 16.12.2026, версия `v2.2.21`. В v2.2.21 исправлено разбиение больших spooled-выводов на части и ранжирование слишком крупных строк recall."
         },
         {
           "repository": "FrameOS/frameos",
-          "category": "ESP32 и embedded-устройства",
-          "summary": "ОС для однофункциональных умных экранов на Raspberry Pi и ESP32-S3 с рендером сцен на устройстве.",
-          "change": "В v2026.12.4 добавлен пресет платы Good Display ESP32-133C02 13.3 Spectra 6; на ESP32 JavaScript-сцены останавливаются до переполнения стека.",
-          "use_case": "Прошить ESP32-S3-экран в Chrome и вывести кухонный календарь или e-ink дашборд без backend.",
+          "category": "Homelab и edge, ESP32",
+          "summary": "ОС для умных рамок: рендерит сцены на устройстве и работает на Raspberry Pi и ESP32-S3.",
+          "change": "В v2026.12.5 добавлена сцена Mega weather и поддержка HTTPS-хостов только с TLS 1.3 на ESP32.",
+          "use_case": "Вывесить погодный дашборд на e-ink рамке с ESP32-S3 и обновлять его по расписанию.",
           "verified_signal": {
             "kind": "release",
-            "url": "https://github.com/FrameOS/frameos/releases/tag/v2026.12.4",
-            "date": "2026-12-15T01:16:29Z",
-            "version": "v2026.12.4",
+            "url": "https://github.com/FrameOS/frameos/releases/tag/v2026.12.5",
+            "date": "2026-12-16T09:53:22Z",
+            "version": "v2026.12.5",
             "prerelease": false,
-            "notes": "## Before you update\n**Chromium screenshots are going away.** The Chromium screenshot scene, which shows a picture of a web page, and the app behind it are no longer offered: not in the samples, the scene store, the editor's app list or the scene AI. A later release will remove the app.\n- Scenes that already use it keep working in this release, and you can still edit them.\n- There is no replacement in FrameOS. If you depend on one of these scenes, take the screenshot on another machine, put it at a web address, and show it with the **Image from URL** scene. How to set that up with a small server on your network, for any frame: https://github.com/FrameOS/frameos/blob/main/docs/web-page-on-a-frame.md\n## New features\n- ESP32 firmware now supports the Good Display ESP32-133C02 13.3\" Spectra 6 board preset, including its dual-chip-select panel, SD card pins, and three hardware buttons.\n- Android-based frames have a friendlier first start: they can offer sample scenes and cloud linking during setup.\n- Android-based frames now rotate their settings UI with the picture orientation.\n- The native Android app has been added, with sign-in support for both self-hosted and cloud accounts and web sign-in return via Android App Links.\n- The iOS app now shows frame update information where frame owners can find it.\n## Bug fixes\n- ESP32 JavaScript scenes now stop runaway execution before exhausting the stack; this fixes layouts such as Agenda hitting “stack overflow” on embedded frames.\n- ESP32 restarts are safer around e-paper refreshes: a restart waits for the refresh already running, but does not wait unnecessarily for a queued picture that will be dropped.\n- ESP32 restarts no longer wait for a time sync they already have.\n- The 13.3\" Spectra 6 e-paper driver has a Good Display-specific refresh path, avoiding the wrong refresh sequence for that board.\n- High-active buttons on the Go",
-            "within_24_hours": false
+            "notes": "## New features\n- Added the **Mega weather** sample scene: a one-page weather dashboard for a single location.\n- The **Fonts** sample now has a **Get** button on each font row, and font downloads are queued.\n- The **Android frame app** now supports Android’s own display scaling, selectable layouts, the new Pocket reader layout, edge swipes, and self-updates.\n- **XTEINK X4 Pro** support is improved with touch, Home key, light key/frontlight controls, and shared Pocket reader layout support.\n- The **Android and iOS phone apps** can now add frames by link code, adopt an existing frame, or create a virtual frame.\n- The **Android phone app** now includes frame pages with live updates, FrameOS updates, scenes, layouts, frame settings, schedules, button mappings, files, logs, metrics, photos, AI chat, settings, and Add scene.\n- Frame settings now show a layout’s settings directly under the selected layout, and the on-frame number pad fits better.\n- AI chat replies can now be reported from the web UI and the phone apps.\n## Bug fixes\n- The **ePub reader** downloads books from Standard Ebooks and Project Gutenberg again.\n- The **ePub reader 2.0.3** keeps the library layout visible around the library, and removes it while a book is open.\n- Android frames no longer reopen to a black screen after the app was closed.\n- Thirteen picture sample scenes now keep their colors on color e-paper.\n- The frame-side Scene store now asks for the newest store scene version that the frame’s current FrameOS can run, instead of trying a too-new version.\n- ESP32 frames can reach HTTPS hosts that only speak **TLS 1.3**, including Garmin’s Personal API; the ESP32-S31 path is covered too.\n- ESP32 certificate roots were extended so hosts using newer SSL.com chains, including Project Gutenberg, can be reached.\n- XTEINK X4 Pro fixes include working touch detection, working Home/light keys, no slow first ",
+            "within_24_hours": true
           },
-          "stars_total": 530,
+          "stars_total": 531,
           "license": "AGPL-3.0",
           "sources": [
             {
@@ -94,75 +94,46 @@
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/FrameOS/frameos/releases/tag/v2026.12.4"
+              "url": "https://github.com/FrameOS/frameos/releases/tag/v2026.12.5"
             }
           ],
-          "signal": "Релиз · 15.12.2026, версия `v2026.12.4`. В v2026.12.4 добавлен пресет платы Good Display ESP32-133C02 13.3 Spectra 6; на ESP32 JavaScript-сцены останавливаются до переполнения стека."
+          "signal": "Релиз · 16.12.2026, версия `v2026.12.5`. В v2026.12.5 добавлена сцена Mega weather и поддержка HTTPS-хостов только с TLS 1.3 на ESP32."
         },
         {
-          "repository": "roblatour/ESP32TimeServer",
-          "category": "ESP32 и сетевая инфраструктура",
-          "summary": "Прошивка Stratum 1 NTP/PTP-сервера на ESP32 с GNSS и аппаратной временной меткой PPS.",
-          "change": "В v4.2.3.0 сеть и GNSS настраиваются параллельно — старт стал быстрее.",
-          "use_case": "Локальный NTP-источник для homelab без периодических обновлений ОС.",
+          "repository": "esphome/esphome",
+          "category": "Homelab и edge, ESP32",
+          "summary": "Конфигурационная система для ESP32, ESP8266, BK72xx и RP2040 с управлением через Home Assistant.",
+          "change": "В 2026.12.0b5 Wi-Fi сохраняет заданный BSSID при повторе скрытой сети, а crash handler на ESP32 оставляет ROM-фреймы в бэктрейсе.",
+          "use_case": "Поднять датчик или реле на ESP32 с YAML-конфигом и проверкой через веб- и MQTT-логгеры.",
           "verified_signal": {
             "kind": "release",
-            "url": "https://github.com/roblatour/ESP32TimeServer/releases/tag/v4.2.3.0",
-            "date": "2026-12-15T23:42:59Z",
-            "version": "v4.2.3.0",
-            "prerelease": false,
-            "notes": "- updated to allow the network and GNSS setups to run in parallel. While this means the network and GNSS setup messages appear in\nmixed order on the LCD during startup, startup itself is now faster.\n- added an 'eyeball' icon to mask/unmask password entry on the Sign in and password confirmation windows.\n- added display of the ESP32's actual hardware MAC in the 'Hardware/Firmware' section of the 'Settings' tab.\n************************************************************************************************************************************\n**Important Notes**\n- If upgrading from release 4.2 or later your current setting file can be re-used without change. Also, updates may be made\nvia either flash or OTE update as normal.\n- If upgrading from a release prior to version 4.2 then upgrading may be done either via serial flash (strongly recommended)\nor via an OTE update with consideration for the following:\nA serial flash update performs a one time allocation of additional space for WebUI related data.\nAn OTE update will work but doesn't provide for the one time allocation of additional space and carries with it\nthe eventual loss of stored WebUI data (including certificates) when and until a future flash update, which will\nperform the one time allocation, is made.\n- NTP processing thresholds in this release:\n7,000 requests/second for ESP32-P4 release 1.3 chips (unchanged),\n10,000 requests/second for ESP32-P4 above release 1.3 chips (unchanged),\n8,500 requests/second for ESP32-S1 preview chip (unchanged).\n************************************************************************************************************************************",
+            "url": "https://github.com/esphome/esphome/releases/tag/2026.12.0b5",
+            "date": "2026-12-16T13:53:08Z",
+            "version": "2026.12.0b5",
+            "prerelease": true,
+            "notes": "- Bump bundled esphome-device-builder to 1.30.2 [esphome#24290](https://github.com/esphome/esphome/pull/24290) by [@esphome[bot]](https://github.com/apps/esphome)\n- [wifi] Keep the configured BSSID on hidden network retries [esphome#24280](https://github.com/esphome/esphome/pull/24280) by [@bdraco](https://github.com/bdraco)\n- [esp32] Keep ROM frames in the crash handler backtrace [esphome#24293](https://github.com/esphome/esphome/pull/24293) by [@bdraco](https://github.com/bdraco)\n- [wifi] Start Easy Connect (DPP) when the access point is also configured [esphome#24291](https://github.com/esphome/esphome/pull/24291) by [@bdraco](https://github.com/bdraco)\n- [esp32_ble_tracker] Resume scanning after an OTA error that arrives after the scan stopped [esphome#24311](https://github.com/esphome/esphome/pull/24311) by [@bdraco](https://github.com/bdraco)\n- [jsn_sr04t] Accept AJ-SR04M checksums that leave out the header [esphome#24380](https://github.com/esphome/esphome/pull/24380) by [@swoboda1337](https://github.com/swoboda1337)\n- [usb_cdc_acm] Make the host wait when the receive buffer is full [esphome#24242](https://github.com/esphome/esphome/pull/24242) by [@kbx81](https://github.com/kbx81)",
             "within_24_hours": true
           },
-          "stars_total": 94,
-          "license": "MIT",
-          "sources": [
-            {
-              "label": "Репозиторий",
-              "url": "https://github.com/roblatour/ESP32TimeServer"
-            },
-            {
-              "label": "Релиз",
-              "url": "https://github.com/roblatour/ESP32TimeServer/releases/tag/v4.2.3.0"
-            }
-          ],
-          "signal": "Релиз · 16.12.2026, версия `v4.2.3.0`. В v4.2.3.0 сеть и GNSS настраиваются параллельно — старт стал быстрее."
-        },
-        {
-          "repository": "modelcontextprotocol/inspector",
-          "category": "MCP и отладка агентов",
-          "summary": "Набор инструментов для детерминированной проверки MCP-серверов: web, CLI, TUI и mcpdo.",
-          "change": "В 1.0.9 вкладка Apps теперь пересылает только вызовы tools/call для инструментов, видимых приложению; иначе JSON-RPC -32602.",
-          "use_case": "Прогнать свой MCP-сервер в CLI перед подключением к агенту в CI.",
-          "verified_signal": {
-            "kind": "release",
-            "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.9",
-            "date": "2026-12-11T10:33:45Z",
-            "version": "1.0.9",
-            "prerelease": false,
-            "notes": "## What's Changed\n### v1.x security fixes\n1.0.9 is a security release for the deprecated v1 line. **v1 reaches end of life on 2027-01-01**, after which it gets no fixes of any kind, including security. Upgrade with `npx @modelcontextprotocol/inspector@v1-latest`, or move to v2 (`@latest`).\n* **The Apps tab only forwards an MCP App's tool calls for tools visible to apps.** A `tools/call` from an app view for a tool the server does not list, or whose `_meta.ui.visibility` excludes `\"app\"`, is now refused with JSON-RPC `-32602` instead of being sent to the server. by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3264\n* **The MCP TypeScript SDK is updated to 1.32.2** (from 1.29.0), along with in-range updates to `cross-spawn`, `body-parser`, `ws`, `fast-uri`, `brace-expansion` and `proxy-addr`. by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3267\n* chore: bump version to 1.0.9 by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3268\n## Thanks for helping us improve\nThis release addresses a vulnerability reported by a community member. Thank you for taking the time to report it responsibly:\n* @95xp4qk8y5-code (GHSA-6977-jcvm-w66h)\n**Full Changelog**: https://github.com/modelcontextprotocol/inspector/compare/1.0.8...1.0.9\n**Release ledger:** https://claude.ai/artifact/EjaYCn4yZgZz9LP1idpf1o",
-            "within_24_hours": false
-          },
-          "stars_total": 11491,
+          "stars_total": 12296,
           "license": "NOASSERTION",
           "sources": [
             {
               "label": "Репозиторий",
-              "url": "https://github.com/modelcontextprotocol/inspector"
+              "url": "https://github.com/esphome/esphome"
             },
             {
               "label": "Релиз",
-              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.9"
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.12.0b5"
             }
           ],
-          "signal": "Релиз · 11.12.2026, версия `1.0.9`. В 1.0.9 вкладка Apps теперь пересылает только вызовы tools/call для инструментов, видимых приложению; иначе JSON-RPC -32602."
+          "signal": "Релиз · 16.12.2026, предрелиз `2026.12.0b5`. В 2026.12.0b5 Wi-Fi сохраняет заданный BSSID при повторе скрытой сети, а crash handler на ESP32 оставляет ROM-фреймы в бэктрейсе."
         },
         {
           "repository": "magnitudedev/magnitude",
-          "category": "Локальный inference и AI Infrastructure",
-          "summary": "Открытый inference-движок, распределяющий модели между GPU, RAM и SSD на обычных Mac и ПК.",
-          "change": "Исправлены ошибки согласования памяти macOS/Metal и добавлена мульти-GPU шардизация для multi-stream моделей.",
-          "use_case": "Поднять локальную модель на Apple Silicon и подключить её к уже используемому агенту через one-click.",
+          "category": "GPU и inference",
+          "summary": "Локальный inference-движок, раскладывающий модель по GPU, RAM и SSD на Mac, NVIDIA, AMD, Intel и CPU.",
+          "change": "В 0.3.34 исправлена ошибка сверки памяти macOS/Metal и убран блокирующий teardown Vulkan после ответа Unloaded.",
+          "use_case": "Запустить локальную модель на ноутбуке без большого VRAM и подключить к агенту как OpenAI-совместимый endpoint.",
           "verified_signal": {
             "kind": "release",
             "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.34",
@@ -172,7 +143,7 @@
             "notes": "## 0.3.34\n### Patch Changes\n- [`37f29d7`](https://github.com/magnitudedev/magnitude/commit/37f29d776e535d741a9c83b373305e47c1652ba0) Thanks [@thrgreenwald](https://github.com/thrgreenwald)! - Switch DeepSeek V4.1 Flash 1214 catalog variants (`IQ2_XXS`, `IQ3_XXS`, `MXFP4`), multimodal projector, and `DSpark` drafter to official Magnitude GGUF quants (`magnitudedev/DeepSeek-V4.1-Flash-1214-GGUF`).\n- [`e4a32a3`](https://github.com/magnitudedev/magnitude/commit/e4a32a3606df0c810a27e24704331a4ff252f86a) Thanks [@thrgreenwald](https://github.com/thrgreenwald)! - Prevent inference workers from running blocking Vulkan/GPU userspace teardown or disk cache flushes after answering `Unloaded`, and separate the residency controller's pre-answer shutdown timeout from its post-answer OS process exit bound so large model unloads do not trip false `worker_unresponsive` force-kills ([#421](https://github.com/magnitudedev/magnitude/issues/421)).\n- [`497d40e`](https://github.com/magnitudedev/magnitude/commit/497d40e233ab0317a8fe2d7fb0ceecd4a908bbbe) Thanks [@thrgreenwald](https://github.com/thrgreenwald)! - Enable multi-GPU sharding for multi-stream HyperConnections models with sublayer-tapping separate drafters (such as Qwen4 + DFlash2) by exporting rank 0's mixed sublayer inputs into draft taps, and fix double-counted pooled-VRAM multi-GPU streamed speed estimates and floor-speed scaling in assessment.\n- [`dbbb5c1`](https://github.com/magnitudedev/magnitude/commit/dbbb5c1c518a291bf73125db779bcb5e400cb6b5) Thanks [@thrgreenwald](https://github.com/thrgreenwald)! - Fix macOS/Metal memory reconciliation errors (`magnitude_memory_reading` / `\"Allocation and resident usage could not be reconciled.\"`), ~40–49% expert bank capping, and N-gram table collapse under desktop memory load ([#614](https://github.com/magnitudedev/magnitude/issues/614)):\n- Resolve `HostGrant::Wired` unwired shortfalls",
             "within_24_hours": true
           },
-          "stars_total": 20562,
+          "stars_total": 21001,
           "license": "Apache-2.0",
           "sources": [
             {
@@ -184,27 +155,20 @@
               "url": "https://github.com/magnitudedev/magnitude/releases/tag/%40magnitudedev/cli%400.3.34"
             }
           ],
-          "signal": "Релиз · 16.12.2026, версия `@magnitudedev/cli@0.3.34`. Исправлены ошибки согласования памяти macOS/Metal и добавлена мульти-GPU шардизация для multi-stream моделей."
+          "signal": "Релиз · 16.12.2026, версия `@magnitudedev/cli@0.3.34`. В 0.3.34 исправлена ошибка сверки памяти macOS/Metal и убран блокирующий teardown Vulkan после ответа Unloaded."
         }
       ],
       "practical_checks": [
         {
-          "repository": "modelcontextprotocol/inspector",
-          "minutes": 20,
-          "inputs": "Node.js и локальный тестовый MCP-сервер, например из примеров репозитория.",
-          "action": "Запустить npx @modelcontextprotocol/inspector --cli против тестового сервера и выполнить список tools/call вручную.",
-          "success": "CLI возвращает список инструментов и ответы на tools/call в JSON без подключения GUI."
-        },
-        {
-          "repository": "es617/obsidian-sync-mcp",
-          "minutes": 25,
-          "inputs": "Папка тестового Obsidian vault с несколькими .md-файлами и MCP-клиент с поддержкой local server.",
-          "action": "Запустить сервер в filesystem-режиме на тестовой папке, подключить MCP-клиент и запросить содержимое заметки; затем оставить клиент без запросов на несколько минут для проверки keepalive.",
-          "success": "Агент читает тестовую заметку, а SSE-поток остаётся активным благодаря keepalive каждые 15 с."
+          "repository": "mksglu/context-mode",
+          "minutes": 30,
+          "inputs": "Node.js, один кодинг-агент из поддерживаемых и локальный проект с тестовой командой, выдающей много строк",
+          "action": "Установить плагин, выполнить шумную команду через инструмент агента и запросить recall по её результату",
+          "success": "В контексте остаётся короткая выжимка, а полный вывод находится через поиск по SQLite FTS5 без потери строк"
         }
       ]
     }
   ],
-  "version": 1,
-  "workflow_run_id": "49695255733"
+  "version": 2,
+  "workflow_run_id": "49846411420"
 }
