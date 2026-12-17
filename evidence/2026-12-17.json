@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-17T12:03:43+00:00",
+      "window_start": "2026-12-16T12:03:43+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как подключить MCP-сервер к рабочему кластеру Kubernetes и дать агенту читать топологию, события и причины сбоев без доступа к секретам.",
+      "focus_repositories": [
+        "skyhook-io/radar",
+        "nuxt-modules/mcp-toolkit"
+      ],
+      "search_topics": [
+        "MCP и инженерные агенты",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "MCP inspector in:name,description,readme stars:>=15 pushed:>=2026-12-10",
+        "agent evaluation infrastructure in:name,description,readme stars:>=15 pushed:>=2026-12-10",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-10",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-10",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-10",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-10",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-10"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-10",
+        "topic:python stars:>=15 created:>=2026-12-10"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 104,
+      "verified_count": 77,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "skyhook-io/radar",
+          "category": "MCP и инженерные агенты",
+          "summary": "Открытый UI для Kubernetes со встроенным MCP-сервером: показывает проблемы, топологию, таймлайн событий, Helm, GitOps и трафик, отдаёт те же данные агенту.",
+          "change": "Выпуск v1.24.0 с локальным бинарём kubectl-плагина для macOS, Linux и Windows и десктоп-приложением.",
+          "use_case": "Отладка пода в упавшем деплойменте: агент через MCP читает события, владельцев и изменения вместо ручного kubectl describe по нескольким namespace.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/skyhook-io/radar/releases/tag/v1.24.0",
+            "date": "2026-12-16T14:39:43Z",
+            "version": "v1.24.0",
+            "prerelease": false,
+            "notes": "## Radar v1.24.0\n**Modern Kubernetes visibility.** Local-first. No account. No cloud dependency. Fast.\nTopology, event timeline, and service traffic — plus resource browsing and Helm management. Open source. Free forever.\n### Installation\n**Homebrew (macOS/Linux):**\n```bash\nbrew install skyhook-io/tap/radar\n```\n**Scoop (Windows):**\n```powershell\nscoop bucket add skyhook https://github.com/skyhook-io/scoop-bucket\nscoop install radar\n```\n**PowerShell (Windows):**\n```powershell\nirm https://raw.githubusercontent.com/skyhook-io/radar/main/install.ps1 | iex\n```\n**Manual (macOS Apple Silicon):**\n```bash\ncurl -LO https://github.com/skyhook-io/radar/releases/download/v1.24.0/radar_v1.24.0_darwin_arm64.tar.gz\ntar -xzf radar_v1.24.0_darwin_arm64.tar.gz\nsudo mv kubectl-radar /usr/local/bin/\n```\n**Manual (macOS Intel):**\n```bash\ncurl -LO https://github.com/skyhook-io/radar/releases/download/v1.24.0/radar_v1.24.0_darwin_amd64.tar.gz\ntar -xzf radar_v1.24.0_darwin_amd64.tar.gz\nsudo mv kubectl-radar /usr/local/bin/\n```\n**Manual (Linux amd64):**\n```bash\ncurl -LO https://github.com/skyhook-io/radar/releases/download/v1.24.0/radar_v1.24.0_linux_amd64.tar.gz\ntar -xzf radar_v1.24.0_linux_amd64.tar.gz\nsudo mv kubectl-radar /usr/local/bin/\n```\n### Desktop App\n**Homebrew (macOS):**\n```bash\nbrew install --cask skyhook-io/tap/radar-desktop\n```\n**Debian/Ubuntu:**\n```bash\ncurl -LO https://github.com/skyhook-io/radar/releases/download/v1.24.0/radar-desktop_v1.24.0_linux_amd64.deb\nsudo dpkg -i radar-desktop_v1.24.0_linux_amd64.deb\n```\n**Fedora/RHEL:**\n```bash\ncurl -LO https://github.com/skyhook-io/radar/releases/download/v1.24.0/radar-desktop_v1.24.0_linux_amd64.rpm\nsudo rpm -i radar-desktop_v1.24.0_linux_amd64.rpm\n```\n**Scoop (Windows):**\n```powershell\nscoop bucket add skyhook https://github.com/skyhook-io/scoop-bucket\nscoop install radar-desktop\n```\n**Windows (direct download):** Download from th",
+            "within_24_hours": true
+          },
+          "stars_total": 4474,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/skyhook-io/radar"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/skyhook-io/radar/releases/tag/v1.24.0"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, версия `v1.24.0`. Выпуск v1.24.0 с локальным бинарём kubectl-плагина для macOS, Linux и Windows и десктоп-приложением."
+        },
+        {
+          "repository": "esphome/esphome",
+          "category": "ESP32 и edge-устройства",
+          "summary": "Декларативный фреймворк на YAML для прошивки ESP32 и ESP8266 с интеграцией в Home Assistant по API и MQTT.",
+          "change": "В 2026.12.1 камера перестала отдавать поток другим сайтам (web_server_idf проверяет Digest URI), а api закрывает соединения без ключа по окончании окна провижининга.",
+          "use_case": "Парк датчиков в офисе: прошивка ESP32-узлов обновляется одной командой, а изменения проверяются через штатный веб-интерфейс и MQTT.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/esphome/esphome/releases/tag/2026.12.1",
+            "date": "2026-12-16T22:27:26Z",
+            "version": "2026.12.1",
+            "prerelease": false,
+            "notes": "- [usb_host] Read descriptor strings without a pointer into the packed struct [esphome#23751](https://github.com/esphome/esphome/pull/23751) by [@bdraco](https://github.com/bdraco)\n- [ruuvi_ble] Ignore Ruuvi records too short to hold a frame [esphome#24422](https://github.com/esphome/esphome/pull/24422) by [@bdraco](https://github.com/bdraco)\n- [core] Name frame_reader template parameters so short macros cannot collide [esphome#24404](https://github.com/esphome/esphome/pull/24404) by [@bdraco](https://github.com/bdraco)\n- [web_server_idf] Check the Digest uri against the request target [esphome#24426](https://github.com/esphome/esphome/pull/24426) by [@bdraco](https://github.com/bdraco)\n- [esp32_camera_web_server] Stop other sites from reading the camera stream [esphome#24431](https://github.com/esphome/esphome/pull/24431) by [@bdraco](https://github.com/bdraco) (breaking-change)\n- [api] Close keyless connections when the provisioning window closes [esphome#24430](https://github.com/esphome/esphome/pull/24430) by [@bdraco](https://github.com/bdraco)\n- [wifi] Turn off ESP-IDF 6's WPA3 compatible mode by default [esphome#24421](https://github.com/esphome/esphome/pull/24421) by [@swoboda1337](https://github.com/swoboda1337)\n- [logger] Bound thread name copies by the thread name buffer size [esphome#24407](https://github.com/esphome/esphome/pull/24407) by [@bdraco](https://github.com/bdraco)\n- [api] Dial a remembered link-local client on the current interface [esphome#24342](https://github.com/esphome/esphome/pull/24342) by [@bdraco](https://github.com/bdraco)",
+            "within_24_hours": true
+          },
+          "stars_total": 12301,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/esphome/esphome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.12.1"
+            }
+          ],
+          "signal": "Релиз · 17.12.2026, версия `2026.12.1`. В 2026.12.1 камера перестала отдавать поток другим сайтам (web_server_idf проверяет Digest URI), а api закрывает соединения без ключа по окончании окна провижининга."
+        },
+        {
+          "repository": "nuxt-modules/mcp-toolkit",
+          "category": "MCP и инженерные агенты",
+          "summary": "Nuxt-модуль, который создаёт MCP-сервер внутри приложения: инструменты, ресурсы и промпты описываются файлами и подхватываются автоматически.",
+          "change": "Релиз @nuxtjs/mcp-toolkit 1.0.0-beta.14 без изменений кода — только отметка версии в бета-ветке.",
+          "use_case": "Внутреннее API на Nuxt: инженерный агент через MCP читает список сервисов и статусы, не получая прямой доступ к базе.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/nuxt-modules/mcp-toolkit/releases/tag/%40nuxtjs/mcp-toolkit%401.0.0-beta.14",
+            "date": "2026-12-17T11:55:39Z",
+            "version": "@nuxtjs/mcp-toolkit@1.0.0-beta.14",
+            "prerelease": true,
+            "notes": "## What's Changed\n_No pull requests touched this package in this release._\n**Full Changelog**: https://github.com/nuxt-modules/mcp-toolkit/compare/@nuxtjs/mcp-toolkit@1.0.0-beta.13...@nuxtjs/mcp-toolkit@1.0.0-beta.14",
+            "within_24_hours": true
+          },
+          "stars_total": 187,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/nuxt-modules/mcp-toolkit"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/nuxt-modules/mcp-toolkit/releases/tag/%40nuxtjs/mcp-toolkit%401.0.0-beta.14"
+            }
+          ],
+          "signal": "Релиз · 17.12.2026, предрелиз `@nuxtjs/mcp-toolkit@1.0.0-beta.14`. Релиз @nuxtjs/mcp-toolkit 1.0.0-beta.14 без изменений кода — только отметка версии в бета-ветке."
+        },
+        {
+          "repository": "dsx-ai-factory/run-ai",
+          "category": "AI Infrastructure и GPU",
+          "summary": "Открытая платформа оркестрации ИИ-нагрузок в Kubernetes: планирование GPU, квоты, управление ворклоадами, наблюдаемость и MCP-сервер.",
+          "change": "Тестовый релиз 3.1.1: общие зависимости обновлены до v0.30.1, Keycloak до v26.8.3 в release-3.1.",
+          "use_case": "Общий кластер с GPU: платформа делит карты между командами по квотам, а MCP-сервер отдаёт агенту состояние очередей и ворклоадов.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/dsx-ai-factory/run-ai/releases/tag/3.1.1",
+            "date": "2026-12-16T11:09:40Z",
+            "version": "3.1.1",
+            "prerelease": true,
+            "notes": "## What's Changed\n### 💬 Other Changes\n* fix(deps): bump cross-spawn to 7.1.0 in e2e (release-3.1) by @svcrunai-triage in https://github.com/dsx-ai-factory/run-ai/pull/8019\n### 📦 Dependency Updates\n* chore(deps): update runai-cluster/cluster gomod dependencies runai-cluster/cluster (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7884\n* chore(deps): update control-plane/keycloak-extensions gradle dependencies to v26.8.3 control-plane/keycloak-extensions (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7886\n* chore(deps): update control-plane/secret-generator gomod dependencies control-plane/secret-generator (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7896\n* chore(deps): update runai-application-packages/jsonutils gomod dependencies runai-application-packages/jsonutils (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7901\n* chore(deps): update runai-cluster/common gomod dependencies to v0.30.1 runai-cluster/common (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7903\n* chore(deps): update control-plane/notifications-service gomod dependencies control-plane/notifications-service (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7894\n* chore(deps): update quay.io/keycloak/keycloak docker tag to v26.8.3 control-plane/control-plane-chart (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7900\n* chore(deps): update runai-common-packages/metricsctr gomod dependencies to v0.30.1 runai-common-packages/metricsctr (release-3.1) by @runai-infra-team in https://github.com/dsx-ai-factory/run-ai/pull/7908\n* chore(deps): update runai-common-packages/cache gomod dependencies runai-common-packages/cache (release-3.1) by @runai-infra-team in htt",
+            "within_24_hours": false
+          },
+          "stars_total": 818,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/dsx-ai-factory/run-ai"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/dsx-ai-factory/run-ai/releases/tag/3.1.1"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, предрелиз `3.1.1`. Тестовый релиз 3.1.1: общие зависимости обновлены до v0.30.1, Keycloak до v26.8.3 в release-3.1."
+        },
+        {
+          "repository": "future-agi/omega",
+          "category": "MCP и инженерные агенты",
+          "summary": "Открытый TypeScript-фреймворк для долгоживущих команд агентов, которые переживают перезапуски и сохраняют память между сессиями.",
+          "change": "В 1.4.1 подписки Claude Pro/Max работают через локальный CLI, а песочница запрещает подстановки оболочки в аргументах.",
+          "use_case": "Долгие задачи платформенной миграции: команда агентов ведёт план в состоянии, а не в контексте одного диалога.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/future-agi/omega/releases/tag/v1.4.1",
+            "date": "2026-12-16T07:48:49Z",
+            "version": "v1.4.1",
+            "prerelease": false,
+            "notes": "# 1.4.1 (2026-12-16)\n## Fixed\n- Claude Pro/Max subscriptions now run through the user's unmodified local Claude Code CLI via `omega chat --backend claude-code` (aliases `claude-sub`, `claude-subscription`, default `claude-opus-5-5`) and `omega code-worker chat --provider claude-code`. Omega never reads or stores Claude.ai OAuth tokens, removes direct Anthropic PKCE OAuth, and keeps all stored Anthropic OAuth tokens quarantined (`omega auth logout --claude-token` removes them). Direct OAuth sign-in remains supported for OpenAI (ChatGPT/Codex), GitHub Copilot, xAI, OpenCode, Hugging Face, Moonshot (Kimi), OpenRouter, and Google. Also includes OAuth loopback keep-alive socket teardown and the `claude-opus-5-5` Anthropic default. (@future-agi/omega, @future-agi/omega-core)\n- a sandbox-runtime forged tool whose input holds a `$` or a backtick now runs in a `LocalSandbox` that has a `commandAllowlist`. The forge passes the input as JSON in `OMEGA_FORGE_INPUT`, and the allowlist refuses an environment value that holds a command substitution, so such a call was refused before the tool started. The forge now writes `$` and the backtick as JSON `\\u` escapes: the tool reads the same input, and the value holds nothing a shell could expand. (@future-agi/omega-core)\n- `InMemoryWorkflowRunStore.save` accepts a code-defined workflow with a callback reducer again, as its `saveIf` and `appendCheckpoint` do and as it did in Omega 1.0. The store keeps the live workflow object in process memory, so the function is not lost; `save` had started to throw \"Callback reducers are allowed only in code-defined workflows\". The file, database and encrypted run stores still refuse such a workflow, because serializing it would drop the function. (@future-agi/omega-core)\n- a `LocalSandbox` command (and a `DockerSandbox`'s Docker CLI) is spawned with an environment that has no prototype, so an enumerab",
+            "within_24_hours": false
+          },
+          "stars_total": 1674,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/future-agi/omega"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/future-agi/omega/releases/tag/v1.4.1"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, версия `v1.4.1`. В 1.4.1 подписки Claude Pro/Max работают через локальный CLI, а песочница запрещает подстановки оболочки в аргументах."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "skyhook-io/radar",
+          "minutes": 20,
+          "inputs": "Локальный кластер k3s или kind, установленный kubectl-radar и хотя бы один сервис с упавшим подом.",
+          "action": "Запустить Radar как kubectl-плагин, открыть вкладку проблем и подключить агента к встроенному MCP-серверу, затем спросить его о причине падения пода.",
+          "success": "Агент возвращает имя ресурса, событие и связь с изменением, совпадающие с тем, что показывает UI."
+        },
+        {
+          "repository": "esphome/esphome",
+          "minutes": 25,
+          "inputs": "ESP32-плата с USB, установленный Home Assistant и доступ к сети для первой прошивки.",
+          "action": "Создать YAML с компонентами api и mqtt, собрать и прошить через штатный флоу ESPHome, затем подключить устройство к Home Assistant.",
+          "success": "Устройство появляется в Home Assistant, а сообщения приходят в MQTT-брокер под заданным топиком."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "50048382141"
+}
