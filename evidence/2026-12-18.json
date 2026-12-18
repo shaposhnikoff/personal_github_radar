@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-18T11:45:39+00:00",
+      "window_start": "2026-12-17T11:45:39+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как быстро проверить ESP32-панель или кастомную прошивку в Homelab без риска для основной системы?",
+      "focus_repositories": [
+        "jtenniswood/espcontrol"
+      ],
+      "search_topics": [
+        "Homelab и edge",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "homelab self-hosted in:name,description,readme stars:>=15 pushed:>=2026-12-11",
+        "Home Assistant edge in:name,description,readme stars:>=15 pushed:>=2026-12-11",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-11",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-11",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-11",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-11",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-11"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-11",
+        "topic:python stars:>=15 created:>=2026-12-11"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 113,
+      "verified_count": 73,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "jtenniswood/espcontrol",
+          "category": "ESP32 и Home Assistant",
+          "summary": "ESPHome-панель для сенсорного управления Home Assistant без написания YAML.",
+          "change": "В v2.19.0 добавлен поиск сущностей Home Assistant в конфигураторе и загрузка всех страниц каталога сущностей.",
+          "use_case": "Настенная панель у двери для света, отопления и сцен Home Assistant.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/jtenniswood/espcontrol/releases/tag/v2.19.0",
+            "date": "2026-12-17T21:11:08Z",
+            "version": "v2.19.0",
+            "prerelease": false,
+            "notes": "# EspControl v2.19.0\nChanges since `v2.18.1`.\n[Full comparison](https://github.com/jtenniswood/espcontrol/compare/v2.18.1...v2.19.0)\n## What changed?\n- User-facing features: 80 changes. Notable: Query Home Assistant entities in the configurator; Load every entity catalog page.\n- User-facing bug fixes: 22 changes. Notable: Fix native entity catalog firmware build; Fix entity catalog pending responses.\n## Update guidance\n- Recommended for users who want the latest firmware, setup page, device fixes, or documented behavior.\n- Affected devices: All supported displays may be affected because shared firmware, setup, or build files changed.\n## Known issues\n- No release-specific known issues are listed automatically for this release.\n- Check open GitHub issues before updating devices you rely on every day.\n## Summary\n- 102 user-facing changes are included in this release.\n- Release range: `v2.18.1` to `v2.19.0`.\n## User-facing changes\n### User-facing features\n- Query Home Assistant entities in the configurator\n- Load every entity catalog page\n- Advertise displays for EspControl discovery\n- Route entity picker through native ESPHome connection\n- Report oversized entity catalogs explicitly\n- Include regenerated entity catalog bundle\n- Include LVGL dependency for HA helper\n- Harden native entity catalog bridge\n- Dispatch entity catalog actions on main loop\n- Format Home Assistant entity suggestions\n- Finish entity catalogue review fixes\n- Rebuild the web assets against the updated base\n- Rebuild the web assets against the updated base\n- Release abandoned catalogue requests before accepting a new search\n- Sync the Home Assistant entity catalog with current firmware\n- Explain unsupported entity catalog versions in the picker\n- Page entity suggestions and filter by Home Assistant area\n- Export saved Home Assistant entity references from panels\n- Review and apply a single panel bind",
+            "within_24_hours": true
+          },
+          "stars_total": 1219,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/jtenniswood/espcontrol"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/jtenniswood/espcontrol/releases/tag/v2.19.0"
+            }
+          ],
+          "signal": "Релиз · 17.12.2026, версия `v2.19.0`. В v2.19.0 добавлен поиск сущностей Home Assistant в конфигураторе и загрузка всех страниц каталога сущностей."
+        },
+        {
+          "repository": "ersinkoc/phonebox",
+          "category": "Homelab и edge-устройства",
+          "summary": "Превращает старый Android-телефон в настольную панель управления ПК и AI-сессиями.",
+          "change": "В v0.11.7 добавлены три темы отображения, выбор шрифта и изменение размера карточек на телефоне.",
+          "use_case": "Панель на старом телефоне для мониторинга CPU, сети и локальных AI-сессий.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.7",
+            "date": "2026-12-17T22:16:21Z",
+            "version": "v0.11.7",
+            "prerelease": false,
+            "notes": "**New widget:** Games, in the Computer category: the game in front on the computer with live FPS, frame times, play time and the computer's hardware, from the PhoneBox Games Tab collector.\n- **Display: three quiet themes and a font choice (#1897)**: Settings › Display has three more themes, **Umber** (a warm dark), **Slate** (a blue-grey dark) and **Paper** (a soft light), with flat surfaces, small corners and no glow behind the pages; with the accent left at the default teal each takes a muted accent of its own, and a colour you chose is kept. A new **Font** choice offers System (the default), Rounded, Serif or Mono from the fonts the phone already has; where one is missing the next in the list is used (Rounded needs `sans-serif-rounded`, which many phones do not have). The existing themes, an uploaded font and a widget's own font look as before. Translated into all 25 languages. Thanks @sammyyakk.\n- **Album art tint: Vivid and Immersive levels, and a level per page (#1802)**: Settings › Display › *Tint the background with the album art* is now a level: Off, Subtle (the glow as before, still the default), Vivid and Immersive. Vivid and Immersive colour the page with the cover's main colours instead of a faint glow of their average, keep the text readable, and fade from one song to the next. A page can have its own level under **Page appearance**, for example Immersive on a Music page only; saved settings read and write as before. Translated into all 25 languages. Thanks @Fenriuz.\n- **Resize cards on the phone (#1831)**: Settings › Display has a new switch, **Resize cards on the phone**, off by default. With it on, a long press on a card of the landscape panel starts an edit mode with **Done**: drag a card's corner to resize it on the 12 × 6 grid; a card stops at its widget's smallest size, and a size that reaches another card turns red and is not saved. The new size ",
+            "within_24_hours": true
+          },
+          "stars_total": 17983,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ersinkoc/phonebox"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/ersinkoc/phonebox/releases/tag/v0.11.7"
+            }
+          ],
+          "signal": "Релиз · 18.12.2026, версия `v0.11.7`. В v0.11.7 добавлены три темы отображения, выбор шрифта и изменение размера карточек на телефоне."
+        },
+        {
+          "repository": "adswill/OnAir-SDR",
+          "category": "SDR и edge-радио",
+          "summary": "Открытый SDR-приёмник с поддержкой множества цифровых режимов и недорогих радио.",
+          "change": "В v5.3 переработан интерфейс, снижено потребление памяти и добавлены RDS2, HD Radio и amateur TV transmit.",
+          "use_case": "Мониторинг ADS-B, AIS и FM/RDS на домашнем Linux-хосте с RTL-SDR.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/adswill/OnAir-SDR/releases/tag/v5.3",
+            "date": "2026-12-18T09:57:27Z",
+            "version": "v5.3",
+            "prerelease": false,
+            "notes": "# OnAir 5.3\n5.3 is a clean-up release. The interface has been rebuilt so that every control is in one place, OnAir uses less memory, and the Android app has the same new look and runs more smoothly. It also adds RDS2, HD Radio transmit with real sound and amateur TV transmit.\n## Downloads\n| System | File |\n|---|---|\n| macOS 15 or later, Apple silicon | `OnAir-5.3-macos-arm64.dmg` |\n| macOS 15 or later, Intel | `OnAir-5.3-macos-x86_64.dmg` |\n| Windows 10 / 11, 64-bit | `OnAir-5.3-windows-x64-setup.exe` or `OnAir-5.3-windows-x64.zip` |\n| Linux x86-64 | `onair_5.3_amd64.deb`, `OnAir-5.3-linux-x86_64.AppImage` or `onair-5.3-linux-x86_64-portable.tar.gz` |\n| Linux arm64 | `onair_5.3_arm64.deb`, `OnAir-5.3-linux-aarch64.AppImage` or `onair-5.3-linux-aarch64-portable.tar.gz` |\n| Android 9 or later, arm64 | `OnAir-5.3-android.apk` |\n`SHA256SUMS` lists the checksum of every file.\n## New interface\n- **One interface for everyone**: there is no Simple and Advanced any more. Every mode shows its controls in the same order, under plain headings.\n- **One place for every control**: one volume and mute, one sound pop-up, one record button, one zoom. The copies are gone.\n- **Modes in one list**, with search, instead of buttons, groups and windows.\n- **Five menus** without submenus. Tools that belong together share one window with tabs: Frequencies, Alerts, Recordings, Messages, Signals in view, Signal Lab and others.\n- **A flat, quieter look**: grey panes without outlines. Amber now only means a warning.\n### Removed\nSignal check and the reception doctor, Insights, Voice scout, the guided tours and lessons, Get me listening, Auto setup, My station, Surprise me, the hint rows, and the separate recording library (Recordings has its tags now). The first-run setup, automatic gain and \"Reset this mode\" stay.\n## Lighter\nMeasured on the same Linux computer, 5.2 and then 5.3. 100 % is one proce",
+            "within_24_hours": true
+          },
+          "stars_total": 1475,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/adswill/OnAir-SDR"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/adswill/OnAir-SDR/releases/tag/v5.3"
+            }
+          ],
+          "signal": "Релиз · 18.12.2026, версия `v5.3`. В v5.3 переработан интерфейс, снижено потребление памяти и добавлены RDS2, HD Radio и amateur TV transmit."
+        },
+        {
+          "repository": "silentproject2025/ren_phone",
+          "category": "ESP32 и DIY-устройства",
+          "summary": "DIY-смартфон на ESP32-S3 с собственной ОС NyxOS поверх FreeRTOS.",
+          "change": "Опубликована сборка st7796-1867-perf из коммита main.",
+          "use_case": "Экспериментальная платформа для изучения embedded-ОС и интерфейсов на ESP32-S3.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/silentproject2025/ren_phone/releases/tag/st7796-1867-perf",
+            "date": "2026-12-18T11:43:21Z",
+            "version": "st7796-1867-perf",
+            "prerelease": true,
+            "notes": "Commit cd1d8ed38c8b8c34e2692587576c5184c3131f3c (main)",
+            "within_24_hours": true
+          },
+          "stars_total": 57,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/silentproject2025/ren_phone"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/silentproject2025/ren_phone/releases/tag/st7796-1867-perf"
+            }
+          ],
+          "signal": "Релиз · 18.12.2026, предрелиз `st7796-1867-perf`. Опубликована сборка st7796-1867-perf из коммита main."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "jtenniswood/espcontrol",
+          "minutes": 25,
+          "inputs": "Совместимый сенсорный дисплей, Home Assistant и ESPHome-окружение для прошивки.",
+          "action": "Установить прошивку из браузера, подключить экран к Wi-Fi и добавить его в Home Assistant, затем открыть встроенную страницу настройки.",
+          "success": "Панель подключается к Home Assistant, показывает выбранные сущности и позволяет управлять светом или сценой."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "50288499721"
+}
