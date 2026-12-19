@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-19T11:13:09+00:00",
+      "window_start": "2026-12-18T11:13:09+00:00",
+      "model": "deepseek-flash",
+      "focus": "Можно ли получить Linux, Wi-Fi и SSH на связке ESP32-P4 и ESP32-C6 и как быстро проверить сетевые параметры SoftAP?",
+      "focus_repositories": [
+        "tsuyoshi-otake/m5stamp-p4-c6-linux",
+        "Rengar-Yang/bikehud"
+      ],
+      "search_topics": [
+        "Homelab и edge",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "homelab self-hosted in:name,description,readme stars:>=15 pushed:>=2026-12-12",
+        "Home Assistant edge in:name,description,readme stars:>=15 pushed:>=2026-12-12",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-12",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-12",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-12",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-12",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-12"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-12",
+        "topic:python stars:>=15 created:>=2026-12-12"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 114,
+      "verified_count": 84,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "tsuyoshi-otake/m5stamp-p4-c6-linux",
+          "category": "edge Linux и ESP32",
+          "summary": "Дистрибутив Linux 7.2 для связки M5Stack ESP32-P4 и ESP32-C6 с SDIO Wi-Fi, SSH и MicroPython.",
+          "change": "В v0.6.11 добавлен выбор подсети SoftAP: wifi_ap_prefix=27 уменьшает ARP-трафик; существующие конфигурации без ключа сохраняют /24.",
+          "use_case": "Собрать компактный портативный Linux-узел с Wi-Fi SoftAP и удалённым SSH для диагностики или полевого набора датчиков.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/releases/tag/v0.6.11",
+            "date": "2026-12-19T10:49:09Z",
+            "version": "v0.6.11",
+            "prerelease": false,
+            "notes": "## Stamp-P4 SoftAP subnet selection\nNew configurations use `wifi_ap_prefix=27` to limit ARP traffic when a joining client probes every local address. Existing configurations without the key keep `/24`. Station mode ignores the setting.\nTo switch an existing AP, run `m5-config set wifi_ap_prefix 27` from the serial console. The AP restarts and SSH disconnects. Reconnect clients to refresh their leases. The gateway stays at `192.168.4.1` and DHCP still offers `.2` through `.20`. Use `.21` through `.30` for static clients with mask `255.255.255.224`. Use `m5-config set wifi_ap_prefix 24` if your network needs higher addresses.\nOn the updated board, a single PC obtained the expected DHCP mask, reached SSH and received 10 of 10 ping replies at each prefix.\nIn [two-client tests before flashing](https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/blob/v0.6.11/docs/benchmarks/2026-12-19-stamp-softap-prefix/README.md), the PC sent 26 ARP requests over three joins in each /27 run, compared with 1,741 at /24. The Tab5 station still missed two of 2,630 ping replies at /27. All 263 TCP exchanges completed.\n## Installation\nFor an existing A/B installation, back up the P4 and use the ZIP updater without `-WriteBoot` to keep both boot slots and settings. The full 16 MiB image replaces existing settings. The C6 firmware is unchanged.\n[Hardware validation and checksums](https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/blob/v0.6.11/linux/tests/v0.6.11-hardware-validation-2026-12-19.md) · [Build](https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/actions/runs/50472477542) · [Full changelog](https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/compare/v0.6.10...v0.6.11)",
+            "within_24_hours": true
+          },
+          "stars_total": 42,
+          "license": "GPL-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/tsuyoshi-otake/m5stamp-p4-c6-linux/releases/tag/v0.6.11"
+            }
+          ],
+          "signal": "Релиз · 19.12.2026, версия `v0.6.11`. В v0.6.11 добавлен выбор подсети SoftAP: wifi_ap_prefix=27 уменьшает ARP-трафик; существующие конфигурации без ключа сохраняют /24."
+        },
+        {
+          "repository": "Rengar-Yang/bikehud",
+          "category": "ESP32 и навигация",
+          "summary": "Велокомпьютер: телефон планирует маршрут и передаёт векторную карту ESP32-S3 для отрисовки на экране.",
+          "change": "В версии 1.1 добавлены до восьми промежуточных точек с пересчётом объезда и 2.5D-отображение рельефа при сохранении плоской дороги.",
+          "use_case": "Проверить передачу маршрута и карты с Android-приложения на ESP32-S3 без подключения к облачным сервисам во время поездки.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/Rengar-Yang/bikehud/releases/tag/v1.1",
+            "date": "2026-12-19T09:18:02Z",
+            "version": "v1.1",
+            "prerelease": false,
+            "notes": "**Android 2.15 · ESP32-S3 固件 2.6**\n### 骑行导航\n- 顶部搜索栏支持最多 8 个途经点，可以修改、删除、排序。通过途经点后，偏航重算会跳过已完成的地点。\n- 骑行时可以在路线全览与跟随视角之间切换。地图单击不会直接改掉终点，结束导航前会要求确认。\n- 模拟全程与倍速控制仅在开发者模式显示。语音播放增加预缓冲、音量调整和短时丢帧补偿。\n### 码表画面\n- 2.5D 和第三人称视角显示地形起伏，道路、路线和车标保持在水平面。第三人称优先匹配右侧平行自行车道，位置仅作画面参考。\n- 平面视角保留海拔、规划路线总爬升和总下降摘要。地形服务不可用时仍可显示基础地图。桥梁和隧道路面高度可能与地表估计值不同。\n### 安装\n1. 手机安装 `BikeHud.apk`，这是调试签名版本。首次使用按 [项目说明](https://github.com/Rengar-Yang/bikehud/blob/v1.1/README.md) 配置两把高德 Key。\n2. `bikehud.bin` 是应用分区固件，适用于项目指定的苑学 1.54 英寸 ESP32-S3 主板。已有相同引导程序和分区表时写入 `0x10000`，不要写入 `0x0`。首次烧录请从本版本源码完整构建并烧录。\n3. `SHA256SUMS.txt` 包含 APK 和 BIN 校验值。配套使用两端新版才能显示三维地形。\n[途经点示意图](https://github.com/Rengar-Yang/bikehud/blob/v1.1/images/bikehud-plan.png) · [坡度示意图](https://github.com/Rengar-Yang/bikehud/blob/v1.1/images/bikehud-grade.png)",
+            "within_24_hours": true
+          },
+          "stars_total": 10,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Rengar-Yang/bikehud"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Rengar-Yang/bikehud/releases/tag/v1.1"
+            }
+          ],
+          "signal": "Релиз · 19.12.2026, версия `v1.1`. В версии 1.1 добавлены до восьми промежуточных точек с пересчётом объезда и 2.5D-отображение рельефа при сохранении плоской дороги."
+        },
+        {
+          "repository": "BatterWorks/Hatchdoor",
+          "category": "Homelab и MCP",
+          "summary": "Self-hosted веб-интерфейс и MCP-сервер для Obsidian-хранилища: чтение, поиск и редактирование Markdown с диска.",
+          "change": "В v2.11.0 добавлено подключение внешней OpenAI-совместимой модели эмбеддингов через HATCHDOOR_SEARCH_MODEL_URL и HATCHDOOR_SEARCH_MODEL_NAME.",
+          "use_case": "Поднять локальный доступ к заметкам для себя и агентов, а поиск по смыслу направить на уже работающий Ollama или llama.cpp.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/BatterWorks/Hatchdoor/releases/tag/v2.11.0",
+            "date": "2026-12-19T11:07:07Z",
+            "version": "v2.11.0",
+            "prerelease": false,
+            "notes": "Hatchdoor can now use a search model you already run on another server, such as Ollama, Lemonade Server or llama.cpp, instead of downloading its own. This release also stops Hatchdoor rewriting its whole search cache when nothing has changed, which on one Vault of about a thousand notes came to over 10 GiB of disk writes a day.\n> [!NOTE]\n> **Nothing to do before upgrading.** If you don't name a search model of your own, Hatchdoor keeps using its built-in one and search works as before.\n> [!IMPORTANT]\n> **Using your own search model can make search results worse.** Hatchdoor's search is tuned and tested with its built-in models only. Read [Before you switch search models](#before-you-switch) first.\n---\n## New\n- **Use a search model running on another server.** Set `HATCHDOOR_SEARCH_MODEL_URL` and `HATCHDOOR_SEARCH_MODEL_NAME` in `.env`, and Hatchdoor skips its own model choice and download. It works with any server that speaks the OpenAI embeddings API, paid cloud services included. An API key and the model's query and document prefixes are optional settings. It is off by default, and Settings shows the model and its address when it is on. [#829]\n---\n## Before you switch search models\nThis applies only if you set `HATCHDOOR_SEARCH_MODEL_URL`.\n- **Search quality depends on the model you pick.** Hatchdoor has not tested it and cannot vouch for the results. A model that needs query and document prefixes can give worse results without them, so check its documentation and set both. A model that accepts fewer than about 1,000 tokens per input may have long pieces of a note cut off by its server.\n- **Your notes leave Hatchdoor.** The text of every note it indexes and every search by meaning goes to the address you set. Make sure you trust that server.\n- **Search by meaning needs that server to be up.** While it is down, browsing and exact-word search keep working. Hatchdoor d",
+            "within_24_hours": true
+          },
+          "stars_total": 85,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/BatterWorks/Hatchdoor"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/BatterWorks/Hatchdoor/releases/tag/v2.11.0"
+            }
+          ],
+          "signal": "Релиз · 19.12.2026, версия `v2.11.0`. В v2.11.0 добавлено подключение внешней OpenAI-совместимой модели эмбеддингов через HATCHDOOR_SEARCH_MODEL_URL и HATCHDOOR_SEARCH_MODEL_NAME."
+        },
+        {
+          "repository": "boxd-sh/virtax",
+          "category": "Homelab и виртуализация",
+          "summary": "Платформа объединяет microVM, оркестрацию, хранилище и сеть под единым API.",
+          "change": "В v0.1.15 установщик virtax-install up научился работать с Fedora и RHEL-семейством и отказался молча обновлять ядро хоста как побочный эффект.",
+          "use_case": "Попробовать запустить microVM-песочницу на отдельном homelab-хосте и заранее проверить, какие изменения установщик собирается внести.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/boxd-sh/virtax/releases/tag/v0.1.15",
+            "date": "2026-12-19T10:22:11Z",
+            "version": "v0.1.15",
+            "prerelease": false,
+            "notes": "## New\n- **The installer knows Fedora's and RHEL's family.** `virtax-install up` installs a node on Fedora 43 and later with dnf and the host module's .rpm, and on RHEL 10 and its rebuilds when the host runs a newer kernel than their own 6.12, which it refuses in words. firewalld is never changed: on a single node the installer warns and prints the exact commands.\n- **The installer knows every Debian-based distribution** by what a host says of itself (proven on Debian 13 and Kali besides Ubuntu), and names any other family in words.\n## Changed\n- **`virtax-install up` never upgrades a host as a side effect.** When installing what a node needs would also bring a new kernel or a newer C library, on apt or dnf, it refuses before any change and says to bring the host up to date first. It also refuses, before any change, a kernel that lacks what the host module needs, a C library older than the programs need (glibc 2.34), and a host whose package lists are empty when something has to be fetched.\n- **`virtax-install up` turns IP forwarding on for a worker's and an ingress node's host**, and keeps it on across a restart (`/etc/sysctl.d/60-virtax-forward.conf`). In a cluster of several hosts nothing did, so on a fresh host machines reached nothing outside and a public port did not answer until it was set by hand. A host that forwards already is left as it is.\n- **Stopping a storage server pushes what the pool lacked at the moment it was told, for as long as `push_before_stop` says, and serves disks meanwhile.** The push was cut at 8 seconds. `push_before_stop` is at most 100 seconds: a configuration that sets more is refused by the installer before any change, and by the storage server at its start. A second signal ends the push at once.\n- **What a machine reads from the pool no longer waits behind the worker's own disk.** Reads of data already on the worker could wait several",
+            "within_24_hours": true
+          },
+          "stars_total": 330,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/boxd-sh/virtax"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/boxd-sh/virtax/releases/tag/v0.1.15"
+            }
+          ],
+          "signal": "Релиз · 19.12.2026, версия `v0.1.15`. В v0.1.15 установщик virtax-install up научился работать с Fedora и RHEL-семейством и отказался молча обновлять ядро хоста как побочный эффект."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "tsuyoshi-otake/m5stamp-p4-c6-linux",
+          "minutes": 25,
+          "inputs": "M5Stack Stamp-P4 с платой Stamp-AddOn C6, SD-карта с образом v0.6.11 и последовательный консоль.",
+          "action": "Загрузить образ, подключиться к serial-консоли и выполнить m5-config set wifi_ap_prefix 27; затем переподключить клиента к SoftAP.",
+          "success": "Точка доступа перезапускается, клиент получает адрес в новой подсети, а SSH и ping до узла проходят после переподключения."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "50480395428"
+}
