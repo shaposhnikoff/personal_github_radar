@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-20T11:22:57+00:00",
+      "window_start": "2026-12-19T11:22:57+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как быстро увидеть причину поломки в кластере: Argo CD для GitOps-доставки и Radar для диагностики, топологии и изменений",
+      "focus_repositories": [
+        "argoproj/argo-cd"
+      ],
+      "search_topics": [
+        "Kubernetes и GitOps",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "GitOps Kubernetes in:name,description,readme stars:>=15 pushed:>=2026-12-13",
+        "OCI Helm controller in:name,description,readme stars:>=15 pushed:>=2026-12-13",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-13",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-13",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-13",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-13",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-13"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-13",
+        "topic:python stars:>=15 created:>=2026-12-13"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 110,
+      "verified_count": 81,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "argoproj/argo-cd",
+          "category": "GitOps и continuous delivery",
+          "summary": "Декларативный GitOps-инструмент непрерывной доставки для Kubernetes",
+          "change": "В rc1 добавлен флаг --core-namespace для core-режима CLI и фильтрация argocd app list по изменённым файлам",
+          "use_case": "Доставка манифестов из Git в кластер с аудируемым состоянием и контролем дрейфа",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.7.0-rc1",
+            "date": "2026-12-16T16:10:28Z",
+            "version": "v3.7.0-rc1",
+            "prerelease": true,
+            "notes": "## Quick Start\n### Non-HA:\n```shell\nkubectl create namespace argocd\nkubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.7.0-rc1/manifests/install.yaml\n```\n### HA:\n```shell\nkubectl create namespace argocd\nkubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.7.0-rc1/manifests/ha/install.yaml\n```\n## Release Signatures and Provenance\nAll Argo CD container images are signed by cosign.  A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the [documentation](https://argo-cd.readthedocs.io/en/stable/operator-manual/signed-release-assets) on how to verify.\n## Release Notes Blog Post\nFor a detailed breakdown of the key changes and improvements in this release, check out the [official blog post (not yet published)](INSERT_BLOGPOST_URL_HERE)\n## Upgrading\nIf upgrading from a different minor version, be sure to read the [upgrading](https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/) documentation.\n## Changelog\n### Breaking Changes\n* ae2b2346b97468ce1a6a4e24acb51ab2529e5d2c: fix(controller)!: exclude target resources filtered out by resource.selectors (#31038) (#31225) (@blakepettersson)\n* c93e22b0cfe330192c02cfac890ec5520bbd8725: refactor!: remove unused func (#30427) (@crenshaw-dev)\n* 104f92e25ae77e5422d965e89409a009d6f9939d: refactor!: remove unused public funcs (#30428) (@crenshaw-dev)\n### Features\n* 8c5867785a9333891b9c9774348a1f17f43dd98e: feat(actions): add gitops-promoter environment rollback actions (#30808) (@zachaller)\n* 5db2d4ac163b24c6855d39d5ed05f55c17f5469c: feat(cli): add --core-namespace flag for core mode (#9123) (#31234) (@ppapapetrou76)\n* 730177c181e78c230e51285cf316f8639ed701cc: feat(cli): add --file flag to argocd app list for filtering by changed files (#28",
+            "within_24_hours": false
+          },
+          "stars_total": 24851,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/argoproj/argo-cd"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.7.0-rc1"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, предрелиз `v3.7.0-rc1`. В rc1 добавлен флаг --core-namespace для core-режима CLI и фильтрация argocd app list по изменённым файлам"
+        },
+        {
+          "repository": "kubernetes/kubernetes",
+          "category": "Kubernetes платформа",
+          "summary": "Production-grade оркестрация контейнеров: планирование, масштабирование и управление приложениями",
+          "change": "Вышел релиз v1.38.0 с подробностями в CHANGELOG-1.38",
+          "use_case": "Локальный kind-кластер для отработки GitOps-сценариев и проверки манифестов перед продом",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+            "date": "2026-12-16T16:26:03Z",
+            "version": "v1.38.0",
+            "prerelease": false,
+            "notes": "See [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md).\nSee the [CHANGELOG](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.38.md) for more details.",
+            "within_24_hours": false
+          },
+          "stars_total": 127839,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/kubernetes/kubernetes"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, версия `v1.38.0`. Вышел релиз v1.38.0 с подробностями в CHANGELOG-1.38"
+        }
+      ],
+      "practical_checks": []
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "50618680488"
+}
