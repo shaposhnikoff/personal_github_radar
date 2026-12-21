@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-21",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-21T13:48:15+00:00",
+      "window_start": "2026-12-20T13:48:15+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как внедрить декларативные проверки дрейфа и бюджета ресурсов для приложений, управляемых Argo CD?",
+      "focus_repositories": [
+        "argoproj/argo-cd"
+      ],
+      "search_topics": [
+        "Kubernetes и GitOps",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "GitOps Kubernetes in:name,description,readme stars:>=15 pushed:>=2026-12-14",
+        "OCI Helm controller in:name,description,readme stars:>=15 pushed:>=2026-12-14",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-14",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-14",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-14",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-14",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-14"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-14",
+        "topic:python stars:>=15 created:>=2026-12-14"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 112,
+      "verified_count": 79,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "argoproj/argo-cd",
+          "category": "Kubernetes и GitOps",
+          "summary": "Декларативная непрерывная доставка приложений Kubernetes из Git с управлением жизненным циклом и аудитом.",
+          "change": "В v3.5.13 исправлена проверка maxUpdate при ускоренной синхронизации ApplicationSet и устранена уязвимость экранирования в status badge.",
+          "use_case": "Синхронизировать манифесты тестового namespace из Git и проверить отображение ресурсов после коммита.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.5.13",
+            "date": "2026-12-15T18:09:44Z",
+            "version": "v3.5.13",
+            "prerelease": false,
+            "notes": "## Quick Start\n### Non-HA:\n```shell\nkubectl create namespace argocd\nkubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.13/manifests/install.yaml\n```\n### HA:\n```shell\nkubectl create namespace argocd\nkubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/v3.5.13/manifests/ha/install.yaml\n```\n## Release Signatures and Provenance\nAll Argo CD container images are signed by cosign.  A Provenance is generated for container images and CLI binaries which meet the SLSA Level 3 specifications. See the [documentation](https://argo-cd.readthedocs.io/en/stable/operator-manual/signed-release-assets) on how to verify.\n## Release Notes Blog Post\nFor a detailed breakdown of the key changes and improvements in this release, check out the [official blog post](https://blog.argoproj.io/argo-cd-v3-0-release-candidate-a0b933f4e58f)\n## Upgrading\nIf upgrading from a different minor version, be sure to read the [upgrading](https://argo-cd.readthedocs.io/en/stable/operator-manual/upgrading/overview/) documentation.\n## Changelog\n### Bug fixes\n* 275d0b1d0f9c9de1f8e42d4e48533c1a6bf5e346: fix(appset): enforce maxUpdate admission on the Synced shortcut in progressive sync (#30947) (cherry-pick #30988 for 3.5) (#31557) (@ppapapetrou76)\n* a4f8fa7dc10f0449b50120d62a0b2ab0ee619197: fix(badge): escape text inserted into the status badge SVG (@crenshaw-dev)\n* b6fd20ddf3ab5f554905acfaefab9fe8b798e95d: fix(extension): don't forward client-supplied Argo CD headers to backends (@crenshaw-dev)\n* 8287ce24a7c08982c5f617eefb89090a323d6572: fix(git): refuse implicit bare repositories (@crenshaw-dev)\n* db0c2be96a7e4bdcd416d9387849de7687c8d7cf: fix(server): prevent stack overflow in PodLogs on cyclic parentRefs (#31544) (cherry-pick #31545 for 3.5) (#31741) (@argo-cd-cherry-pick-bot[bot])\n* 422428ba6",
+            "within_24_hours": false
+          },
+          "stars_total": 24864,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/argoproj/argo-cd"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/argoproj/argo-cd/releases/tag/v3.5.13"
+            }
+          ],
+          "signal": "Релиз · 15.12.2026, версия `v3.5.13`. В v3.5.13 исправлена проверка maxUpdate при ускоренной синхронизации ApplicationSet и устранена уязвимость экранирования в status badge."
+        },
+        {
+          "repository": "meshery/meshery",
+          "category": "Kubernetes и GitOps",
+          "summary": "Cloud-native менеджер для визуального и коллаборативного GitOps, управления несколькими кластерами и наблюдаемости.",
+          "change": "В v1.0.88 пустая видимость design и filter при удалённом сохранении теперь по умолчанию приватная, а доступ к ключам организации проверяется по членству.",
+          "use_case": "Подключить тестовый кластер и сравнить состояние развёрнутого приложения с Git-конфигурацией.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/meshery/meshery/releases/tag/v1.0.88",
+            "date": "2026-12-15T00:09:50Z",
+            "version": "v1.0.88",
+            "prerelease": false,
+            "notes": "## What's New\n## 🔤 General\n- [Server] Enforce organization membership on GET org users keys @craig-hollis (#25652)\n- [Server] Default empty design/filter visibility to private on remote save @craig-hollis (#25651)\n- [Docs] Fix Database figure caption and add alt text to Architecture diagrams @gokubasumatary-web (#25603)\n- fix(server): pin legacy-spelled relationship selector kinds in policies test @Shikhyy (#25637)\n- fix(server): close capability response bodies @Nixantsingh943 (#25643)\n- fix(ui): update filter import modal title and header icon style @vasakb (#25605)\n- fix(ui): guard non-object description in pattern and filter cards @ARJuice (#25635)\n- fix(ui): use exact digit-run and natural pre-release version sorting @the-prince-oss (#25366)\n- fix(server): seed default organization before catalog patterns @debojitdey037 (#25615)\n- fix(ui): handle malformed JSON in dashboard resource columns @aryan105825 (#25595)\n- [mesheryctl] Link filter delete and import errors to their docs pages @Glitch-On (#25614)\n- fix(mesheryctl): propagate command context in system dashboard and guard nil commands @Shikhyy (#25379)\n- fix(server): safely parse broker endpoints and close TCP probes @the-prince-oss (#25557)\n- fix(ui): add nullish and non-array guards to multi-ctx helpers @the-prince-oss (#25240)\n- fix(server): compare local design update cutoffs by instant @Jenil1905 (#25177)\n- fix(ui): make troubleshooting info icon theme-aware in light and dark modes @SachinyadavAug20 (#25556)\n- ci: fix Go version selection, recursive PR labeling, and model generator error handling @BarbieRajput (#25550)\n- fix(ui): load Grafana dashboards with more than 200 queries @Jenil1905 (#25604)\n- fix(mesheryctl): preserve configured log level unless debug is enabled @Aviral9740 (#25564)\n- fix(ui): refresh adapter addons when clusters change @Nixantsingh943 (#25590)\n- fix(ui): honor Grafana custom Al",
+            "within_24_hours": false
+          },
+          "stars_total": 12609,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/meshery/meshery"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/meshery/meshery/releases/tag/v1.0.88"
+            }
+          ],
+          "signal": "Релиз · 15.12.2026, версия `v1.0.88`. В v1.0.88 пустая видимость design и filter при удалённом сохранении теперь по умолчанию приватная, а доступ к ключам организации проверяется по членству."
+        },
+        {
+          "repository": "esphome/esphome",
+          "category": "ESP32",
+          "summary": "Система управления ESP32 и другими микроконтроллерами через YAML-конфигурацию с удалённым управлением из Home Assistant.",
+          "change": "В 2026.12.2 при недопустимом UTF-8 в JSON-строках теперь заменяются неверные байты, а BLE-память сохраняется на Arduino 4.",
+          "use_case": "Собрать конфигурацию для платы ESP32 с Wi-Fi и датчиком и протестировать развёртывание локально.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/esphome/esphome/releases/tag/2026.12.2",
+            "date": "2026-12-20T23:53:06Z",
+            "version": "2026.12.2",
+            "prerelease": false,
+            "notes": "- [esp32_ble] Keep the BLE memory on Arduino 4 [esphome#24451](https://github.com/esphome/esphome/pull/24451) by [@bdraco](https://github.com/bdraco)\n- [core] Stop the uninitialized warning in the entity state update on newer GCC [esphome#24453](https://github.com/esphome/esphome/pull/24453) by [@bdraco](https://github.com/bdraco)\n- [mdns] Bump espressif/mdns to 1.16.1 [esphome#24484](https://github.com/esphome/esphome/pull/24484) by [@nliaudat](https://github.com/nliaudat)\n- [core] Replace invalid UTF-8 when escaping JSON strings [esphome#24473](https://github.com/esphome/esphome/pull/24473) by [@Bl00d-B0b](https://github.com/Bl00d-B0b)\n- [remote_transmitter] Lock the whole frame on ESP8266 again [esphome#24500](https://github.com/esphome/esphome/pull/24500) by [@bdraco](https://github.com/bdraco)\n- [espidf] Print the RAM size summary line on ESP32-C5 [esphome#24521](https://github.com/esphome/esphome/pull/24521) by [@swoboda1337](https://github.com/swoboda1337)\n- [web_server_base] Silence the remaining ESPAsyncWebServer deprecation warning on ESP8266 [esphome#24525](https://github.com/esphome/esphome/pull/24525) by [@swoboda1337](https://github.com/swoboda1337)\n- [store_yaml] Accept the gfonts font shorthand [esphome#24526](https://github.com/esphome/esphome/pull/24526) by [@swoboda1337](https://github.com/swoboda1337)\n- [sx127x] Read the FIFO one byte per transfer [esphome#24587](https://github.com/esphome/esphome/pull/24587) by [@clydebarrow](https://github.com/clydebarrow)\n- [hub75] Enable the I2S bus clock on ESP-IDF 6 [esphome#24475](https://github.com/esphome/esphome/pull/24475) by [@swoboda1337](https://github.com/swoboda1337)\n- [openthread] Build lwIP with PPP support for the border router on ESP32-P4 [esphome#24609](https://github.com/esphome/esphome/pull/24609) by [@swoboda1337](https://github.com/swoboda1337)\n- [core] Export std::abs to user lambdas [esph",
+            "within_24_hours": true
+          },
+          "stars_total": 12328,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/esphome/esphome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.12.2"
+            }
+          ],
+          "signal": "Релиз · 21.12.2026, версия `2026.12.2`. В 2026.12.2 при недопустимом UTF-8 в JSON-строках теперь заменяются неверные байты, а BLE-память сохраняется на Arduino 4."
+        },
+        {
+          "repository": "HuskerMinion/techo5",
+          "category": "Homelab и edge",
+          "summary": "Открытая прошивка для Echo Show и других устройств на Alpine Linux с голосовым спутником Home Assistant и OTA-обновлениями.",
+          "change": "В v1.6.85 добавлена поддержка ядра Linux 6.18 на Echo Show 5 2-го поколения с автоматическим откатом на 4.9 при неудачной загрузке.",
+          "use_case": "Обновить тестовое устройство до новой прошивки и проверить откат ядра при сбое.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/HuskerMinion/techo5/releases/tag/v1.6.85",
+            "date": "2026-12-21T13:21:05Z",
+            "version": "v1.6.85",
+            "prerelease": false,
+            "notes": "## What's new\n- **Echo Show 5 2nd gen on TECHO5's own Linux 6.18 kernel.** `tools/install-cronos618.py` moves a 2nd gen Show 5 already running TECHO5 to a 6.18 kernel with the GPU drawing the screen and hardware video; the 4.9 system stays on the unit beside it. Going back is one command either way: `techo5 tools kernel restore --to-4.9`, and `--to-6.18` to return; a new 6.18 kernel that doesn't settle within three starts goes back to 4.9 by itself. On 6.18, \"restart into recovery\" or \"into the bootloader\" is a plain restart. See [the install guide](https://github.com/HuskerMinion/techo5/blob/v1.6.85/docs/install.md#the-2nd-gen-show-5-on-linux-618).\n- **Weather for add-ons.** An add-on you allow to read the weather gets the forecast the device already shows (current conditions, today's high, low and rain chance, and the coming hours), from Home Assistant or the device's own forecast (#973, thanks caboosesw).\n- **Your network's time servers.** With no time server set on the setup page, the clock uses the NTP servers your router offers over DHCP, and the Time server card says when the clock last synced (#1098, #1099, thanks kquinsland01).\n## Fixes\n- **Nearest device in a big house:** a wake word is now shared with up to 64 other devices, where it was 16, so the device that heard it best answers alone (#1090, thanks robertregina59).\n- **Japanese replies wrap** instead of running off the right edge (#1105, thanks hotaru34).\n- **Updates:** Check now says why a check didn't work, in every language (#1101).\n- **Setup over Bluetooth (Improv):** works with apps that expect one scan result, and the setup page's address comes before \"provisioned\" (#1104, thanks tioan).\n- **Intercom:** an incoming call's ring stops before the call is handed over.\n- **Docs:** [docs/network.md](https://github.com/HuskerMinion/techo5/blob/v1.6.85/docs/network.md) lists every internet host a TECHO5 d",
+            "within_24_hours": true
+          },
+          "stars_total": 1557,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/HuskerMinion/techo5"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/HuskerMinion/techo5/releases/tag/v1.6.85"
+            }
+          ],
+          "signal": "Релиз · 21.12.2026, версия `v1.6.85`. В v1.6.85 добавлена поддержка ядра Linux 6.18 на Echo Show 5 2-го поколения с автоматическим откатом на 4.9 при неудачной загрузке."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "argoproj/argo-cd",
+          "minutes": 25,
+          "inputs": "Локальный кластер kind, установленный Argo CD, Git-репозиторий с манифестом namespace и ConfigMap.",
+          "action": "Создать Application, указав URL репозитория и путь к манифестам, синхронизировать его и изменить ConfigMap в Git.",
+          "success": "Argo CD показывает статус OutOfSync после изменения Git и восстанавливает состояние после Sync."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "50814743505"
+}
