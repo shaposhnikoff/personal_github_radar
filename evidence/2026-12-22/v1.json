@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-22T13:10:23+00:00",
+      "window_start": "2026-12-21T13:10:23+00:00",
+      "model": "deepseek-flash",
+      "focus": "Какие изменения в supply chain инструментах стоит проверить сегодня: подпись, SBOM и зависимости?",
+      "focus_repositories": [
+        "renovatebot/renovate",
+        "sigstore/cosign",
+        "anchore/syft"
+      ],
+      "search_topics": [
+        "CI/CD и supply chain",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "runner build cache in:name,description,readme stars:>=15 pushed:>=2026-12-15",
+        "SBOM artifact signing in:name,description,readme stars:>=15 pushed:>=2026-12-15",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-15",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-15",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-15",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-15",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-15"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-15",
+        "topic:python stars:>=15 created:>=2026-12-15"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 114,
+      "verified_count": 84,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "renovatebot/renovate",
+          "category": "CI/CD зависимости",
+          "summary": "Автоматически обновляет зависимости в репозиториях, создавая PR с информацией о версиях и совместимости",
+          "change": "Обновлён базовый образ renovate-base-image до v14.18.3 и зависимость rimraf до v6.1.5",
+          "use_case": "Настроить Renovate на приватный репозиторий и получать PR на обновления Docker-образов и npm-зависимостей",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/renovatebot/renovate/releases/tag/45.48.4",
+            "date": "2026-12-22T11:39:02Z",
+            "version": "45.48.4",
+            "prerelease": false,
+            "notes": "## [45.48.4](https://github.com/renovatebot/renovate/compare/45.48.3...45.48.4) (2026-12-22)\n### Bug Fixes\n* **deps:** update renovate-base-image to v14.18.3 (main) ([#49149](https://github.com/renovatebot/renovate/issues/49149)) ([33bf218](https://github.com/renovatebot/renovate/commit/33bf2185d9269a79e6bb4041199cef83e7421f73))\n### Miscellaneous Chores\n* **deps:** update dependency rimraf to v6.1.5 (main) ([#49104](https://github.com/renovatebot/renovate/issues/49104)) ([98e6d69](https://github.com/renovatebot/renovate/commit/98e6d69200275d0b7bec693ba5fa4c39c7b60403))",
+            "within_24_hours": true
+          },
+          "stars_total": 23610,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.48.4"
+            }
+          ],
+          "signal": "Релиз · 22.12.2026, версия `45.48.4`. Обновлён базовый образ renovate-base-image до v14.18.3 и зависимость rimraf до v6.1.5"
+        },
+        {
+          "repository": "sigstore/cosign",
+          "category": "Supply chain подписи",
+          "summary": "Подписывает и проверяет OCI-контейнеры и бинарники с прозрачностью через Sigstore и Rekor",
+          "change": "Добавлена поддержка ключей ECDSA P-384 для будущей инфраструктуры Sigstore public good",
+          "use_case": "Подписывать образы в CI через keyless-режим и проверять подпись перед деплоем в Kubernetes",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/sigstore/cosign/releases/tag/v3.1.7",
+            "date": "2026-12-17T18:32:50Z",
+            "version": "v3.1.7",
+            "prerelease": false,
+            "notes": "The main goal of this release is to support ECDSA P-384 keys, so that future versions of Sigstore's public good instance infrastructure can move to those keys.\nSee below for a list of the ECDSA P-384 support, along with other features.\n## Changelog\n* b885999ed48e497e2d8992e9bb89a3b69eedf687 Update sigstore-go to v1.4.2 for ECDSA P-384 support (#5323)\n* 811786eae9a7c8b273496b6d14ea31ca7309186c Support ECDSA P-384 in legacy VerifySET (#5324)\n* 45533eacee92401b101f6e196ad0d1bdd8e3d567 Backporting pkcs11 ECDSA P-384 to release-3.1 (#5327)\n* 29d31b0d6847bb287ecb216fe984aeffb72c5a62 Backport Azure credential helper fix to 3.1\n* aa37fb51f5eb5a04426270218d5919062b38b04c [release-3.1] Add --rekor-threshold and --timestamp-threshold verify flags (#5230)\n### Thanks to all contributors!",
+            "within_24_hours": false
+          },
+          "stars_total": 6559,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/sigstore/cosign"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/sigstore/cosign/releases/tag/v3.1.7"
+            }
+          ],
+          "signal": "Релиз · 17.12.2026, версия `v3.1.7`. Добавлена поддержка ключей ECDSA P-384 для будущей инфраструктуры Sigstore public good"
+        },
+        {
+          "repository": "anchore/syft",
+          "category": "SBOM и supply chain",
+          "summary": "Генерирует Software Bill of Materials из контейнерных образов и файловых систем в CycloneDX и SPDX",
+          "change": "Исправлён каталог Linux-ядер для arm64-образов и исправлена потеря модулей go.mod при исключении версии",
+          "use_case": "Генерировать SBOM образа на этапе сборки и передавать в Grype для сканирования уязвимостей",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/anchore/syft/releases/tag/v1.58.0",
+            "date": "2026-12-16T19:39:57Z",
+            "version": "v1.58.0",
+            "prerelease": false,
+            "notes": "### Added Features\n- Expose an interface to list catalogers [Issue [#4992](https://github.com/anchore/syft/issues/4992)] [PR [#5046](https://github.com/anchore/syft/pull/5046) @adityasaky]\n### Bug Fixes\n- linux-kernel-cataloger emits no package for arm64 kernel images [Issue [#5126](https://github.com/anchore/syft/issues/5126)] [PR [#5145](https://github.com/anchore/syft/pull/5145) @alexchen-sys]\n### Additional Changes\n- go-module-file-cataloger drops required modules when go.mod excludes a different version [Issue [#5623](https://github.com/anchore/syft/issues/5623)] [PR [#5638](https://github.com/anchore/syft/pull/5638) @kaygaaf]\n- Swift purl name is the lowercased Package.resolved identity, not the repository name [Issue [#5615](https://github.com/anchore/syft/issues/5615)] [PR [#5617](https://github.com/anchore/syft/pull/5617) @uday-kasturi]\n- identify Node.js in macOS shared-library builds [Issue [#5549](https://github.com/anchore/syft/issues/5549)] [PR [#5584](https://github.com/anchore/syft/pull/5584) @VISHNU0906]\n- skip drive-root license finder case on windows [PR [#5745](https://github.com/anchore/syft/pull/5745) @willmurphyscode]\n- Fix/orjson cpe vendor [PR [#5734](https://github.com/anchore/syft/pull/5734) @spiffcs]\n### Dependencies\n58 dependency changes (55 updated, 1 added, 2 removed). 3 vulnerabilities remediated.\n**🟢 Remediated (3)**\n- [GHSA-8r27-mm5g-38ww](https://github.com/advisories/GHSA-8r27-mm5g-38ww) (High) — github.com/blakesmith/ar\n- [GO-2026-5932](https://go.dev/issue/44226) (Unknown) — golang.org/x/crypto\n- [GO-2026-6905](https://github.com/blakesmith/ar/issues/16) (Unknown) — github.com/blakesmith/ar\n- cel.dev/expr `v0.25.2` → `v0.25.3`\n- github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp `v1.34.0` → `v1.35.0`\n- github.com/anchore/stereoscope `v0.4.2` → `v0.4.3`\n- github.com/aws/aws-sdk-go-v2 `v1.47.1` → `v1.48.0`\n- gi",
+            "within_24_hours": false
+          },
+          "stars_total": 10109,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/anchore/syft"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/anchore/syft/releases/tag/v1.58.0"
+            }
+          ],
+          "signal": "Релиз · 16.12.2026, версия `v1.58.0`. Исправлён каталог Linux-ядер для arm64-образов и исправлена потеря модулей go.mod при исключении версии"
+        },
+        {
+          "repository": "HuskerMinion/techo5",
+          "category": "ESP32 и edge",
+          "summary": "Открытая прошивка для Echo Show 5 на Alpine Linux как локальный голосовой спутник Home Assistant",
+          "change": "Добавлены загружаемые WAV-звуки для аддонов, синхронизация избранного в Now Playing и установщик Lenovo Smart Clock 1st gen",
+          "use_case": "Развернуть локальный голосовой спутник на Echo Show 5 без Amazon и Alexa для Home Assistant",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/HuskerMinion/techo5/releases/tag/v1.6.86",
+            "date": "2026-12-22T01:37:05Z",
+            "version": "v1.6.86",
+            "prerelease": false,
+            "notes": "## What's new\n- **Sounds you upload for add-ons.** An add-on you allow can play your own WAV files. You upload and delete them on its card on the setup page (#962, thanks Noursme).\n- **The Now Playing star follows Music Assistant.** It is filled when the track is already a favorite. Tap it to add or remove the favorite (#1120, thanks jokerigno).\n- **Direct voice answers sooner.** With your own text-to-speech server, a reply starts playing while the server is still making the rest (#1096, thanks coo-ona).\n- **Thermostat presets stay lit.** A preset you tap stays lit while it runs, such as a one-hour boost (#1062, thanks chroma28).\n- **Replies play on** is now a Home Assistant setting too, so an automation can change where replies play (thanks WOBIK497).\n- **Lenovo Smart Clock, 1st gen: an installer.** It builds the image on your computer and has been run on one clock. Read [the guide](https://github.com/HuskerMinion/techo5/blob/v1.6.86/docs/install-sparrow.md) first, and only use a clock you can afford to lose (#1071, #1124, thanks jegoforth).\n- **Add-on makers:** a picture on a canvas can take a tap (`look2`).\n## Fixes\n- **Bluetooth speaker buttons.** Play/Pause and the volume buttons on the speaker now control the Show. This works on the 4.9 Shows and the ThinkSmart View. It does not work yet on Linux 6.18, the Echo Show 8 2nd gen or Skylight, whose kernels lack a driver it needs. I could test Play/Pause here, but not the volume buttons (#1128, thanks dr-nero).\n- **Echo Show 5 2nd gen on Linux 6.18, with the TAS5805M amplifier:** the speaker should play now. I don't have that version, so it is untested here (#1134, thanks Athemis). The installer also accepts the signed boot image again (#1132, #1133).\n- **Volume after an announcement:** a Music Assistant announcement no longer leaves the volume one step lower each time (#1121, thanks udomichel).\n- **Replies cut down ",
+            "within_24_hours": true
+          },
+          "stars_total": 1882,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/HuskerMinion/techo5"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/HuskerMinion/techo5/releases/tag/v1.6.86"
+            }
+          ],
+          "signal": "Релиз · 22.12.2026, версия `v1.6.86`. Добавлены загружаемые WAV-звуки для аддонов, синхронизация избранного в Now Playing и установщик Lenovo Smart Clock 1st gen"
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "renovatebot/renovate",
+          "minutes": 20,
+          "inputs": "Тестовый GitHub-репозиторий с package.json и Dockerfile, токен с правом создания PR",
+          "action": "Запустить Renovate CLI в dry-run и создать PR на обновление зависимости",
+          "success": "Появился PR с новой версией зависимости и ссылками на changelog"
+        },
+        {
+          "repository": "sigstore/cosign",
+          "minutes": 25,
+          "inputs": "Локальный Docker-образ в тестовом реестре, установленный cosign",
+          "action": "Подписать образ keyless-режимом и выполнить cosign verify с привязкой к идентичности",
+          "success": "Проверка подписи проходит и возвращает подтверждённую идентичность подписанта"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "51065778325"
+}
