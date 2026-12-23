@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-23",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-23T12:52:10+00:00",
+      "window_start": "2026-12-22T12:52:10+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как обновления и проверки CI/CD меняют практику supply chain: от обновления зависимостей до безопасной публикации и сетевого доступа к edge-устройствам.",
+      "focus_repositories": [
+        "renovatebot/renovate",
+        "juanfont/headscale",
+        "Csontikka/esp32-tailscale-subnet-router"
+      ],
+      "search_topics": [
+        "CI/CD и supply chain",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "runner build cache in:name,description,readme stars:>=15 pushed:>=2026-12-16",
+        "SBOM artifact signing in:name,description,readme stars:>=15 pushed:>=2026-12-16",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-16",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-16",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-16",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-16",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-16"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-16",
+        "topic:python stars:>=15 created:>=2026-12-16"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 112,
+      "verified_count": 77,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "renovatebot/renovate",
+          "category": "CI/CD и supply chain",
+          "summary": "Автоматизирует обновление зависимостей и создаёт pull request с информацией об изменениях.",
+          "change": "В 45.49.6 обновлён renovate-base-image до v14.18.8.",
+          "use_case": "Настроить автообновление зависимостей в тестовом репозитории и проверить создание pull request.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/renovatebot/renovate/releases/tag/45.49.6",
+            "date": "2026-12-23T06:53:44Z",
+            "version": "45.49.6",
+            "prerelease": false,
+            "notes": "## [45.49.6](https://github.com/renovatebot/renovate/compare/45.49.5...45.49.6) (2026-12-23)\n### Bug Fixes\n* **deps:** update renovate-base-image to v14.18.8 (main) ([#49175](https://github.com/renovatebot/renovate/issues/49175)) ([421b516](https://github.com/renovatebot/renovate/commit/421b5162431c7425a8e68da996c6ec33f0d14003))\n### Miscellaneous Chores\n* **deps:** update ghcr.io/containerbase/devcontainer docker tag to v15.1.56 (main) ([#49174](https://github.com/renovatebot/renovate/issues/49174)) ([2e45a46](https://github.com/renovatebot/renovate/commit/2e45a46966710f7ee251c7c8da466760ee96166c))",
+            "within_24_hours": true
+          },
+          "stars_total": 23624,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.49.6"
+            }
+          ],
+          "signal": "Релиз · 23.12.2026, версия `45.49.6`. В 45.49.6 обновлён renovate-base-image до v14.18.8."
+        },
+        {
+          "repository": "juanfont/headscale",
+          "category": "Homelab и edge",
+          "summary": "Self-hosted control server для Tailscale-совместимых узлов и overlay-сети WireGuard.",
+          "change": "В v0.30.0-beta.1 сервер начал отдавать Tailscale API и принимать OIDC-токены ML-DSA; минимальный клиент — v1.86.0.",
+          "use_case": "Поднять тестовый tailnet, подключить контейнерный узел и проверить доступ по имени.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/juanfont/headscale/releases/tag/v0.30.0-beta.1",
+            "date": "2026-12-22T13:19:14Z",
+            "version": "v0.30.0-beta.1",
+            "prerelease": true,
+            "notes": "### Changes since 0.30.0-alpha.1\n**New**\n- Invalid extra DNS records now prevent Headscale from starting. [#3901](https://github.com/juanfont/headscale/pull/3901)\n- Tagged nodes reconnect on shared devices with single-use auth keys. [#3883](https://github.com/juanfont/headscale/pull/3883)\n- Headscale accepts OIDC ID tokens signed with ML-DSA-44, ML-DSA-65 or ML-DSA-87 when the provider advertises the algorithm. [#3699](https://github.com/juanfont/headscale/pull/3699)\n- Building Headscale from source requires Go 1.27.5 or newer. [#3699](https://github.com/juanfont/headscale/pull/3699)\n**Changed since 0.30.0-alpha.1**\n- DERP node order may change once on upgrade. [#3884](https://github.com/juanfont/headscale/pull/3884)\n- `--columns='*'` shows every column on any `list` command. [#3900](https://github.com/juanfont/headscale/pull/3900)\n**Fixed since 0.30.0-alpha.1**\n- `/admin` now returns `404` when `node.device_approval` is disabled. [#3899](https://github.com/juanfont/headscale/pull/3899)\n**Minimum supported Tailscale client version: v1.86.0**\n0.30 is a large release.\n- Headscale now serves the Tailscale API. The Terraform provider and the Kubernetes operator work with Headscale unchanged.\n- OAuth clients give tools a limited token, and join nodes from containers, `tsnet` and the Tailscale GitHub Action.\n- `tailscale cert` and HTTPS with `tailscale serve` work.\n- An administrator can approve new devices and start client updates.\nIt also has many breaking changes: the command line is new, the configuration is strict and typed, and the old API goes away in 0.33. Read the upgrade checklist first, then the sections that apply to you.\n### Upgrade checklist\n**Before you upgrade**\n- Upgrade to the latest 0.29.x. Headscale 0.30 upgrades only from 0.29.x.\n- Back up the database. The migration cannot be reversed.\n- Update every Tailscale client to v1.86.0 or newer.\n- Download the",
+            "within_24_hours": true
+          },
+          "stars_total": 47252,
+          "license": "BSD-3-Clause",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/juanfont/headscale"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/juanfont/headscale/releases/tag/v0.30.0-beta.1"
+            }
+          ],
+          "signal": "Релиз · 22.12.2026, предрелиз `v0.30.0-beta.1`. В v0.30.0-beta.1 сервер начал отдавать Tailscale API и принимать OIDC-токены ML-DSA; минимальный клиент — v1.86.0."
+        },
+        {
+          "repository": "Csontikka/esp32-tailscale-subnet-router",
+          "category": "ESP32",
+          "summary": "Прошивка ESP32-S3 превращает плату в Wi-Fi NAT-роутер и Tailscale subnet router с веб-интерфейсом.",
+          "change": "В v0.1.47 удалена недоступная remote-консоль, освобождено около 9 КБ внутренней RAM; ускорена обработка WireGuard-пакетов.",
+          "use_case": "Подключить IoT-устройства за AP ESP32 в tailnet и проверить доступ извне к подсети.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/Csontikka/esp32-tailscale-subnet-router/releases/tag/v0.1.47",
+            "date": "2026-12-23T10:28:26Z",
+            "version": "v0.1.47",
+            "prerelease": false,
+            "notes": "Maintenance release. The remote console, which nothing could switch on, is gone and returns 9 KB of internal RAM. The microlink fork carries two changes by tburman that cut the work per WireGuard packet, and it now also builds under ESP-IDF 6.1; this firmware itself stays on ESP-IDF 5.5. No setting changes, nothing to do after updating.\nDevice-tested before tagging on the WiFi-only reference router, with the release binary: manual OTA; control login and relay; ten reconnects with level heap and internal RAM; 200 pings through the tunnel without loss, twice; a 1.7 KB request header; the exit-node leak test of v0.1.45 (234 samples, none through the uplink); three subnets of one peer, one withdrawn and approved again while running, with and without that peer as exit node. The fork's ESP-IDF 6.1 build was device-tested in esphome-tailscale on an ESP32-S3 and an ESP32-C3. Not covered by a device test: an uplink other than Wi-Fi, Headscale with this firmware, and throughput on a link fast enough for the CPU to be the limit.\n### Changed\n- **Less work per WireGuard packet** (microlink #4 and #6, by tburman). A burst of received packets is read without a `select()` call per packet, and the WireGuard task wakes for the next packet instead of sleeping a fixed 10 ms. On a link where the CPU is the limit this raises throughput; on the test link here, which is limited elsewhere, there was no measurable change.\n- **The microlink fork also builds under ESP-IDF 6.1** (mbedTLS 4). The control channel uses the ChaCha20-Poly1305 that WireGuard already carries, the relay's TLS takes its random numbers from the stack on mbedTLS 4, and the WireGuard device is no longer kept in a field of the network interface that ESP-IDF 6.1 writes to. This firmware stays on ESP-IDF 5.5; nothing changes for it.\n### Removed\n- **The remote console** (#27, reported by tburman). Nothing in the firmware could t",
+            "within_24_hours": true
+          },
+          "stars_total": 61,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Csontikka/esp32-tailscale-subnet-router"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Csontikka/esp32-tailscale-subnet-router/releases/tag/v0.1.47"
+            }
+          ],
+          "signal": "Релиз · 23.12.2026, версия `v0.1.47`. В v0.1.47 удалена недоступная remote-консоль, освобождено около 9 КБ внутренней RAM; ускорена обработка WireGuard-пакетов."
+        },
+        {
+          "repository": "alibaba/open-code-review",
+          "category": "CI/CD и supply chain",
+          "summary": "CLI для AI-ревью Git diff с детерминированными проверками, правилами и комментариями по строкам.",
+          "change": "В v1.15.1 исправлено освобождение сессии при ошибках настройки и уточнён лимит --max-tools.",
+          "use_case": "Запустить ревью тестового PR без подключения к внешним сервисам и проверить отчёт.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/alibaba/open-code-review/releases/tag/v1.15.1",
+            "date": "2026-12-23T11:58:00Z",
+            "version": "v1.15.1",
+            "prerelease": false,
+            "notes": "## 🚀 Features\n- feat(telemetry): honour OTEL_METRICS_EXPORTER=none (#2121)\n## 🐛 Bug Fixes\n- fix(scan): release the session after setup errors (#2238)\n- fix(ci): select Go jobs by path for Markdown and skill changes (#2418)\n- fix(skill): report OCR_HOME PR refusal instead of redirecting to ocr review (#2329)\n- fix(review): make --max-tools a cap instead of a floor (#1687)\n## 📖 Documentation\n- docs(benchmark): disclose judge models and settings by AACR-Bench edition (#2416)\n- docs(skill): add GitHub PR range-mode steps to open-code-review-delegate (#2331)\n## Other Changes\n- perf(review): discourage unnecessary searches after the evidence checkpoint (#2417)\n**Full Changelog**: https://github.com/alibaba/open-code-review/compare/v1.15.0...v1.15.1",
+            "within_24_hours": true
+          },
+          "stars_total": 60215,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/alibaba/open-code-review"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/alibaba/open-code-review/releases/tag/v1.15.1"
+            }
+          ],
+          "signal": "Релиз · 23.12.2026, версия `v1.15.1`. В v1.15.1 исправлено освобождение сессии при ошибках настройки и уточнён лимит --max-tools."
+        },
+        {
+          "repository": "deepseek-ai/3FS",
+          "category": "AI Infrastructure",
+          "summary": "Высокопроизводительная распределённая файловая система для AI-тренировки и inference с RDMA и CRAQ.",
+          "change": "",
+          "use_case": "Оценить архитектуру shared storage для AI-кластера по README и тестовой конфигурации.",
+          "verified_signal": {
+            "kind": "trend",
+            "url": "https://github.com/trending?since=daily",
+            "observed_at": "2026-12-23T12:52:10+00:00",
+            "period": "daily",
+            "star_gain": 494
+          },
+          "stars_total": 12398,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/deepseek-ai/3FS"
+            },
+            {
+              "label": "GitHub Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ],
+          "signal": "Тренд · 23.12.2026, GitHub Trending за день. +494 звёзд за день."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "renovatebot/renovate",
+          "minutes": 25,
+          "inputs": "Тестовый Git-репозиторий с package.json и доступ к GitHub с минимальными правами.",
+          "action": "Запустить Renovate в dry-run на тестовом репозитории и включить обновление зависимости.",
+          "success": "Создан pull request с обновлением версии и ссылкой на release notes; dry-run не изменил основной репозиторий."
+        },
+        {
+          "repository": "juanfont/headscale",
+          "minutes": 30,
+          "inputs": "Тестовый Linux-хост или VM, Docker, домен или локальная сеть для headscale.",
+          "action": "Развернуть headscale, сгенерировать конфиг через headscale generate config, подключить тестовый узел Tailscale v1.86.0+.",
+          "success": "Узел зарегистрирован в headscale, виден в списке и доступен по overlay-сети."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "51336773334"
+}
