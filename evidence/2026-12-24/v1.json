@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-24",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-24T12:56:25+00:00",
+      "window_start": "2026-12-23T12:56:25+00:00",
+      "model": "deepseek-flash",
+      "focus": "FinOps для Kubernetes и IaC: как проверить учёт стоимости без облачных счетов?",
+      "focus_repositories": [
+        "opencost/opencost"
+      ],
+      "search_topics": [
+        "IaC и FinOps",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTofu Terraform in:name,description,readme stars:>=15 pushed:>=2026-12-17",
+        "Kubernetes FinOps cost in:name,description,readme stars:>=15 pushed:>=2026-12-17",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-17",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-17",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-17",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-17",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-17"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-17",
+        "topic:python stars:>=15 created:>=2026-12-17"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 110,
+      "verified_count": 71,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "opencost/opencost",
+          "category": "FinOps и Kubernetes",
+          "summary": "Мониторинг и распределение стоимости облачных и Kubernetes-ресурсов по namespace, pod и контроллерам.",
+          "change": "Исправлено: простаивающий GPU теперь отображается как 0% эффективности.",
+          "use_case": "Проверить, какие namespace и поды потребляют бюджет, и найти простаивающие GPU перед оптимизацией.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/opencost/opencost/releases/tag/v1.122.0",
+            "date": "2026-12-17T23:23:38Z",
+            "version": "v1.122.0",
+            "prerelease": false,
+            "notes": "## What's Changed\n* [Fixed] Use common error variable for bad request and wrap error mess… by @Manas23601 in https://github.com/opencost/opencost/pull/4211\n* KCM-6594: bound unmounted allocation Start/End to the observed resource interval by @wolfeaustin in https://github.com/opencost/opencost/pull/4156\n* fix(collector): limit the number of WAL restore workers by @AyushK5ingh in https://github.com/opencost/opencost/pull/4245\n* fix(collector): cap the default restore workers at 16 by @AyushK5ingh in https://github.com/opencost/opencost/pull/4257\n* docs: fix MCP debug logging tip in README by @atiasadir in https://github.com/opencost/opencost/pull/4258\n* docs(security): fix the Helm chart signature verification by @abhiraj75 in https://github.com/opencost/opencost/pull/4259\n* fix(digitalocean,clustercache): eliminate DOKS.GetKey label mutation and make store Replace atomic by @irajatpandey in https://github.com/opencost/opencost/pull/4196\n* Fix comparison operation merging in filter -> text compiler. by @mbolt35 in https://github.com/opencost/opencost/pull/4266\n* fix(allocation): report an idle GPU as 0% efficient by @AyushK5ingh in https://github.com/opencost/opencost/pull/4264\n* fix(costmodel): cache Kubernetes server version in local cluster info provider by @balakrishnagatla in https://github.com/opencost/opencost/pull/4283\n* fix(costmodel): return 400 for an invalid assets filter by @abhiraj75 in https://github.com/opencost/opencost/pull/4241\n* fix(collector): bracket IPv6 pod addresses in DCGM and network-costs scrape URLs by @lokeshramchand-ctrl in https://github.com/opencost/opencost/pull/4289\n* fix(window): reject windows that are not valid RFC3339 timestamps by @r00tkrnl in https://github.com/opencost/opencost/pull/4287\n* fix(csv): find a GPU price for a row that carries a region by @arpitjain099 in https://github.com/opencost/opencost/pull/4261\n* fix(networki",
+            "within_24_hours": false
+          },
+          "stars_total": 6868,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/opencost/opencost"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/opencost/opencost/releases/tag/v1.122.0"
+            }
+          ],
+          "signal": "Релиз · 18.12.2026, версия `v1.122.0`. Исправлено: простаивающий GPU теперь отображается как 0% эффективности."
+        },
+        {
+          "repository": "MaxGramser/homeassistant_espscreen",
+          "category": "ESP32 и Home Assistant",
+          "summary": "Конструктор сенсорных экранов для ESP32-панелей с управлением из Home Assistant без MQTT и YAML.",
+          "change": "Память освобождена: иконки и шрифты хранятся во flash и загружаются только при отрисовке.",
+          "use_case": "Подготовить локальную панель управления Home Assistant на тестовом ESP32-экране.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/MaxGramser/homeassistant_espscreen/releases/tag/screens-v0.4.129",
+            "date": "2026-12-24T12:49:58Z",
+            "version": "screens-v0.4.129",
+            "prerelease": false,
+            "notes": "A hotfix that gives your screen its memory back, for photos, cameras and sound. It also fixes the colon in the screensaver's clock and a wrong Wi-Fi message.\n## About 1 MB more memory\nMost screens copied every letter and every icon to their working memory when they started, used or not. Since firmware 0.78.0 every icon also came in a large size, and that took even more. On some screens with 8 MB of memory, a photo that filled the screen could stop showing.\nLetters and icons now stay in the screen's flash, and a screen copies only the ones it draws. Every icon can still be large. How much memory comes back differs per screen: a 4-inch Guition had 3.5 MB free before and 4.8 MB after.\nThe CYD and the other small screens that run straight from their flash already worked this way, so nothing changes there.\n## The clock shows its colon again\nOn a screen that hangs upright, the screensaver's clock drew a box between the hours and the minutes from ten o'clock on. The colon is back.\n## A screen without Wi-Fi says what is really wrong\nA screen that could not connect could say \"Signal too weak (-128 dBm)\". That number means that no signal was measured at all, so the message sent you looking in the wrong place. The screen now says what it does know: the network was not found, the password was not accepted, or it could not connect.\nThis corrects the message. It does not by itself make such a screen connect. If yours still does not, the new message helps us find out why.\n## Screens with another project's firmware\nSince 0.4.125 the editor kept saying that it was drawing such a screen, a TECHO5 Echo Show for one, and never did. It shows its layout again. Tessera also no longer offers it a firmware update that is not meant for it.\n## Tested\n- The memory change ran on four real screens at home before this release: a Guition 10.1, a Guition 4.3, a 4-inch Guition and a CYD. The first thr",
+            "within_24_hours": true
+          },
+          "stars_total": 1633,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/MaxGramser/homeassistant_espscreen"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/MaxGramser/homeassistant_espscreen/releases/tag/screens-v0.4.129"
+            }
+          ],
+          "signal": "Релиз · 24.12.2026, версия `screens-v0.4.129`. Память освобождена: иконки и шрифты хранятся во flash и загружаются только при отрисовке."
+        },
+        {
+          "repository": "semaphoreui/semaphore",
+          "category": "Автоматизация DevOps и IaC",
+          "summary": "Веб-интерфейс и API для запуска Ansible, Terraform, OpenTofu и PowerShell.",
+          "change": "",
+          "use_case": "Создать тестовый проект и шаблон задачи для запуска OpenTofu plan из веб-интерфейса.",
+          "verified_signal": {
+            "kind": "trend",
+            "url": "https://github.com/trending/go?since=daily",
+            "observed_at": "2026-12-24T12:56:25+00:00",
+            "period": "daily",
+            "star_gain": 6
+          },
+          "stars_total": 14626,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/semaphoreui/semaphore"
+            },
+            {
+              "label": "GitHub Trending",
+              "url": "https://github.com/trending/go?since=daily"
+            }
+          ],
+          "signal": "Тренд · 24.12.2026, GitHub Trending за день. +6 звёзд за день."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "opencost/opencost",
+          "minutes": 25,
+          "inputs": "Локальный Kubernetes-кластер с тестовыми namespace и подом, установленный OpenCost.",
+          "action": "Запустить тестовый под, получить распределение стоимости по namespace и проверить метрики эффективности GPU или CPU.",
+          "success": "OpenCost показывает стоимость тестового namespace и отделяет простаивающие ресурсы."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "51589545078"
+}
