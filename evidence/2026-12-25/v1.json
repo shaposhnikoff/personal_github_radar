@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-25T12:49:30+00:00",
+      "window_start": "2026-12-24T12:49:30+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как применить IaC и FinOps при работе с Karpenter, OpenTofu и Pulumi",
+      "focus_repositories": [
+        "aws/karpenter-provider-aws"
+      ],
+      "search_topics": [
+        "IaC и FinOps",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTofu Terraform in:name,description,readme stars:>=15 pushed:>=2026-12-18",
+        "Kubernetes FinOps cost in:name,description,readme stars:>=15 pushed:>=2026-12-18",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-18",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-18",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-18",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-18",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-18"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-18",
+        "topic:python stars:>=15 created:>=2026-12-18"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 107,
+      "verified_count": 69,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "aws/karpenter-provider-aws",
+          "category": "FinOps и Kubernetes autoscaling",
+          "summary": "Kubernetes-автоскейлер нод для AWS, минимизирующий стоимость за счёт точного подбора инстансов под заявки подов.",
+          "change": "В v1.16.0 добавлена замена корневого тома и in-place AMI drift, миграция on-demand нод в capacity reservation без простоя.",
+          "use_case": "Снижение расходов на кластер EKS за счёт динамического выбора инстансов под требования подов.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.16.0",
+            "date": "2026-12-24T19:25:11Z",
+            "version": "v1.16.0",
+            "prerelease": false,
+            "notes": "# v1.16.0\nWe've got plenty of new features this release! Highlights include ability to replace root volume, in-place AMI drift (via replace root volume), migrating running on-demand nodes into a capacity reservation without downtime, EBS Adaptive Volume support, and better scale-up of EBS CSI Driver backed stateful workloads.\nWe'll post a more detailed overview of the release in the new year :)\n## Upgrading\nRead the [upgrade guide](https://karpenter.sh/v1.16/upgrading/upgrade-guide/#upgrading-to-1160) before upgrading. Upgrade the CRDs with the controller.\nBreaking changes:\n- Kubernetes `1.32+` is officially supported. `1.26` to `1.31` are dropped (No longer supported by EKS).\n- NodePool disruption budgets without `reasons` now default to `Empty`, `Drifted` and `Underutilized`, so they no longer limit Node Auto Repair!\n- EC2NodeClass requires `iops` for `io1`, `io2` and `io2a` volumes.\n- EC2NodeClass rejects selector terms with an empty `tags` map, `name` or `ssmParameter`, and ignores them on existing EC2NodeClasses.\n- `nvidia.com/gpu.present` is now a well-known label, so a NodePool that sets it only launches matching instance types.\n- The operator metrics deprecated in `1.1.0` (`operator_status_condition_*`, `operator_termination_*`) are removed.\n- `karpenter_scheduler_unschedulable_pods_count` drops its `controller` label.\n- With `NodeRepair=true`, EC2 status check failures go through Node Auto Repair instead of interruption handling, and the ClusterRole gains `patch` on `nodes/status`.\n- Upgrade with `helm upgrade --reset-then-reuse-values`. `--reuse-values` keeps the previous image.\n## Features\n- add memorySwap.swapBehavior to BottlerocketKubernetes struct (#9735) [#9735](https://github.com/aws/karpenter-provider-aws/pull/9735) ([SWARAJ SINGH](https://github.com/aws/karpenter-provider-aws/commit/c7bda996b73d7bbf7da1f886616c7651b4dd29c9))\n- populate EBS volume at",
+            "within_24_hours": true
+          },
+          "stars_total": 7746,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/aws/karpenter-provider-aws"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.16.0"
+            }
+          ],
+          "signal": "Релиз · 24.12.2026, версия `v1.16.0`. В v1.16.0 добавлена замена корневого тома и in-place AMI drift, миграция on-demand нод в capacity reservation без простоя."
+        },
+        {
+          "repository": "BerriAI/litellm",
+          "category": "AI Gateway и учёт расходов",
+          "summary": "Единый шлюз к 100+ LLM-провайдерам с учётом стоимости, лимитами и маршрутизацией.",
+          "change": "В v1.115.1 исправлен ряд ошибок 400 для Anthropic и Bedrock; в режимах со spend-log collector и PgBouncer URL базы должен содержать пароль.",
+          "use_case": "Централизованный контроль расходов и ключей для вызовов разных LLM-провайдеров.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1",
+            "date": "2026-12-25T02:10:08Z",
+            "version": "v1.115.1",
+            "prerelease": false,
+            "notes": "## Verify this release\n```bash\ncosign verify \\\n--certificate-identity https://github.com/BerriAI/project-releaser/.github/workflows/release.yml@refs/heads/main \\\n--certificate-oidc-issuer https://token.actions.githubusercontent.com \\\nghcr.io/berriai/litellm:v1.115.1\n```\nSame command for `docker.io/litellm/litellm:v1.115.1`\n## What's new in 1.115.1\n16 PRs. 2 added, 6 fixed, 1 changed, 1 improved. 1 needs action\n### Action required\n- **Deployments with the spend-log collector sidecar and built-in PgBouncer:** Default deployments without this feature turned on are not affected. Make sure the database `DATABASE_URL` points to has a password and the URL includes it. This is an upstream change, since [PgBouncer 1.26.2](https://github.com/pgbouncer/pgbouncer/releases/tag/pgbouncer_1_26_2) now refuses empty passwords (#51470, #61154) <sup>Also in [1.108.35](https://github.com/BerriAI/litellm/releases/tag/v1.108.35), [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)</sup>\n### Changes\n- **Anthropic:** Fixed 400 `Invalid signature in thinking block` when Claude thinks again after text, then calls a tool (#60994, #61090, #61320) <sup>Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)</sup>\n- **AWS Bedrock:** Fixed 400 `Invalid signature in thinking block` on Converse when Claude thinks again after text, then calls a tool (#61118, #61365) <sup>Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)</sup>\n- **Other providers:** Fixed Fireworks calls on `/v1/messages`, `generateContent`, and Interactions dropping the FireRouter response headers (#59339)\n- **Responses API:** Fixed 400 `Invalid signature in thinking block` in multi-step tool calls on `/v1/responses` with Claude 5.6 models (#60872) <sup>Also in [1.114.3](https://github.com/BerriAI/litellm/releases/tag/v1.114.3)</sup>\n- **Routing and fallbacks:** Fixed error",
+            "within_24_hours": true
+          },
+          "stars_total": 65938,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/BerriAI/litellm"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/BerriAI/litellm/releases/tag/v1.115.1"
+            }
+          ],
+          "signal": "Релиз · 25.12.2026, версия `v1.115.1`. В v1.115.1 исправлен ряд ошибок 400 для Anthropic и Bedrock; в режимах со spend-log collector и PgBouncer URL базы должен содержать пароль."
+        },
+        {
+          "repository": "bex-co/bex",
+          "category": "PaaS на своём инфраструктуре",
+          "summary": "Самостоятельно размещаемый PaaS-контрол-плейн с деплоем из Git в Kubernetes и MCP-доступом для агентов.",
+          "change": "В bex-cli/v0.10.1 команды удаления S3 запрашивают подтверждение в терминале, а Postgres можно включить в логическую репликацию по запросу.",
+          "use_case": "Развёртывание приложений из Git в собственный Kubernetes без ручной работы с манифестами.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/bex-co/bex/releases/tag/bex-cli/v0.10.1",
+            "date": "2026-12-25T02:55:42Z",
+            "version": "bex-cli/v0.10.1",
+            "prerelease": false,
+            "notes": "## What's new\n- feat(cli): bex s3 rm --recursive, rb --force and sync --delete ask before deleting in a terminal, as bex ea objects delete does (w21/115) (ed70568c4f)\n- feat(cli): bex s3 rm of one object asks before deleting in a terminal, as bex ea objects delete does (w21/116) (f4aa99b5ad)\n- feat(postgres): enable a Postgres for logical replication on request, as Render's support does (w34/m541) (a2c7040f4f)\n- fix(cli): a wrong command line of any bex-native command exits 2, as the docs say (w8/368) (fd970dce7f)\n- feat(postgres): enable a Postgres as a logical-replication subscriber on request, as Render's support does (w34/m542) (b4d4003fce)\n- feat(postgres): logical replication survives failover, major upgrades and recovery (w34/m543) (19f52132ca)\n- feat(build): native builds start from the common image that carries magic-wormhole, qualified on all 39 family cases (w6/m549 t003, t005–t007) (0f4ab445b0)\n- feat(native): a service with a root directory runs from Render's /opt/render/project/src/<rootDir>, and a disk made before keeps landing in its tree (w6/m558 t001–t003, t005–t007) (120b646168)\n- feat(sandbox): security review (ADR123), CLI/SDK contracts & isolation leg for credential brokering (w2/m536 t001-t003) (48b78ea2c5)\n- feat(agents): an automation or a session binds its own gh, over a mandatory workspace floor, as Devin's security profiles bind (w10/m561 t001-t007, t009-t011) (ba013e3a75)\n- feat(agents): a model added to the platform catalog stays off in a workspace whose admins narrowed its list, as Devin's allowlist does (w10/m568 t001-t005, t007-t009) (343ae3da8d)\n- feat(agents): a session's sandbox closes 5 minutes after its turn, as a Devin session sleeps; an automation's at once; Enterprise sets 5-120 minutes (w6/m563 t001-t003, t005-t007) (b5cbb23493)\n- feat(agents): a workspace admin allows the platform catalog's models by provider, as Devin's allo",
+            "within_24_hours": true
+          },
+          "stars_total": 2310,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/bex-co/bex"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/bex-co/bex/releases/tag/bex-cli/v0.10.1"
+            }
+          ],
+          "signal": "Релиз · 25.12.2026, версия `bex-cli/v0.10.1`. В bex-cli/v0.10.1 команды удаления S3 запрашивают подтверждение в терминале, а Postgres можно включить в логическую репликацию по запросу."
+        },
+        {
+          "repository": "renovatebot/renovate",
+          "category": "Supply chain и CI/CD",
+          "summary": "Автоматическое обновление зависимостей в репозиториях с созданием pull request и поддержкой множества платформ.",
+          "change": "В v45.52.0 обновлён образ renovate-base-image до версии 14.21.0.",
+          "use_case": "Поддержание актуальных версий зависимостей в IaC-репозиториях и снижение ручного труда.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/renovatebot/renovate/releases/tag/45.52.0",
+            "date": "2026-12-25T08:49:22Z",
+            "version": "45.52.0",
+            "prerelease": false,
+            "notes": "## [45.52.0](https://github.com/renovatebot/renovate/compare/45.51.4...45.52.0) (2026-12-25)\n### Features\n* **deps:** update renovate-base-image to v14.21.0 (main) ([#49233](https://github.com/renovatebot/renovate/issues/49233)) ([3d0b2f6](https://github.com/renovatebot/renovate/commit/3d0b2f6a93b10f1b6b5ce138e4dbfa49c4682036))",
+            "within_24_hours": true
+          },
+          "stars_total": 23647,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.52.0"
+            }
+          ],
+          "signal": "Релиз · 25.12.2026, версия `45.52.0`. В v45.52.0 обновлён образ renovate-base-image до версии 14.21.0."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "aws/karpenter-provider-aws",
+          "minutes": 25,
+          "inputs": "Тестовый кластер Kubernetes с Karpenter и NodePool, заявки подов с разными требованиями к ресурсам.",
+          "action": "Создать NodePool и запустить тестовый под с невыполняемыми без Karpenter требованиями, затем проверить kubectl get nodes.",
+          "success": "Karpenter провижинит подходящую ноду под требования пода и удаляет её после освобождения."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "51787636048"
+}
