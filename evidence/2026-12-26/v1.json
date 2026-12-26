@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-26",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-26T12:06:23+00:00",
+      "window_start": "2026-12-25T12:06:23+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как собрать self-hosted observability и edge-телеметрию без управляемых кластеров: Ravel на объектном хранилище и ESP32-нода, отдающая метрики в Prometheus/MQTT",
+      "focus_repositories": [
+        "NOFireAI/ravel",
+        "franzenhof/universal-weather-node",
+        "elvin-li/esphome-xiaomi-mesh"
+      ],
+      "search_topics": [
+        "Observability и Linux",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-19",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-19",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-19",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-19",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-19",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-19",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-19"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-19",
+        "topic:python stars:>=15 created:>=2026-12-19"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 108,
+      "verified_count": 68,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "NOFireAI/ravel",
+          "category": "Observability и хранение телеметрии",
+          "summary": "Распределённое OTEL-хранилище метрик, логов и трейсов, держащее всё состояние только в S3-совместимом объектном хранилище.",
+          "change": "В 0.40.0 добавлен писатель count-индексов: флаг --count-index-build у ravel-server и проверка count-индексов в maintain verify-custody.",
+          "use_case": "Хранить метрики и трейсы своей платформы в существующем бакете, отдавая Prometheus-совместимый API в Grafana без StatefulSet.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/NOFireAI/ravel/releases/tag/v0.40.0",
+            "date": "2026-12-25T23:26:24Z",
+            "version": "v0.40.0",
+            "prerelease": false,
+            "notes": "## [0.40.0] - 2026-12-25\n- **On a store with no active compat policy nothing changes.**\n- **Where the build runs, it takes memory from compaction:**\n- **A deployment on IAM templates copied before 0.39.1 should add the `t/*/l/cidx/*` grants**\n- **To keep the earlier behaviour,**\n- **A compaction unit reads its small metadata 128 wide, where it read it 32 wide.**\n- **The scatter route spills in 512 MiB groups, where it spilled in 256 MiB groups.**\n- **What was measured on this release's settings.**\n- **What was measured before it.**\n- **What avoids it.**\n- **Do not set `--maintain-scratch-punch off` on its own.**\n- **What happens next.**\n### Fixed\n- **`ravel-server` refuses `--maintain-unit-cpu-*` on a process that runs no maintenance loop (#5318).**\n- **`maintain verify-custody` counts count indexes apart and lists `cidx/` for logs only.**\n- **An erasure rewrite fails closed on a part its rewrite record names but the store does not hold.**\n- **An erasure pass now fails when a live rewrite record that names a pending erasure request also names an absent part.**\n### Added\n- **SQL audit records carry an investigation receipt.**\n- **A catalog resolve reports which HEAD it read.**\n- **Bench only: `rlog_compaction_profile` can measure the widened scatter route.**\n- **`ravel-cli maintain verify-custody` checks count indexes.**\n- **RLOG compaction checks the count index it builds against the segments it writes, and returns the index from the part build.**\n- **Compaction and `maintain migrate` publish the count index they build.**\n- **`ravel-server --count-index-build` turns the count-index writer on.**\n- **The erasure rewrite of a logs output rebuilds its count index.**\n- **The force-2 re-encode of a logs output builds its count index.**\n- **RLOG compaction's scatter route builds and publishes the count index of the output it writes.**\n- **Bench only: `token_census --s1c --ce",
+            "within_24_hours": true
+          },
+          "stars_total": 50,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/NOFireAI/ravel"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/NOFireAI/ravel/releases/tag/v0.40.0"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `v0.40.0`. В 0.40.0 добавлен писатель count-индексов: флаг --count-index-build у ravel-server и проверка count-индексов в maintain verify-custody."
+        },
+        {
+          "repository": "franzenhof/universal-weather-node",
+          "category": "ESP32 и edge-телеметрия",
+          "summary": "Прошивка для Heltec WiFi LoRa 32 V4: принимает беспроводные датчики погоды на 868/915 МГц и отдаёт значения в MQTT, Prometheus и InfluxDB.",
+          "change": "В 4.2.0 первичная настройка идёт через точку доступа WeatherNode-XXXX с QR-кодом, а MQTT-команда installUpdate теперь требует пароль администратора.",
+          "use_case": "Заменить вендорскую консоль погодной станции одной ESP32-платой, публикующей метрики во внутренний Prometheus и Home Assistant.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/4.2.0",
+            "date": "2026-12-26T11:59:29Z",
+            "version": "4.2.0",
+            "prerelease": false,
+            "notes": "For the **Heltec WiFi LoRa 32 V4**. From 4.1.x: *Settings → System → Firmware update → Install now*, or OTA with `universal-weather-node-4.2.0.bin`. All settings and data stay; the WeeWX driver stays 1.0.1. First installation: the `-factory.bin` at `0x0` ([install guide](https://github.com/franzenhof/universal-weather-node/blob/main/docs/installation.md)).\n**What 4.2 is about:** easier to set up and to find your way around, and a lot more robust. The functions are the same as in 4.1.\n**Before updating**\n- An automation that sends the MQTT command `installUpdate` now needs an admin password on the node.\n- The tab *Advanced* is gone: *Sensors* and *Calculations* are under *Values* (old links still work).\n- With imperial units, check your correction offsets: they are now entered in °F / mph / in … (#16).\n**New**\n- **Setup in the browser:** a new node opens the setup access point `WeatherNode-XXXX` with a QR code on the display. The wizard asks for language, admin password and network, then the node moves into your Wi-Fi and the display shows a QR code of its new address. The old Wi-Fi portal is gone; *PRG 3 s* opens the setup access point again.\n- **Settings in the order you use them:** Basics · Reception · Station · Values · Outputs · Alarms · Display · System. Outputs and System in groups, every section folded with its state in the title.\n- **CWOP:** APRS-IS server of your choice (#15).\n- **Bresser** pool, soil, leakage, particulate-matter, CO2 and lightning sensors now deliver values.\n**Fixed** (about 60, from a full review), for example\n- phantom sensors from radio noise, a short hidden ID hiding the wrong sensor, WH31 showing 62.3 °C for a missing temperature\n- Davis wind direction turned by the offset with every calm packet, a transmitter without anemometer reporting wind\n- Home Assistant keeping the old unit after a unit change\n- WeeWX: a record dated in the futur",
+            "within_24_hours": true
+          },
+          "stars_total": 43,
+          "license": "CERN-OHL-P-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/franzenhof/universal-weather-node"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/4.2.0"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `4.2.0`. В 4.2.0 первичная настройка идёт через точку доступа WeatherNode-XXXX с QR-кодом, а MQTT-команда installUpdate теперь требует пароль администратора."
+        },
+        {
+          "repository": "elvin-li/esphome-xiaomi-mesh",
+          "category": "ESP32 и локальный BLE-Mesh шлюз",
+          "summary": "Бридж для Home Assistant, который через обычные ESPHome-прокси на ESP32 подключает Xiaomi BLE Mesh 1.0/2.0 и MiBeacon без фирменного шлюза.",
+          "change": "В версии 1.1.18 исправлено декодирование MiBeacon-событий нулевой длины и приоритет активных esphome-записей при наследовании noise_psk.",
+          "use_case": "Поднять несколько ESP32-прокси по дому и собрать локальную телеметрию датчиков в MQTT без облачных аккаунтов производителя.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/elvin-li/esphome-xiaomi-mesh/releases/tag/v1.1.18",
+            "date": "2026-12-26T10:05:43Z",
+            "version": "v1.1.18",
+            "prerelease": false,
+            "notes": "## `v1.1.18` 更新说明\n### Fixed & Optimized\n- **Zero-Length MiBeacon Event TLVs & Padding Truncation (`smarthome-core@45264d1e`, `UniHome #140`)**: Synced `mesh-core` / `mesh-proto` so zero-length MiBeacon v2/v3/v5 button/event TLVs (`0x560C`–`0x560E` on `linp.sensor_ht.ks2bb`, `0x4A0C`–`0x4A0E`, `0x4E0C`–`0x4E0E`, `0x4A13`, `0x4A1C`/`0x561C`/`0x5661`, etc.) decrypt and decode cleanly across all protocol versions while trailing `00 00 00` padding or corrupt empty non-event TLVs stop immediately without polluting `_mibeacon_unhandled_eids`.\n- **Active-First HA ESPHome `noise_psk` Inheritance (`core/_bundle.py`)**: Prioritize active Home Assistant `esphome` entries, skip ignored entries (`source == \"ignore\"`), and require node-slug agreement before falling back to disabled entries when a node name is known, preventing retired disabled entries from leaking stale `noise_psk` values after DHCP IP reassignment.\n- **Native Proxy Pool Core (`smarthome-core@6bd10f6`–`45264d1e`)**: Delegated multi-proxy GATT & targeted ADV-TX ranking, exact open/half-open circuit-breaker tiering, and idempotent RSSI snapshots to shared `EspHomeProxyPoolCore`.\n---\n### Package Downloads / 架构分包下载说明\n| Package | Size | Target Platform | Notes |\n| --- | --- | --- | --- |\n| `esphome_xiaomi_mesh.zip` | 8.98 MB | HACS / Marketplace | All 6 `_native/*.abi3.so` binaries |\n| `esphome_xiaomi_mesh-linux-x86_64-musl.zip` | 2.31 MB | Linux x86_64 (HAOS / Alpine Docker) | Single-arch slim package |\n| `esphome_xiaomi_mesh-linux-aarch64-musl.zip` | 2.23 MB | Linux ARM64 (HAOS RPi4/5 / Alpine Docker) | Single-arch slim package |\n| `esphome_xiaomi_mesh-linux-armv7l-musl.zip` | 2.08 MB | Linux ARMv7 (HAOS / Alpine ARMv7) | Single-arch slim package |\n| `esphome_xiaomi_mesh-linux-x86_64-gnu.zip` | 2.31 MB | Linux x86_64 (Debian / Ubuntu / venv) | Single-arch slim package |\n| `esphome_xiaomi_mesh-linux-aarch64-gnu.zip` | 2",
+            "within_24_hours": true
+          },
+          "stars_total": 69,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/elvin-li/esphome-xiaomi-mesh"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/elvin-li/esphome-xiaomi-mesh/releases/tag/v1.1.18"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `v1.1.18`. В версии 1.1.18 исправлено декодирование MiBeacon-событий нулевой длины и приоритет активных esphome-записей при наследовании noise_psk."
+        },
+        {
+          "repository": "future-agi/future-agi",
+          "category": "LLM observability и evals",
+          "summary": "Self-hostable платформа для трейсинга, оценки и симуляции LLM- и agent-приложений с собственным AI-шлюзом.",
+          "change": "В 1.68.2 исправлена маршрутизация подписанных Gemini tool-call id при параллельных вызовах инструментов.",
+          "use_case": "Включить трейсинг вызовов агента и прогонять evals в CI перед выкладкой новой версии промптов.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/future-agi/future-agi/releases/tag/v1.68.2",
+            "date": "2026-12-25T14:15:46Z",
+            "version": "v1.68.2",
+            "prerelease": false,
+            "notes": "## [1.68.2](https://github.com/future-agi/future-agi/compare/v1.68.1...v1.68.2) (2026-12-25)\n### Bug Fixes\n* accept Gemini signed tool-call ids in both forms and on parallel calls ([def69af](https://github.com/future-agi/future-agi/commit/def69afbfba5a041cfc8e1b80b0202ed781472e8))\n* **gateway:** allow parallel Gemini tool calls signed on first sibling ([#16006](https://github.com/future-agi/future-agi/issues/16006)) ([6ce51a3](https://github.com/future-agi/future-agi/commit/6ce51a3f194a7b3ad4c691c7c2c0db03b0d00ec5))\n* **gateway:** read Gemini-signed tool-call ids in both forms when routing [agent] ([#9843](https://github.com/future-agi/future-agi/issues/9843)) ([15a9f02](https://github.com/future-agi/future-agi/commit/15a9f0200856a919ad56b0b18f86b92f40277b2f))",
+            "within_24_hours": true
+          },
+          "stars_total": 6133,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/future-agi/future-agi"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/future-agi/future-agi/releases/tag/v1.68.2"
+            }
+          ],
+          "signal": "Релиз · 25.12.2026, версия `v1.68.2`. В 1.68.2 исправлена маршрутизация подписанных Gemini tool-call id при параллельных вызовах инструментов."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "NOFireAI/ravel",
+          "minutes": 25,
+          "inputs": "Docker с Compose и локальный S3-совместимый бакет, тестовый набор OTEL-метрик",
+          "action": "Поднять Ravel quickstart из Compose, запустить ravel-server с флагом --count-index-build и отправить тестовые метрики.",
+          "success": "Запрос к Prometheus-совместимому API в Grafana возвращает отправленные метрики, maintain verify-custody проходит без ошибок."
+        },
+        {
+          "repository": "franzenhof/universal-weather-node",
+          "minutes": 30,
+          "inputs": "Heltec WiFi LoRa 32 V4 с 868 МГц антенной и датчик Bresser или Ecowitt, компьютер с Chrome/Edge",
+          "action": "Прошить -factory.bin через web.esphome.io, пройти мастер точки доступа WeatherNode-XXXX и включить выходной MQTT-канал.",
+          "success": "Веб-дашборд узла показывает значения датчика, а тестовый MQTT-подписчик получает обновления измерений."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "51945267298"
+}
