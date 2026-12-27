@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-27",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-27T12:20:22+00:00",
+      "window_start": "2026-12-26T12:20:22+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как добавить трассировку и поиск проблемных запусков LLM-агента в self-hosted MLflow без отказа от существующих данных?",
+      "focus_repositories": [
+        "mlflow/mlflow",
+        "langfuse/langfuse",
+        "modelcontextprotocol/inspector"
+      ],
+      "search_topics": [
+        "Observability и Linux",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "OpenTelemetry collector in:name,description,readme stars:>=15 pushed:>=2026-12-20",
+        "eBPF observability in:name,description,readme stars:>=15 pushed:>=2026-12-20",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-20",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-20",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-20",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-20",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-20"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-20",
+        "topic:python stars:>=15 created:>=2026-12-20"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 109,
+      "verified_count": 72,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "mlflow/mlflow",
+          "category": "Наблюдаемость AI-приложений",
+          "summary": "Платформа для трассировки, оценки и мониторинга агентов, LLM и ML-моделей с self-hosted развёртыванием.",
+          "change": "В v3.19.0 появился запуск обнаружения проблем из Python и поиск трасс с AI-фильтрами; для установки требуется Python 3.11 или новее.",
+          "use_case": "Самостоятельно разместить MLflow, включить трассировку агента и затем найти в трейсах запуски с ошибочными ответами.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/mlflow/mlflow/releases/tag/v3.19.0",
+            "date": "2026-12-21T05:24:01Z",
+            "version": "v3.19.0",
+            "prerelease": false,
+            "notes": "## 3.19.0 (2026-12-21)\nMLflow 3.19.0 helps you investigate agent failures, find relevant traces, and turn production examples into regression tests.\n### Major New Features\n- **[Run Issue Detection from Python](https://mlflow.org/docs/latest/genai/eval-monitor/ai-insights/detect-issues/)**: Start an experimental issue detection run from a notebook or job, then inspect its progress and trace evidence. A self-hosted server needs SQL, background jobs, and a configured model. (#27639, #27643, #27644, #28525, @tanghaoji; #28154, #28604, #29218, #29226, #29227, #29230, #29235, #29239, @B-Step62)\n- **[Find Traces and Browse Session Hierarchies](https://mlflow.org/docs/latest/genai/tracing/search-traces/)**: Preview AI-generated filters with a configured AI Gateway endpoint, search with trace-name lists or numeric assessment comparisons, and browse configured session groups in the Traces UI. (#28089, #29177, #29197, #29205, #29240, #29175, #29198, #29209, #29202, @B-Step62; #28962, @greglum; #28871, @tanghaoji)\n- **[Turn Traces and Playground Prompts into Regression Tests](https://mlflow.org/docs/latest/genai/datasets/)**: Add traces from an experiment to a single-turn evaluation dataset, save examples from the Prompt Playground, and review dataset records in Pretty, JSON, or YAML. (#29228, #29219, @B-Step62; #24347, @joelrobin18)\n### Breaking Changes\n- Use Python 3.11 or newer to install `mlflow`, `mlflow-skinny`, or `mlflow-tracing`. (#27252, @harupy)\n- Back workspace listings with explicit resource read grants. A workspace-level `USE` grant alone no longer gives callers visibility of resources they cannot read. (#27280, @a-gajam)\n- Embedded MCP server, registered-model, and prompt version details now respect version-tier `DENY` grants. Use an account with the applicable version permissions when retrieving those details. (#28776, @mlflow-app)\n- Manage direct user permissions",
+            "within_24_hours": false
+          },
+          "stars_total": 30579,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/mlflow/mlflow"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/mlflow/mlflow/releases/tag/v3.19.0"
+            }
+          ],
+          "signal": "Релиз · 21.12.2026, версия `v3.19.0`. В v3.19.0 появился запуск обнаружения проблем из Python и поиск трасс с AI-фильтрами; для установки требуется Python 3.11 или новее."
+        },
+        {
+          "repository": "langfuse/langfuse",
+          "category": "Наблюдаемость LLM-агентов",
+          "summary": "Открытая платформа на OpenTelemetry для трассировки вызовов LLM, оценки агентов и управления промптами.",
+          "change": "В v3.227.3 исправлено завершение простаивающих соединений S3 в хранилище v3.",
+          "use_case": "Развернуть Langfuse рядом с сервисом на Python, отправлять в него трассы каждого обращения к модели и разбирать неудачные диалоги.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/langfuse/langfuse/releases/tag/v3.227.3",
+            "date": "2026-12-27T10:42:46Z",
+            "version": "v3.227.3",
+            "prerelease": false,
+            "notes": "## What's Changed\n* fix(storage): retire idle S3 connections on v3 by @sumerman in https://github.com/langfuse/langfuse/pull/20535\n* chore: update field mapping by @Steffen911 in https://github.com/langfuse/langfuse/pull/22974\n* fix(release): cut v3 releases through the release GitHub App by @Steffen911 in https://github.com/langfuse/langfuse/pull/22976\n**Full Changelog**: https://github.com/langfuse/langfuse/compare/v3.227.1...v3.227.3",
+            "within_24_hours": true
+          },
+          "stars_total": 39098,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/langfuse/langfuse"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/langfuse/langfuse/releases/tag/v3.227.3"
+            }
+          ],
+          "signal": "Релиз · 27.12.2026, версия `v3.227.3`. В v3.227.3 исправлено завершение простаивающих соединений S3 в хранилище v3."
+        },
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "category": "Отладка MCP-серверов",
+          "summary": "Инструмент для детерминированной проверки MCP-серверов в виде веб-интерфейса, CLI и TUI.",
+          "change": "В 2.21.0 исправлено похищение фокуса клавиатуры встроенным MCP-приложением и расширена проверка заблокированных IPv6-адресов.",
+          "use_case": "Подключить Inspector к локальному MCP-серверу и в CLI проверить, что инструмент получает аргументы и возвращает ожидаемый результат.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0",
+            "date": "2026-12-26T06:43:37Z",
+            "version": "2.21.0",
+            "prerelease": false,
+            "notes": "## What's Changed\n### Security fixes\n* **An MCP App can no longer take keyboard focus from the Inspector.** While you work in the Inspector's own controls or dialogs, an app gets the keyboard only when you press Tab into it or click it. An app that takes it any other way is closed, with a notice that offers to reopen it (#3415). ([GHSA-xxr8-v7rm-cqp9](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-xxr8-v7rm-cqp9))\n* **The blocked-address check covers more IPv6 forms.** Addresses that embed a blocked IPv4 address in the SIIT, 6to4 or IPv4-compatible form are now refused, as the IPv4-mapped and NAT64 forms already were (#3404). ([GHSA-2qr3-gwqx-23xc](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2qr3-gwqx-23xc))\n* **A download prompt now closes when a dedicated-origin app's page goes away.** This completes the 2.20.0 fix, which covered apps without their own origin (`_meta.ui.domain`) (#3413). ([GHSA-pm8r-w6jq-59hg](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-pm8r-w6jq-59hg))\n### Other changes\n* Migrate to Hono 5 (#3297) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3344\n* chore(deps): upgrade the MCP TypeScript SDK to 2.6.0 by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3352\n* Pin an imported pypi package to its declared version (#3332) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3345\n* Refuse --web --dev in an installed package with a one-line error by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3346\n* fix(cli): send typed tool arguments verbatim (#3328) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3349\n* Keep idle SSE streams alive through a reverse proxy (#3331) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3351\n* Show tool h",
+            "within_24_hours": false
+          },
+          "stars_total": 11569,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/modelcontextprotocol/inspector"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `2.21.0`. В 2.21.0 исправлено похищение фокуса клавиатуры встроенным MCP-приложением и расширена проверка заблокированных IPv6-адресов."
+        },
+        {
+          "repository": "junegunn/fzf",
+          "category": "Linux CLI-инструменты",
+          "summary": "Универсальный интерактивный fuzzy-finder для терминала с программируемыми действиями и интеграцией с оболочками.",
+          "change": "В v0.77.0 добавлен флаг --preview2 для второго окна предпросмотра и --preview2-window для его размера.",
+          "use_case": "Выбирать файлы в репозитории с одновременным предпросмотром содержимого и лога коммитов в двух окнах.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/junegunn/fzf/releases/tag/v0.77.0",
+            "date": "2026-12-26T15:57:30Z",
+            "version": "v0.77.0",
+            "prerelease": false,
+            "notes": "---\n- Added `--preview2` to run a second preview command alongside `--preview`\n- The two windows share the preview area equally by default. Use `--preview2-window` to adjust the split.\n```sh\ngit ls-files | fzf --preview 'cat {}' --preview2 'git log --oneline -- {}' --preview2-window 30%\n```\n- The secondary window sits below the primary one for left and right previews, and to its right for up, down, and next.\n- Preview actions have secondary counterparts, such as `toggle-preview2`, `refresh-preview2`, and `preview2-down`.\n- `--scrollbar` accepts an optional third character for the secondary preview.\n- Added `restore-excluded` to restore all items excluded by `exclude` or `exclude-multi`\n- In Bash 4+ and Fish, press `CTRL-Z` during `CTRL-R` to undo all pending `SHIFT-DELETE` deletions\n- Added `hl-bg`, `current-hl-bg` (`hl-bg+`), and `selected-hl-bg` to set the background color of highlighted substrings (#3031) (#4353) (#4999)\n```sh\nfzf --color hl:black,hl-bg:yellow,hl+:black,hl-bg+:bright-yellow\n```\n- On highlighted characters, they replace the line background, including `alt-bg` and ANSI background colors.\n- [bash] Disabled history deletion on Bash 3, where `SHIFT-DELETE` could remove the wrong command from the history file\n- [bash] Fixed `SHIFT-DELETE` deleting the wrong history entry when a multiline command contained a tab-indented line\n- Fixed rapid key presses sometimes dropping `reload`, `reload-sync`, `change-with-nth`, `change-nth`, or `change-header-lines` before the next search\n- `change-with-nth` now removes selections that no longer match even when a previous search finishes late\n- Fixed missing matches when using `change-nth` during a search or `reload-sync`\n- Fixed `change-with-nth` updating only part of the displayed list during `reload-sync`\n- Fixed `reload` sometimes showing an incomplete list while new input was still arriving\n- Fixed `reload-sync` so",
+            "within_24_hours": true
+          },
+          "stars_total": 85054,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/junegunn/fzf"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/junegunn/fzf/releases/tag/v0.77.0"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `v0.77.0`. В v0.77.0 добавлен флаг --preview2 для второго окна предпросмотра и --preview2-window для его размера."
+        },
+        {
+          "repository": "NVIDIA/warp",
+          "category": "GPU-симуляции и ML",
+          "summary": "Python-фреймворк, JIT-компилирующий функции в ядра для GPU и CPU для симуляций, робототехники и ML.",
+          "change": "",
+          "use_case": "Прогнать пример с частицами под гравитацией и измерить, как меняется время расчёта при переносе с CPU на GPU.",
+          "verified_signal": {
+            "kind": "trend",
+            "url": "https://github.com/trending?since=daily",
+            "observed_at": "2026-12-27T12:20:22+00:00",
+            "period": "daily",
+            "star_gain": 208
+          },
+          "stars_total": 7770,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/NVIDIA/warp"
+            },
+            {
+              "label": "GitHub Trending",
+              "url": "https://github.com/trending?since=daily"
+            }
+          ],
+          "signal": "Тренд · 27.12.2026, GitHub Trending за день. +208 звёзд за день."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "mlflow/mlflow",
+          "minutes": 25,
+          "inputs": "Python 3.11 или новее, локальная директория, доступный SQL-бэкенд или файловое хранилище для запуска MLflow без подключения к рабочему окружению.",
+          "action": "Установить MLflow, запустить локальный сервер, записать одну тестовую трассу с двумя шагами и открыть её в интерфейсе Traces.",
+          "success": "Трасса видна в интерфейсе, оба её шага отображаются по порядку и найдены поиском по имени."
+        },
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "minutes": 20,
+          "inputs": "Node.js с доступом к npm и локальный тестовый MCP-сервер, например демонстрационный сервер из документации MCP, без доступа к реальным данным.",
+          "action": "Запустить npx @modelcontextprotocol/inspector --cli в режиме командной строки, подключить его к тестовому серверу и вызвать список инструментов.",
+          "success": "Inspector показывает список инструментов тестового сервера, а вызываемый инструмент возвращает ожидаемый ответ."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "52107586021"
+}
