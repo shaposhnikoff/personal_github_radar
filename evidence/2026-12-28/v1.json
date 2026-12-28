@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-28T15:04:51+00:00",
+      "window_start": "2026-12-27T15:04:51+00:00",
+      "model": "deepseek-flash",
+      "focus": "Можно ли на ESP32 поднять Unix-подобный рантайм с SSH и запускать собранные под него демоны?",
+      "focus_repositories": [
+        "RoanBrand/espix"
+      ],
+      "search_topics": [
+        "GPU и inference",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "GPU inference serving in:name,description,readme stars:>=15 pushed:>=2026-12-21",
+        "LLM inference benchmark in:name,description,readme stars:>=15 pushed:>=2026-12-21",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-21",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-21",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-21",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-21",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-21"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-21",
+        "topic:python stars:>=15 created:>=2026-12-21"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 106,
+      "verified_count": 66,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "RoanBrand/espix",
+          "category": "Embedded runtime / ESP32",
+          "summary": "Unix-подобность на ESP32: shell, процессы, SSH, VNC-десктоп и пересборка Linux-программ под espix.",
+          "change": "Файлы получили symlink/hardlink и именованные каналы, добавлены Unix-сокеты, shm, mount/syslog, /proc/net; повторный запуск процесса после выхода больше не даёт переполнение памяти на S31.",
+          "use_case": "Домашний шлюз на ESP32 с SSH-доступом и запуском небольшого сервиса вроде MQTT-брокера.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/RoanBrand/espix/releases/tag/v0.5.1",
+            "date": "2026-12-27T19:58:34Z",
+            "version": "v0.5.1",
+            "prerelease": false,
+            "notes": "# espix 0.5.1\n## Release notes\n- **Updates** can give a board a larger kernel slot over the network. Boards first flashed with 0.4 or older reach every later release by way of this one.\n- **Files**: symbolic and hard links, named pipes, files in memory (`/run`, `/dev/shm`), and locks between processes. SFTP, NFS and SMB know links too.\n- **Programs** get Unix sockets, shared memory, `mount()`, `syslog()`, queued signals and `sigwait()`, and `malloc()` is three times as fast on the S31.\n- **Tools**: `strace`, `printf` and `sync`; with `/proc/net` and netlink, BusyBox's `ip`, `ifconfig` and `netstat` work, and so do its shells.\n- **Stability (S31)**: a program started again just as its last copy ends no longer runs on memory that was given away, which could stop it or the board.\n- **Copying**: a program copied with `scp` can be run at once, and `cp` and `mv` take a folder as the target.\n- **Passwords**: a new board lets nobody in over the network until its console has set one (`passwd esp`). VNC always asks for a password now, each board's own: `sudo vnc password` shows it, or changes it.\n- **Safety**: a user signals only their own programs, and what a user mounts runs nothing as root.\n- **SSH** renews its keys when the client asks, so long sessions and large copies go on.\n- **Fixes**: pictures fill their window on the S31, programs killed on the S3 give their memory back, a parent learns how every child ended, an update that was cut short leaves nothing behind in `/boot`, and a spinlock of `atomic_flag` holds in S3 programs: build those again.\n## Updating\nOn an espix already on the network:\n1. `sudo upgrade`, then `sudo reboot`.\n2. `sudo upgrade` once more, for the programs and libraries.\nThis updates the programs a board has. To add one, such as htop or mosquitto, make an empty file for it before step 2: `sudo touch /bin/htop /bin/mosquitto`.\n## Flashing\nFor modules w",
+            "within_24_hours": true
+          },
+          "stars_total": 51,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/RoanBrand/espix"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/RoanBrand/espix/releases/tag/v0.5.1"
+            }
+          ],
+          "signal": "Релиз · 27.12.2026, версия `v0.5.1`. Файлы получили symlink/hardlink и именованные каналы, добавлены Unix-сокеты, shm, mount/syslog, /proc/net; повторный запуск процесса после выхода больше не даёт переполнение памяти на S31."
+        },
+        {
+          "repository": "ggml-org/llama.cpp",
+          "category": "LLM inference на CPU/GPU",
+          "summary": "Портируемый C/C++-движок инференса LLM с бэкендами для CPU и ускорителей.",
+          "change": "В plamo2 вход проекции ssm_out масштабируется по средней величине токена, чтобы F16 и квантованные веса не давали NaN на CUDA и Q8_0 на CPU.",
+          "use_case": "Локальный сервис чата на ноутбуке без GPU для проверки квантованных моделей.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13755",
+            "date": "2026-12-28T14:35:56Z",
+            "version": "b13755",
+            "prerelease": true,
+            "notes": "model : scale the input of ssm_out in plamo2 (#35798)\n* model : scale the input of ssm_out in plamo2\nThe input of the Mamba output projection of PLaMo 2 grows past 1e10, which the matmul cannot take as a half float: with F16 or quantized ssm_out weights the output is NaN on CUDA, and with Q8_0 on the CPU too.\nThe projection is linear, so divide each token by its mean magnitude before it and multiply the result back.\nAssisted-by: Claude\n* model : keep the ssm_out scale of plamo2 at 1 or above\nA token whose input embedding is all zeros has a mean magnitude of 0 before ssm_out, and dividing by it gives NaN where master gives 0.\nClamp the scale to at least 1, the input is still bounded by d_inner.\nAssisted-by: Claude\n* model : skip the ssm_out scaling of plamo2 for F32 and BF16 weights\nWith ssm_out in F32 or BF16 the matmul does not take its input as half floats, so those files keep the plain matmul.\nAssisted-by: Claude\n**Website:**\n- <https://llama.app>\n**Attestations:**\n- <https://github.com/ggml-org/llama.cpp/attestations/87903447>\n**macOS/iOS:**\n- [macOS Apple Silicon (arm64)](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b13755-bin-macos-arm64.tar.gz)\n- macOS Apple Silicon (arm64, KleidiAI enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)\n- [iOS XCFramework](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b13755-xcframework.zip)\n**Linux:**\n- [Ubuntu x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b13755-bin-ubuntu-x64.tar.gz)\n- [Ubuntu arm64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b13755-bin-ubuntu-arm64.tar.gz)\n- [Ubuntu 24.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b13755-bin-ubuntu-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13755/llama-b",
+            "within_24_hours": true
+          },
+          "stars_total": 141052,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13755"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, предрелиз `b13755`. В plamo2 вход проекции ssm_out масштабируется по средней величине токена, чтобы F16 и квантованные веса не давали NaN на CUDA и Q8_0 на CPU."
+        },
+        {
+          "repository": "renovatebot/renovate",
+          "category": "CI/CD и supply chain",
+          "summary": "Автоматическое обновление зависимостей с PR в репозиторий по всем менеджерам пакетов.",
+          "change": "В статические данные добавлены два новых инструмента mise для распознавания обновлений.",
+          "use_case": "Прогон Renovate на тестовом репозитории с Dockerfile и package.json для проверки PR.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/renovatebot/renovate/releases/tag/45.57.0",
+            "date": "2026-12-28T09:17:16Z",
+            "version": "45.57.0",
+            "prerelease": false,
+            "notes": "## [45.57.0](https://github.com/renovatebot/renovate/compare/45.56.4...45.57.0) (2026-12-28)\n### Features\n* **static-data:** add 2 new mise tools ([#49298](https://github.com/renovatebot/renovate/issues/49298)) ([8d9c136](https://github.com/renovatebot/renovate/commit/8d9c136367ac041635433100eda7e8f7201b6a25))",
+            "within_24_hours": true
+          },
+          "stars_total": 23668,
+          "license": "AGPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/renovatebot/renovate"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/renovatebot/renovate/releases/tag/45.57.0"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, версия `45.57.0`. В статические данные добавлены два новых инструмента mise для распознавания обновлений."
+        },
+        {
+          "repository": "zhengnanli/round-gauge",
+          "category": "ESP32-3 прошивка",
+          "summary": "Круглый автомобильный датчик на ESP32-S3 AMOLED: данные OBD по BLE и офлайн-карта.",
+          "change": "Первый релиз: 17 циферблатов с данными авто по Bluetooth, карта с SD-карты или companion-приложения и лог поездок на SD.",
+          "use_case": "Стендовая проверка прошивки на плате Waveshare ESP32-S3-Touch-AMOLED-1.75 без подключения к автомобилю.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/zhengnanli/round-gauge/releases/tag/v1.0.0",
+            "date": "2026-12-28T07:09:17Z",
+            "version": "v1.0.0",
+            "prerelease": false,
+            "notes": "The first release.\n- Seventeen faces with the data of the car over Bluetooth, and a timer for 0 to 60 mph.\n- A map from the SD card or from the [companion app](https://github.com/zhengnanli/round-gauge-android), with the route, the next turn, lanes, exits and the speed limit.\n- The map takes the colors and the scale of the app.\n- The speed and the speed limit are two signs of the same size. The speed turns red above the limit.\n- The route begins at the car: the driven part goes at once.\n- The map draws about 34 pictures per second during navigation, before 13. Both cores draw, blocks of the map come into fast memory by DMA, eight pixels are mixed at once, and parts of the glass that did not change are not sent again.\n- Notes for low fuel, calls, songs and the end of a drive.\n- A log of the drives on the SD card, which `tools/get_logs.py` reads over USB.",
+            "within_24_hours": true
+          },
+          "stars_total": 107,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/zhengnanli/round-gauge"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/zhengnanli/round-gauge/releases/tag/v1.0.0"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, версия `v1.0.0`. Первый релиз: 17 циферблатов с данными авто по Bluetooth, карта с SD-карты или companion-приложения и лог поездок на SD."
+        },
+        {
+          "repository": "franzenhof/universal-weather-node",
+          "category": "ESP32 метеогейтвей",
+          "summary": "Прошивка Heltec WiFi LoRa 32 V4, принимающая датчики Ecowitt/Bresser/TFA/Davis на 868/915 МГц и отдающая данные по MQTT/InfluxDB.",
+          "change": "Приёмник Fine Offset переведён на 868.35 МГц, где реально передают датчики Ecowitt; проверка обновлений больше не предлагает pre-release.",
+          "use_case": "Локальная погодная станция без облака: приём датчика и отправка в Home Assistant по MQTT.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/3.0.10",
+            "date": "2026-12-28T12:58:55Z",
+            "version": "3.0.10",
+            "prerelease": false,
+            "notes": "**Updating:** from 3.0.9 use *Install now*, or OTA with the file without `-factory`; settings, LoRaWAN session and rain totals stay. If the update check reports \"unexpected reply (IncompleteInput)\", install the file by hand once. Heltec V3 (and a V4 on this line); bug fixes only, new functions are in 4.x for the Heltec V4.\n**Changed**\n- Fine Offset receiver on 868.35 MHz, where the measured Ecowitt sensors actually send\n**Fixed**\n- Update check: replies with a short pause no longer end in \"IncompleteInput\" (#25)\n- The update check never offers a test version (pre-release)\n- A rollback after an update no longer claims a crash\nFull list: [CHANGELOG](https://github.com/franzenhof/universal-weather-node/blob/3.x/CHANGELOG.md#3010)",
+            "within_24_hours": true
+          },
+          "stars_total": 46,
+          "license": "CERN-OHL-P-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/franzenhof/universal-weather-node"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/3.0.10"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, версия `3.0.10`. Приёмник Fine Offset переведён на 868.35 МГц, где реально передают датчики Ecowitt; проверка обновлений больше не предлагает pre-release."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "RoanBrand/espix",
+          "minutes": 30,
+          "inputs": "Плата ESP32 и файл прошивки espix 0.5.1, Wi-Fi-сеть, ssh-клиент.",
+          "action": "Прошить плату, задать пароль на консоли через passwd esp, подключиться по SSH.",
+          "success": "После входа в shell виден /proc/net, работают BusyBox-команды ip, ifconfig, netstat."
+        },
+        {
+          "repository": "ggml-org/llama.cpp",
+          "minutes": 25,
+          "inputs": "Сборка llama.cpp и локальная квантованная GGUF-модель небольшого размера; GPU не требуется, по необходимости Q8_0.",
+          "action": "Запустить инференс на CPU и выполнить короткий промпт.",
+          "success": "Ответ генерируется без NaN на Q8_0-весах."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "52321761955"
+}
