@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-29T14:12:19+00:00",
+      "window_start": "2026-12-28T14:12:19+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как быстро поднять локальный LLM-сервис на своём GPU и чем разные движки инференса отличаются по поддержке моделей и параметров запроса.",
+      "focus_repositories": [
+        "ggml-org/llama.cpp",
+        "kryptic-sh/infr"
+      ],
+      "search_topics": [
+        "GPU и inference",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "GPU inference serving in:name,description,readme stars:>=15 pushed:>=2026-12-22",
+        "LLM inference benchmark in:name,description,readme stars:>=15 pushed:>=2026-12-22",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-22",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-22",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-22",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-22",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-22"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-22",
+        "topic:python stars:>=15 created:>=2026-12-22"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 107,
+      "verified_count": 68,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "ggml-org/llama.cpp",
+          "category": "GPU и inference",
+          "summary": "C/C++ движок инференса LLM на ggml с запуском на CPU, CUDA и Vulkan.",
+          "change": "В сборке b13801 добавлен шаблон чата Spark-X2.6 с reasoning_effort и компактным JSON для вызовов инструментов.",
+          "use_case": "Поднять локальный сервер моделей в GGUF для офлайн-прототипов и тестов агентов на одной машине.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13801",
+            "date": "2026-12-29T13:35:55Z",
+            "version": "b13801",
+            "prerelease": true,
+            "notes": "spark : add Spark2.6 chat template and 4B type label (#35863)\nSpark-X2.6 shares the spark2_5 architecture but ships an updated chat template with reasoning_effort (high/low) instructions and compact tool JSON. Add the X2.6 template with PEG parser, effort caps and generation prompt tests, and label the 36-layer 4B checkpoints instead of unknown.\nAssisted-by: Claude Code\nSigned-off-by: dongjiang1989 <dongjiang1989@126.com>\n**Website:**\n- <https://llama.app>\n**Attestations:**\n- <https://github.com/ggml-org/llama.cpp/attestations/88386802>\n**macOS/iOS:**\n- [macOS Apple Silicon (arm64)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-macos-arm64.tar.gz)\n- macOS Apple Silicon (arm64, KleidiAI enabled) [DISABLED](https://github.com/ggml-org/llama.cpp/pull/23780)\n- [iOS XCFramework](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-xcframework.zip)\n**Linux:**\n- [Ubuntu x64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-x64.tar.gz)\n- [Ubuntu arm64 (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-arm64.tar.gz)\n- [Ubuntu 24.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (CPU)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-26.04-s390x.tar.gz)\n- [Ubuntu 26.04 s390x (zDNN)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-zdnn-s390x.tar.gz)\n- [Ubuntu x64 (Vulkan)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-vulkan-x64.tar.gz)\n- [Ubuntu arm64 (Vulkan)](https://github.com/ggml-org/llama.cpp/releases/download/b13801/llama-b13801-bin-ubuntu-vulkan-arm64.tar.gz)\n- [Ubuntu x64 (CUDA 12)](https://github.com/ggml-org/llama.cpp/rele",
+            "within_24_hours": true
+          },
+          "stars_total": 141159,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13801"
+            }
+          ],
+          "signal": "Релиз · 29.12.2026, предрелиз `b13801`. В сборке b13801 добавлен шаблон чата Spark-X2.6 с reasoning_effort и компактным JSON для вызовов инструментов."
+        },
+        {
+          "repository": "kryptic-sh/infr",
+          "category": "GPU и inference",
+          "summary": "Экспериментальный Rust-движок инференса LLM с Vulkan и Metal бэкендами и OpenAI-совместимым сервером.",
+          "change": "В v0.12.0 команда infr serve учитывает parallel_tool_calls:false и поддерживает reasoning_effort и chat_template_kwargs.enable_thinking в запросах.",
+          "use_case": "Проверить локальный запуск модели через Vulkan без CUDA-стека на рабочей станции с mainstream GPU.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/kryptic-sh/infr/releases/tag/v0.12.0",
+            "date": "2026-12-28T20:24:27Z",
+            "version": "v0.12.0",
+            "prerelease": false,
+            "notes": "### Breaking\n- **`infr serve` honours `parallel_tool_calls: false`**, which it ignored: the\nreply carries the first tool call only, generation stops once that call is\ncomplete (a bare-JSON call and a `response_format` reply run to their own\nend), and a value that is not a bool is a `400`. `infr_server`'s `ChatRequest`\ngains `parallel_tool_calls` and `GenParams` gains `single_tool_call`.\n- **Reasoning on or off, and how hard, per chat request:** `infr serve` acts on\n`reasoning_effort` and `chat_template_kwargs.enable_thinking` of a\n`/v1/chat/completions` request, which it ignored: they override\n`sampling.think`, a bad value or a level the model cannot take is a `400`, and\nany other key of `chat_template_kwargs` that asks for something is refused by\nname\n([`docs/server.md`](https://github.com/kryptic-sh/infr/blob/v0.12.0/docs/server.md#reasoning-per-request)).\n`infr_server`'s `ChatRequest` gains `reasoning_effort` and\n`chat_template_kwargs`, and `GenParams` gains `thinking` (`ThinkingAsk`).\n`infr_chat::render_chat_oai_thinking_with` takes `ThinkingVars` in place of\nthe `enable_thinking` bool, so that a render can name a `reasoning_effort`\ntoo. What a chat template does with them is learnt by rendering it:\n`infr_chat::thinking_support`, `Thinking`, `Effort`, and\n`infr_llama::chat::OaiRenderer`'s `thinking_support`, `may_reason` and\n`render_as`.\n- **`/v1/chat/completions` folds a later `system` or `developer` message** into\nthe turn beside it where the chat template does not render one wherever it\nstands, as `/v1/messages` does. Such a request answered `400` with a template\nthat raises on one (Qwen3.5), and lost the message without a word with one\nthat drops it. Requests that worked give another prompt with a template that\nmoves one to the front (DeepSeek R1 and V3.1) or takes one at some places only\n(`[user, system]` on gemma-3): each template gets one verdict, so that a",
+            "within_24_hours": true
+          },
+          "stars_total": 46,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/kryptic-sh/infr"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/kryptic-sh/infr/releases/tag/v0.12.0"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, версия `v0.12.0`. В v0.12.0 команда infr serve учитывает parallel_tool_calls:false и поддерживает reasoning_effort и chat_template_kwargs.enable_thinking в запросах."
+        },
+        {
+          "repository": "esphome/esphome",
+          "category": "ESP32",
+          "summary": "Конфигурационный фреймворк для прошивки ESP32, ESP8266, BK72xx и RP2040 с интеграцией в Home Assistant.",
+          "change": "В 2026.12.3 обновлён компонент WireGuard до 0.4.9 с использованием реестра ESP-IDF на ESP32 и исправлена работа API с часовым поясом из Home Assistant.",
+          "use_case": "Собрать прошивку датчика на ESP32 из YAML и подключить его к локальному Home Assistant по MQTT.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/esphome/esphome/releases/tag/2026.12.3",
+            "date": "2026-12-29T00:55:57Z",
+            "version": "2026.12.3",
+            "prerelease": false,
+            "notes": "- [wireguard] Bump wireguard to 0.4.9 and use the ESP-IDF registry component on ESP32 [esphome#24649](https://github.com/esphome/esphome/pull/24649) by [@swoboda1337](https://github.com/swoboda1337)\n- Default CCACHE_COMPILERCHECK to content [esphome#24657](https://github.com/esphome/esphome/pull/24657) by [@M7MEDpro](https://github.com/M7MEDpro)\n- [esp8266][uart] Start a UART TX pin at its idle level at boot [esphome#24643](https://github.com/esphome/esphome/pull/24643) by [@bdraco](https://github.com/bdraco)\n- [esp32_ble] Keep Bluedroid L2CAP logs at error level and log the refused connection parameters [esphome#24678](https://github.com/esphome/esphome/pull/24678) by [@bdraco](https://github.com/bdraco)\n- [api] Apply the timezone from Home Assistant before the time [esphome#24813](https://github.com/esphome/esphome/pull/24813) by [@timotejkov](https://github.com/timotejkov)\n- [wifi] Compare roam candidates with the stronger reading of the connected access point [esphome#24709](https://github.com/esphome/esphome/pull/24709) by [@bdraco](https://github.com/bdraco)\n- [wifi] Fix ESP8266 crash in cnx_node_search when the fallback AP is turned off [esphome#24860](https://github.com/esphome/esphome/pull/24860) by [@bdraco](https://github.com/bdraco)\n- [http_request] Send the request body without copying it on ESP8266 and RP2040 [esphome#24828](https://github.com/esphome/esphome/pull/24828) by [@bdraco](https://github.com/bdraco)\n- [uart] Stop ESP8266 software serial TX from tripping the Wi-Fi watchdog at 1200 baud [esphome#24812](https://github.com/esphome/esphome/pull/24812) by [@bdraco](https://github.com/bdraco)",
+            "within_24_hours": true
+          },
+          "stars_total": 12386,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/esphome/esphome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/esphome/esphome/releases/tag/2026.12.3"
+            }
+          ],
+          "signal": "Релиз · 29.12.2026, версия `2026.12.3`. В 2026.12.3 обновлён компонент WireGuard до 0.4.9 с использованием реестра ESP-IDF на ESP32 и исправлена работа API с часовым поясом из Home Assistant."
+        },
+        {
+          "repository": "elvin-li/unihome",
+          "category": "ESP32",
+          "summary": "Локальная интеграция Home Assistant на Rust для управления устройствами 16+ брендов без облака.",
+          "change": "В v1.3.1 исправлено двойное срабатывание BLE-выключателя Xiaomi: дубли кадров MiBeacon дедуплицируются по did, frmCnt, eid и edata.",
+          "use_case": "Подключить BLE-выключатель Xiaomi к Home Assistant локально и проверить корректность одиночных и двойных нажатий.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/elvin-li/unihome/releases/tag/v1.3.1",
+            "date": "2026-12-29T06:49:58Z",
+            "version": "v1.3.1",
+            "prerelease": false,
+            "notes": "### Fixed\n- **Mijia BLE wireless switch (`xiaomi.remote.mcn002`) double-trigger fix across multi-path & dual-channel setups**:\n- Deduplicated repeated `_async.ble_event` MiBeacon advertising frames sharing the same `(did, frmCnt, eid, edata)` on `gateway_root` (`<= 1024`, `10s` TTL) before decoding while letting rapid intentional repeat presses (`frmCnt + 1`) fire immediately with zero cooldown (`unihome/transports/gateway_root/mqtt_bridge.py`).\n- Separated `gateway_root` event channels (`ble_event` / `miio` / `central`) and pre-registered MIoT-Spec v2 BLE event EIDs (`0x4800..0x7FFF` with bit `0x0200`, e.g. `0x4A0C -> 2.1012`) to stop intra-gateway dual reports and 3rd-channel leaks.\n- Raised `EventGate` cross-path dedup window (`CROSS_PATH_WINDOW_S`) from `1.0s` to `2.5s` to cover ~1.5–2.0s MiBeacon bursts plus Central Hub / Cloud relay skew, tagged instance-level `origin` across `gateway_root`, `central_mips`, `xiaomihub` (Link `siid=0` + `C.EVENT` & MQTT), and `ble_bridged:` relays, canonicalized asymmetric event `args` (`[{\"piid\": 2, \"value\": 0}]`, `[{\"piid\": 2, \"value\": [0]}]`, `[0]`, and stripped `[]`), and kept Left/Right/Both button clicks distinct (`custom_components/unihome/core/supervisor.py`, `unihome/core/hub.py`, `unihome/transports/{central_mips,xiaomihub}/`).\n- Preserved `event_arg_maps` and compact positional argument expansion so the aggregate `action` event entity resolves `button_1_single` / `button_2_single` / `button_both_single` / `button_1_double` / `button_2_double` / `button_1_hold` / `button_2_hold` cleanly (`unihome/transports/gateway_root/converters/semantics.py`, `unihome/ble/catalog.py`, `custom_components/unihome/event.py`).\n- **Central Wi-Fi anti-flapping, singleflight LAN wake, memory trims & leak guards**:\n- Hardened `central_mips` Wi-Fi anti-flapping, singleflight `miio_lan` wake probes, bounded cache trims, and cleanup guards acro",
+            "within_24_hours": true
+          },
+          "stars_total": 111,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/elvin-li/unihome"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/elvin-li/unihome/releases/tag/v1.3.1"
+            }
+          ],
+          "signal": "Релиз · 29.12.2026, версия `v1.3.1`. В v1.3.1 исправлено двойное срабатывание BLE-выключателя Xiaomi: дубли кадров MiBeacon дедуплицируются по did, frmCnt, eid и edata."
+        },
+        {
+          "repository": "aws/karpenter-provider-aws",
+          "category": "IaC и FinOps",
+          "summary": "Автоскейлер нод Kubernetes, подбирающий инстансы под запросы подов и снижающий расходы.",
+          "change": "Релиз v1.9.6 объявлен LTS: обновлены Go и зависимости для закрытия уязвимостей с бэкпортом e2e-исправлений.",
+          "use_case": "Автоматически выделять GPU-ноды под поды инференса и освобождать их при простое для контроля затрат.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.9.6",
+            "date": "2026-12-28T19:17:09Z",
+            "version": "v1.9.6",
+            "prerelease": false,
+            "notes": "> **This is a Long-Term Support (LTS) release.** Supported until Feb 2027. See [SUPPORT.md](https://github.com/aws/karpenter-provider-aws/blob/main/SUPPORT.md) for details.\n## Bug Fixes\n- bump go, golang.org/x/net, and go-openapi/swag/yamlutils to address vulns and backport e2e fixes (release-v1.9.x) (#10101) [#10101](https://github.com/aws/karpenter-provider-aws/pull/10101) ([Derek Frank](https://github.com/aws/karpenter-provider-aws/commit/fc650f630b1df6334685b7b82c5a031f245d6f23))",
+            "within_24_hours": true
+          },
+          "stars_total": 7746,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/aws/karpenter-provider-aws"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.9.6"
+            }
+          ],
+          "signal": "Релиз · 28.12.2026, версия `v1.9.6`. Релиз v1.9.6 объявлен LTS: обновлены Go и зависимости для закрытия уязвимостей с бэкпортом e2e-исправлений."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "kryptic-sh/infr",
+          "minutes": 25,
+          "inputs": "Linux или macOS с Vulkan-совместимым GPU, установка infr через cargo install infr-cli --locked или готовый архив, небольшая GGUF-модель.",
+          "action": "Запустить infr pull для малой GGUF-модели, поднять infr serve и отправить запрос в /v1/chat/completions с reasoning_effort low и parallel_tool_calls false.",
+          "success": "Сервер возвращает ответ, а при parallel_tool_calls false в ответе присутствует только один вызов инструмента."
+        },
+        {
+          "repository": "esphome/esphome",
+          "minutes": 20,
+          "inputs": "ESP32-плата, Python-окружение с установленным esphome, YAML-конфиг с Wi-Fi и простым датчиком, локальный Home Assistant или MQTT-брокер.",
+          "action": "Собрать прошивку командой esphome run для конфига с датчиком и подключить устройство к Home Assistant по API.",
+          "success": "Плата подключается к сети, появляется в Home Assistant, и при смене часового пояса в HA время в сервисе API устройства синхронизируется."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "52538477925"
+}
