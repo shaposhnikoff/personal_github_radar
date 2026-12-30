@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-30",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-30T13:23:27+00:00",
+      "window_start": "2026-12-29T13:23:27+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как дать инженерному агенту надёжный MCP-слой для проверки и отладки: инспекция серверов, локальные прошивки ESP32 в симуляторе, IaC и трейсы LLM",
+      "focus_repositories": [
+        "Keven-Crick/hardwire"
+      ],
+      "search_topics": [
+        "MCP и инженерные агенты",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "MCP inspector in:name,description,readme stars:>=15 pushed:>=2026-12-23",
+        "agent evaluation infrastructure in:name,description,readme stars:>=15 pushed:>=2026-12-23",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-23",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-23",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-23",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-23",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-23"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-23",
+        "topic:python stars:>=15 created:>=2026-12-23"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 111,
+      "verified_count": 72,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "Keven-Crick/hardwire",
+          "category": "ESP32 и встроенная разработка с агентом",
+          "summary": "Локальный воркбенч агента для ESP32, Arduino, Pico и STM32: 3D-схема подключения, прошивка, виртуальные платы и логический анализатор.",
+          "change": "В v1.1.18 события шины и I2C NACK в Logic Analyzer теперь привязываются к функции и строке прошивки через addr2line по .elf.",
+          "use_case": "Собрать прошивку ESP32 в виртуальной плате без железа и по NACK на I2C сразу перейти к проблемной строке кода.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/Keven-Crick/hardwire/releases/tag/v1.1.18",
+            "date": "2026-12-30T12:31:07Z",
+            "version": "v1.1.18",
+            "prerelease": false,
+            "notes": "**Causal Logic Analyzer debugging: virtual bus events and I2C NACKs now point to the firmware function and source line that triggered them.**\nThe idea of jumping from an I2C NACK to the source line came from [jumperwire.dev](https://jumperwire.dev) by [@ullnorse](https://x.com/ullnorse). Thanks!\n**To update:** press **Update** inside Hardwire or run `hardwire update` for the Python package. The Ubuntu 22.04 (`glibc 2.35`) Linux tray AppImages and `.zsync` files below are unchanged from `v1.1.13` and re-attached for convenience (if you are upgrading from a tray AppImage older than `v1.1.13`, download the `v1.1.13` AppImage once manually; `v1.1.13` and newer carry embedded `AppImageUpdate` metadata for future in-place tray updates).\n## Added\n- **Instruction-accurate bus event PCs across virtual architectures (`hardwire/static/js/sim/`):** when the Logic Analyzer is capturing (zero overhead while idle), virtual `AVR`, `ESP32`/`ESP32-C3`/`ESP32-S3` (RV32, Xtensa and `hot.js` JIT), and `RP2040`/`RP2350` (ARM and RISC-V) cores attach the exact firmware program counter (`pc`) to decoded I2C, SPI, UART and CPU-driven GPIO events (`rv32`, `xtensa`, `arm`, and `qingke` WASM cores rebuilt bit-reproducibly). On `CH32X035`, causal PCs cover CPU-driven GPIO transitions only (hardware I2C, SPI and UART lanes are not reconstructed on `CH32X035` yet).\n- **Automatic ELF source-line resolution for agents and the Logic Analyzer drawer (`hardwire/crashes.py`, `hardwire/verbs.py`, `hardwire/server.py`, `hardwire/static/js/logic-view.js`):** when the running virtual binary has an `.elf` file, Hardwire batch-resolves up to 64 unique event PCs in one `addr2line` call (bounded 5 s timeout, project-relative paths inside the project and basename-only outside so host paths never leak). Agents receive `\"where\": \"func at file:line\"` directly on `first_error`, `events`, and `signals`; the Logic Anal",
+            "within_24_hours": true
+          },
+          "stars_total": 208,
+          "license": "MIT",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Keven-Crick/hardwire"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Keven-Crick/hardwire/releases/tag/v1.1.18"
+            }
+          ],
+          "signal": "Релиз · 30.12.2026, версия `v1.1.18`. В v1.1.18 события шины и I2C NACK в Logic Analyzer теперь привязываются к функции и строке прошивки через addr2line по .elf."
+        },
+        {
+          "repository": "Ampixa/sanoTTS",
+          "category": "ESP32 и edge AI",
+          "summary": "Семейство крошечных нейросетевых TTS от 8k до 2.3M параметров, работающих на ESP32-S3, в браузере и в Python.",
+          "change": "Релиз voices-v8 добавил 291 голос, включая три студийных индийских Rasa и 288 MMS-голосов, все проверены end-to-end.",
+          "use_case": "Оценить синтез речи на ESP32-S3 как локальный голосовой вывод для домашнего ассистента без облака.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/Ampixa/sanoTTS/releases/tag/voices-v8",
+            "date": "2026-12-30T12:41:46Z",
+            "version": "voices-v8",
+            "prerelease": false,
+            "notes": "## `voices-v8` — Crossing 401 Strict Unique ISO-639-3 Languages (+291 New Voices)\n- **3 Clean Studio Indian `ai4bharat/Rasa` (`CC-BY-4.0`) voices** (`~169 KB`, `102,562` params, 48 kHz studio speech, zero `espeak-ng`, `uroman` frontend) — **completing all 22 official Eighth Schedule Indian languages in clean studio quality:**\n- `mni-rasa-nano` (`mni-nano`, Manipuri / Meitei, 2.31 UTMOS)\n- `brx-rasa-nano` (`brx-nano`, Bodo, 2.98 UTMOS)\n- `sat-rasa-nano` (`sat-nano`, Santali, 2.39 UTMOS)\n- **288 new zero-eSpeak MMS long-tail voices (`CC-BY-NC-4.0`, non-commercial)** sharing the existing `761 KB` `universal-mms-s128` DSP vocoder from `voices-v7` (`~180 KB` per language frontend; `287` zero-WASM browser-ready + `1` Python `uroman` voice `guk-nano`).\nAll 291 voices verified E2E in Python (`291/291` passed) and all 287 browser voices verified E2E in Node.js (`sanotts-web 0.9.0`). Contact: `ashish@ampixa.com`.",
+            "within_24_hours": true
+          },
+          "stars_total": 1289,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Ampixa/sanoTTS"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Ampixa/sanoTTS/releases/tag/voices-v8"
+            }
+          ],
+          "signal": "Релиз · 30.12.2026, версия `voices-v8`. Релиз voices-v8 добавил 291 голос, включая три студийных индийских Rasa и 288 MMS-голосов, все проверены end-to-end."
+        },
+        {
+          "repository": "langfuse/langfuse",
+          "category": "Наблюдаемость LLM-агентов",
+          "summary": "Открытая платформа наблюдаемости и evals для AI-агентов на OpenTelemetry: трейсы, стоимость, оценки, промпты.",
+          "change": "В v4.107.0 добавлена копия одного трейса в JSON и шаринг фильтров дашборда через URL, плюс переход по трейсам клавишами J и K.",
+          "use_case": "Самому развернуть Langfuse и сравнить трейсы MCP-вызовов агента, чтобы найти самые дорогие шаги.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0",
+            "date": "2026-12-29T16:04:48Z",
+            "version": "v4.107.0",
+            "prerelease": false,
+            "notes": "## What's Changed\n* ci(model-price-audit): allow platform.openai.com for OpenAI pricing sources by @hassiebp in https://github.com/langfuse/langfuse/pull/22635\n* fix(web): jump to the next trace with J and K by @nkabardin in https://github.com/langfuse/langfuse/pull/22916\n* test(worker): drop misleading compileTemplateString regex error test by @nkabardin in https://github.com/langfuse/langfuse/pull/22950\n* chore(web): replace tRPC OTel middleware with an in-house span middleware by @niklassemmler in https://github.com/langfuse/langfuse/pull/22859\n* fix(web): skip the signed test URL for keyless S3 blob storage by @niklassemmler in https://github.com/langfuse/langfuse/pull/22992\n* chore(web): remove the WithoutTracing tRPC procedure variants by @niklassemmler in https://github.com/langfuse/langfuse/pull/22860\n* ci(sdk-api-spec): keep langfuse-js lockfile unchanged in generated PRs by @hassiebp in https://github.com/langfuse/langfuse/pull/22988\n* feat(web): copy a single trace as JSON by @nkabardin in https://github.com/langfuse/langfuse/pull/22913\n* test(worker): drop redundant compileTemplateString variable-at-end test by @nkabardin in https://github.com/langfuse/langfuse/pull/22996\n* chore(worker): retire the Stripe meter backup export by @Steffen911 in https://github.com/langfuse/langfuse/pull/22899\n* feat(dashboards): fixed widget time buckets and a saved default range (LFE-15800) by @nkabardin in https://github.com/langfuse/langfuse/pull/22284\n* feat(web): share dashboard filters in the URL by @nkabardin in https://github.com/langfuse/langfuse/pull/22997\n* refactor(worker): group trace and session dispatch under eventsDispatch/ by @marliessophie in https://github.com/langfuse/langfuse/pull/22888\n* fix(dashboards): restore h-full height on classic dashboard widgets by @nkabardin in https://github.com/langfuse/langfuse/pull/23010\n* refactor(query-ast): read closed ",
+            "within_24_hours": true
+          },
+          "stars_total": 39225,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/langfuse/langfuse"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/langfuse/langfuse/releases/tag/v4.107.0"
+            }
+          ],
+          "signal": "Релиз · 29.12.2026, версия `v4.107.0`. В v4.107.0 добавлена копия одного трейса в JSON и шаринг фильтров дашборда через URL, плюс переход по трейсам клавишами J и K."
+        },
+        {
+          "repository": "pulumi/pulumi",
+          "category": "IaC и инженерные агенты",
+          "summary": "Инфраструктура как код на обычных языках программирования с провайдерами для облаков, Kubernetes и других платформ.",
+          "change": "В v3.284.0 исправлено: конфиг secret-шаблонов в pulumi new шифруется, значения конфигурации стека больше не пишутся в verbose-логи policy-паков, файл из импорта создаётся с owner-only правами.",
+          "use_case": "Дать агенту генерировать код инфраструктуры на Go или Python и проверять секреты через pulumi preview.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/pulumi/pulumi/releases/tag/v3.284.0",
+            "date": "2026-12-30T03:10:54Z",
+            "version": "v3.284.0",
+            "prerelease": false,
+            "notes": "## 3.284.0 (2026-12-29)\n### Bug Fixes\n- [cli/config] Improve the error for object config values in `Pulumi.yaml` that are not nested under `value` [#26207](https://github.com/pulumi/pulumi/pull/26207)\n- [cli] Fix root-anchored .gitignore patterns being ignored on Windows when publishing policy packs and templates [#26333](https://github.com/pulumi/pulumi/pull/26333)\n- [auto/python] Fix `import_stack` leaving its temporary state file on disk when the import fails [#26336](https://github.com/pulumi/pulumi/pull/26336)\n- [cli/import] Create the file written by `pulumi import --generate-resources` with owner-only permissions [#26337](https://github.com/pulumi/pulumi/pull/26337)\n- [cli/policy] Stop writing stack configuration values to verbose logs when configuring policy packs [#26338](https://github.com/pulumi/pulumi/pull/26338)\n- [sdk/go] Fix prerequisites for environment variables using a custom store [#26350](https://github.com/pulumi/pulumi/pull/26350)\n- [sdk/go] Fix `env.JoinStore` values iterator yielding nothing on reuse and racing under concurrent iteration [#26353](https://github.com/pulumi/pulumi/pull/26353)\n- [cli/new] Encrypt secret template config values passed to `pulumi new` with `--config` [#26372](https://github.com/pulumi/pulumi/pull/26372)\n- [cli/import] Wrap secret non-string values in `secret(...)` in code generated by `pulumi import` [#26373](https://github.com/pulumi/pulumi/pull/26373)\n### Miscellaneous\n- [sdk/dotnet] Upgrade dotnet to v3.122.3 [#26376](https://github.com/pulumi/pulumi/pull/26376)",
+            "within_24_hours": true
+          },
+          "stars_total": 26049,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/pulumi/pulumi"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/pulumi/pulumi/releases/tag/v3.284.0"
+            }
+          ],
+          "signal": "Релиз · 30.12.2026, версия `v3.284.0`. В v3.284.0 исправлено: конфиг secret-шаблонов в pulumi new шифруется, значения конфигурации стека больше не пишутся в verbose-логи policy-паков, файл из импорта создаётся с owner-only правами."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "Keven-Crick/hardwire",
+          "minutes": 30,
+          "inputs": "Hardwire локально, пример прошивки ESP32 и виртуальная плата",
+          "action": "Собрать пример в виртуальной плате, включить Logic Analyzer и открыть событие шины",
+          "success": "Агент и Logic Analyzer показывают функцию и строку файла для события или NACK"
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "52759010501"
+}
