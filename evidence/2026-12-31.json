@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2026-12-31T13:39:26+00:00",
+      "window_start": "2026-12-30T13:39:26+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как подключить MCP-сервер наблюдаемости к агенту и проверить его локально до выхода в прод?",
+      "focus_repositories": [
+        "modelcontextprotocol/inspector",
+        "last9/last9-mcp-server",
+        "langfuse/langfuse"
+      ],
+      "search_topics": [
+        "MCP и инженерные агенты",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "MCP inspector in:name,description,readme stars:>=15 pushed:>=2026-12-24",
+        "agent evaluation infrastructure in:name,description,readme stars:>=15 pushed:>=2026-12-24",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-24",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-24",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-24",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-24",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-24"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-24",
+        "topic:python stars:>=15 created:>=2026-12-24"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 106,
+      "verified_count": 61,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "category": "MCP и инженерные агенты",
+          "summary": "Единый пакет для инспекции MCP-серверов в режимах web, CLI, TUI и экспериментального mcpdo.",
+          "change": "Релиз 1.0.10 — security-фикс устаревшей v1: OAuth-креды больше не уходят другому authorization server, если сервер называет новый.",
+          "use_case": "Проверка собственного MCP-сервера в CLI перед подключением к агенту или в CI.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.10",
+            "date": "2026-12-26T01:10:26Z",
+            "version": "1.0.10",
+            "prerelease": false,
+            "notes": "## What's Changed\n### v1.x security fixes\n1.0.10 is a security release for the deprecated v1 line. **v1 reaches end of life on 2027-01-01**, after which it gets no fixes of any kind, including security. Upgrade with `npx @modelcontextprotocol/inspector@v1-latest`, or move to v2 (`@latest`).\n* **An MCP App can no longer take keyboard focus from the Inspector.** Once you have used an Inspector control, an app that takes focus on its own is closed, with a **Reopen app** button. Your first click on an app after using an Inspector control makes it usable again, and the next click reaches it. ([GHSA-xxr8-v7rm-cqp9](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-xxr8-v7rm-cqp9)) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3410\n* **OAuth client credentials stay with their authorization server.** Client credentials, whether entered by hand or registered automatically, are no longer sent to a different authorization server if the MCP server starts naming one. If yours has legitimately moved, clear the OAuth Client ID and enter it again. by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3408\n* **The proxy's blocked-address check covers more IPv6 forms.** Addresses that embed a blocked IPv4 address in the SIIT, 6to4 or IPv4-compatible form are now refused, as the IPv4-mapped and NAT64 forms already were. ([GHSA-2qr3-gwqx-23xc](https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2qr3-gwqx-23xc)) by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3407\n* chore: bump version to 1.0.10 by @cliffhall in https://github.com/modelcontextprotocol/inspector/pull/3412\n## Thanks for helping us improve\nThis release addresses an issue and vulnerabilities reported by these community members. Thank you for taking the time to report them, and to @asleugim for also working out a",
+            "within_24_hours": false
+          },
+          "stars_total": 11606,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/modelcontextprotocol/inspector"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/1.0.10"
+            }
+          ],
+          "signal": "Релиз · 26.12.2026, версия `1.0.10`. Релиз 1.0.10 — security-фикс устаревшей v1: OAuth-креды больше не уходят другому authorization server, если сервер называет новый."
+        },
+        {
+          "repository": "last9/last9-mcp-server",
+          "category": "MCP и инженерные агенты",
+          "summary": "MCP-сервер, дающий агенту доступ к продовой наблюдаемости Last9: логи, метрики, трейсы, алерты и деплои.",
+          "change": "В v0.29.0 события и результаты poll ограничены 32 KB, а курсоры событий подписываются отдельными ключами.",
+          "use_case": "Агент разбирает инцидент, читая реальные метрики и трейсы вместо догадок.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/last9/last9-mcp-server/releases/tag/v0.29.0",
+            "date": "2026-12-31T13:22:42Z",
+            "version": "v0.29.0",
+            "prerelease": false,
+            "notes": "## Changelog\n* 68d57921 Harden log index resolution failures and guidance (#873)\n* ef28bcf6 Keep events/poll results under 32 KB (#978)\n* 67a06129 Merge remote-tracking branch 'origin/main' into release-eng-3529-task-owner\n* 0fc72b0f Merge remote-tracking branch 'origin/main' into release-eng-3532-confirmation-tickets\n* f441c101 Merge remote-tracking branch 'origin/main' into release-eng-3532-confirmation-tickets\n* 5ad1e227 Skip changelog feed links that leave /changelog/ via dot segments (#977)\n* 41672852 chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploghttp (#1079)\n* 0ea95adb chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp (#1081)\n* aa334813 chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp (#1082)\n* f063a779 chore: release v0.29.0 (#1093)\n* 3063d9d5 docs(changelog): add PR number to the task owner entry\n* 9e92d15a docs(changelog): add the PR number to the confirmation entry\n* ad1c31c5 docs(changelog): add the PR number to the cursor entry\n* 172109ca docs(contracts): document versioned MCP Events contract updates (ENG-3463) (#1049)\n* 517938cf feat(apm): add OTel mongodbreceiver and Redis Enterprise variants to get_database_server_metrics (ENG-3505) (#1069)\n* f48913ae feat(change_events): promote summary and flag missing summaries (ENG-3504) (#1068)\n* 2ce42593 feat(config): load signing keys from their own settings\n* f47a4087 feat(events)!: sign cursors and seal webhooks with separate keys\n* 3bc5ca0b feat(events): add events/subscriptions/list and events/test (ENG-3468) (#1055)\n* 03b9b7d6 feat(events): since bootstrap, paused/backoff skip, last9.investigation.completed (ENG-3469) (#1056)\n* da319c03 feat(events): skip change_event dispatcher noise, expose cappedByTokenExpiry, protocol-version hint, webhook docs (ENG-3467) (#1054)\n* 40105bd1 feat(exception-fixer): versioned Exce",
+            "within_24_hours": true
+          },
+          "stars_total": 64,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/last9/last9-mcp-server"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/last9/last9-mcp-server/releases/tag/v0.29.0"
+            }
+          ],
+          "signal": "Релиз · 31.12.2026, версия `v0.29.0`. В v0.29.0 события и результаты poll ограничены 32 KB, а курсоры событий подписываются отдельными ключами."
+        },
+        {
+          "repository": "langfuse/langfuse",
+          "category": "MCP и инженерные агенты",
+          "summary": "Открытая платформа AI-инженерии: шлюз, наблюдаемость агентов, evals и управление промптами на OpenTelemetry.",
+          "change": "В v4.106.0 ingestion сессий сопоставляет session rules и буферизует активность сессии; добавлены тесты отказов MCP по scope.",
+          "use_case": "Трейсинг и оценка MCP-агента на self-hosted инсталляции.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0",
+            "date": "2026-12-27T07:14:49Z",
+            "version": "v4.106.0",
+            "prerelease": false,
+            "notes": "## What's Changed\n* refactor(datasets): decouple web router and tests from dataset service strategy flags by @marliessophie in https://github.com/langfuse/langfuse/pull/22892\n* feat(worker): match session rules and buffer session activity at ingestion by @marliessophie in https://github.com/langfuse/langfuse/pull/22404\n* test(mcp): cover missing-scope and cross-project denials for task reads by @wochinge in https://github.com/langfuse/langfuse/pull/22940\n* test(llm-connections): cover foreign connections and private endpoints in model discovery by @wochinge in https://github.com/langfuse/langfuse/pull/22941\n* test(topics): cover cross-organization access to organization Topics settings by @wochinge in https://github.com/langfuse/langfuse/pull/22939\n* test(evals): add cross-project denial tests for session transcript consumers by @marliessophie in https://github.com/langfuse/langfuse/pull/22921\n* fix(topics): remove the glow behind the scatter dots by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22942\n* fix(topics): faint grain behind the scatter map by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22947\n* feat(topics): add an admin endpoint to roll out built-in facet updates by @LysanderKie in https://github.com/langfuse/langfuse/pull/22904\n* feat(topics): replace the facet update dialog with a one-click button by @LysanderKie in https://github.com/langfuse/langfuse/pull/22946\n* refactor(shared): remove stateful dataset items implementation and strategy helper by @marliessophie in https://github.com/langfuse/langfuse/pull/22893\n* feat(native): return OTel session IDs and weigh rows of sampled sessions by @marliessophie in https://github.com/langfuse/langfuse/pull/22821\n* fix(topics): add facet button opens an empty facet by @nmtrang29 in https://github.com/langfuse/langfuse/pull/22948\n* fix(dashboards): use the Tracing field names in dashboard and",
+            "within_24_hours": false
+          },
+          "stars_total": 39260,
+          "license": "NOASSERTION",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/langfuse/langfuse"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/langfuse/langfuse/releases/tag/v4.106.0"
+            }
+          ],
+          "signal": "Релиз · 27.12.2026, версия `v4.106.0`. В v4.106.0 ingestion сессий сопоставляет session rules и буферизует активность сессии; добавлены тесты отказов MCP по scope."
+        },
+        {
+          "repository": "aws/karpenter-provider-aws",
+          "category": "IaC, Kubernetes и FinOps",
+          "summary": "Автоскейлер узлов Kubernetes: вычисляет ограничения подов и сам провижинит и удаляет ноды.",
+          "change": "LTS-релиз v1.14.6: убран лишний слэш в OCI-пути helm push для Helm v4 и поднят otel/trace для CVE-2026-128085.",
+          "use_case": "Провижининг нод под GPU-поды inference-нагрузок с контролем стоимости.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.14.6",
+            "date": "2026-12-30T17:08:14Z",
+            "version": "v1.14.6",
+            "prerelease": false,
+            "notes": "> **This is a Long-Term Support (LTS) release.** Supported until Jul 2027. See [SUPPORT.md](https://github.com/aws/karpenter-provider-aws/blob/main/SUPPORT.md) for details.\n## Bug Fixes\n- strip the trailing slash from the helm push OCI repo for Helm v4 (release-v1.14.x) (#10080) [#10080](https://github.com/aws/karpenter-provider-aws/pull/10080) ([Derek Frank](https://github.com/aws/karpenter-provider-aws/commit/4aae2e6e96797232e2d16c37d29a2585a2ae508c))\n- bump go.opentelemetry.io/otel/trace to v1.47.0 to address CVE-2026-128085 (release-v1.14.x) (#10096) [#10096](https://github.com/aws/karpenter-provider-aws/pull/10096) ([Derek Frank](https://github.com/aws/karpenter-provider-aws/commit/63448dd8609f63826443040af91b70d6f81f03f3))\n- bump sigs.k8s.io/karpenter to v1.14.5 and backport #10051 to v1.14.x (#10063) [#10063](https://github.com/aws/karpenter-provider-aws/pull/10063) ([Derek Frank](https://github.com/aws/karpenter-provider-aws/commit/b33c556cd22704202c3f4554e445052aaa3287d2))\n## Tests\n- backport e2e fixes to release-v1.14.x (#10055) [#10055](https://github.com/aws/karpenter-provider-aws/pull/10055) ([Drew Sirenko](https://github.com/aws/karpenter-provider-aws/commit/24a932995e69cdb0734eb395c1911afaa02b2a40))",
+            "within_24_hours": true
+          },
+          "stars_total": 7746,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/aws/karpenter-provider-aws"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/aws/karpenter-provider-aws/releases/tag/v1.14.6"
+            }
+          ],
+          "signal": "Релиз · 30.12.2026, версия `v1.14.6`. LTS-релиз v1.14.6: убран лишний слэш в OCI-пути helm push для Helm v4 и поднят otel/trace для CVE-2026-128085."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "modelcontextprotocol/inspector",
+          "minutes": 20,
+          "inputs": "Node.js и локальный тестовый MCP-сервер или демо-сервер на stdin/HTTP.",
+          "action": "Запустить npx @modelcontextprotocol/inspector --cli на тестовом сервере и перечислить инструменты через CLI.",
+          "success": "CLI выводит список инструментов и корректно обрабатывает ответы сервера."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "52974701414"
+}
