@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2027-01-01T14:09:31+00:00",
+      "window_start": "2026-12-31T14:09:31+00:00",
+      "model": "deepseek-flash",
+      "focus": "Выбрать edge- проект с малой зависимостью от облака и подтвердить его в локальном homelab-контуре за 30 минут.",
+      "focus_repositories": [
+        "yuiseki/m5-cardputer-offgrid-tiny-map",
+        "t8y2/motty"
+      ],
+      "search_topics": [
+        "Homelab и edge",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "homelab self-hosted in:name,description,readme stars:>=15 pushed:>=2026-12-25",
+        "Home Assistant edge in:name,description,readme stars:>=15 pushed:>=2026-12-25",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-25",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-25",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-25",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-25",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-25"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-25",
+        "topic:python stars:>=15 created:>=2026-12-25"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 111,
+      "verified_count": 66,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "yuiseki/m5-cardputer-offgrid-tiny-map",
+          "category": "ESP32 и офлайн-навигация",
+          "summary": "Офлайн-векторная карта OpenStreetMap для M5Stack Cardputer с чтением PMTiles с microSD.",
+          "change": "Добавлена поддержка стилей MapLibre и файлов dark.tms и red.tms в папке styles на карте.",
+          "use_case": "Навигация без сети в поле или на объекте, где нет телефона и сервера.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/yuiseki/m5-cardputer-offgrid-tiny-map/releases/tag/v0.3.0",
+            "date": "2027-01-01T13:32:17Z",
+            "version": "v0.3.0",
+            "prerelease": false,
+            "notes": "The map now comes in other colours, and you can bring your own: it takes [MapLibre styles](https://maplibre.org/maplibre-style-spec/).\n| ![default](https://raw.githubusercontent.com/yuiseki/m5-cardputer-offgrid-tiny-map/v0.3.0/images/style-default.en.png) | ![dark](https://raw.githubusercontent.com/yuiseki/m5-cardputer-offgrid-tiny-map/v0.3.0/images/style-dark.en.png) | ![red](https://raw.githubusercontent.com/yuiseki/m5-cardputer-offgrid-tiny-map/v0.3.0/images/style-red.en.png) |\n|:---:|:---:|:---:|\n| `:style default` | `:style dark` | `:style red`, easy on eyes used to the dark |\n**To try it:** update the firmware, copy `dark.tms` and `red.tms` from below to a folder `/styles` on the card, and type `:style dark`. `:style` alone lists what is on the card. No new map file is needed.\n**Your own style:** `tools/make-style.sh my-style.json mine.tms` turns a MapLibre style for OpenMapTiles data into a table of a few kilobytes that the Cardputer can read. It needs a PC with g++. OSM Bright, Liberty, Positron, Dark Matter and MapTiler Basic all convert. Icons, patterns and names other than those of places are left out. See [Map styles](https://github.com/yuiseki/m5-cardputer-offgrid-tiny-map#map-styles).\nEach style keeps its own drawn tiles on the card, so the first look at a place takes a few seconds for each style, and going back is instant.\n**Which file?**\n* `CardputerMaps-0.3.0-full.bin`: first install, flashed at `0x0`. Replaces the firmware and its saved settings.\n* `CardputerMaps-0.3.0-update.bin`: update from an earlier version, flashed at `0x10000`. Keeps your Wi-Fi settings.\n* `dark.tms`, `red.tms`: optional styles, for `/styles` on the card.\nNew here? Put [map.pmtiles](https://z.yuiseki.net/static/m5-cardputer-adv/planet-z0-8/map.pmtiles) (681 MB, the world to zoom 8) on a FAT32 card. For every street on Earth, to zoom 14, see the README.\n**If you are updating fr",
+            "within_24_hours": true
+          },
+          "stars_total": 19,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/yuiseki/m5-cardputer-offgrid-tiny-map"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/yuiseki/m5-cardputer-offgrid-tiny-map/releases/tag/v0.3.0"
+            }
+          ],
+          "signal": "Релиз · 01.01.2027, версия `v0.3.0`. Добавлена поддержка стилей MapLibre и файлов dark.tms и red.tms в папке styles на карте."
+        },
+        {
+          "repository": "Keven-Crick/esp32-space-observatory",
+          "category": "ESP32 и SDR",
+          "summary": "Receive-only прошивка для ESP32-C6, принимающая и декодирующая публичные сигналы спутников и сотовых сетей.",
+          "change": "В новой прошивке вдвое больше спутниковых ячеек в минуту и страница показывает уверенность приёма.",
+          "use_case": "Локальный приём и мониторинг спутниковых сигналов на маломощной плате без усилителя.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/Keven-Crick/esp32-space-observatory/releases/tag/v1.7.0",
+            "date": "2027-01-01T04:11:43Z",
+            "version": "v1.7.0",
+            "prerelease": false,
+            "notes": "# v1.7.0: The Worldwide Observatory Update\n**With the new firmware about twice as many satellite cells per minute, a page that tells you what you are hearing and how sure that is, and an antenna that you can aim by ear.** All of it on the same $6 board, and it still only listens.\n## Update\n```bash\n./scripts/update.sh\n```\nYour settings and your data stay as they are. On Windows, see [Updating on Windows](https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/WINDOWS.md#4-updating-on-windows).\n- **Does it run as a service?** The script restarts it. On a Raspberry Pi 5 the page is back after about half a minute. Then run `scripts/install-service.sh` once more, with the options that you use. Otherwise every restart still loses the last look at satellites.\n- **Flash the new firmware, too. It is worth it:** up to half again as many snapshots per second, depending on the USB port of your computer (see *How we measured that* below). Update first. Then press *Pause* on the page of your observatory, under **Station**, and wait until it says \"The serial port is free for other programs\". That can take half a minute. Open [ListenToSpace.com/#get](https://listentospace.com/#get) in Chrome or Edge, on the computer that the board is plugged into, and press *Flash it from this page*. With our ESP32-S3 it took 8 seconds from choosing the port to \"Done\", nothing had to be unplugged, and the board restarts by itself. Close that tab and press *Resume*. [On the command line](https://github.com/Keven-Crick/esp32-space-observatory/blob/main/README.md#2-flash-it-at-0x0) it works as always. Only on something like a Raspberry Pi 3 it brought nothing more in our simulation: there the computer is the limit, not the board.\n- **You do not have to flash.** The old firmware goes on working, only without what is marked **(new firmware)** below.\nWhen `git` stops, nothing has changed, and",
+            "within_24_hours": true
+          },
+          "stars_total": 784,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/Keven-Crick/esp32-space-observatory"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/Keven-Crick/esp32-space-observatory/releases/tag/v1.7.0"
+            }
+          ],
+          "signal": "Релиз · 01.01.2027, версия `v1.7.0`. В новой прошивке вдвое больше спутниковых ячеек в минуту и страница показывает уверенность приёма."
+        },
+        {
+          "repository": "t8y2/motty",
+          "category": "Homelab и удалённый доступ",
+          "summary": "Нативный SSH/SFTP/порт-форвардинг и VNC/RDP клиент с AI-ассистентом и MCP, в том числе веб-вариант через Docker.",
+          "change": "Добавлены дополнительные режимы безопасности VNC и синхронизация глобального прокси в настройках.",
+          "use_case": "Единое окно доступа к NAS и серверам homelab из нативного приложения или через Docker-образ.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/t8y2/motty/releases/tag/v0.5.24",
+            "date": "2027-01-01T12:33:50Z",
+            "version": "v0.5.24",
+            "prerelease": false,
+            "notes": "## 新功能\n- VNC 支持更多 RealVNC 和 VeNCrypt 安全模式，连接后可查看实际使用的认证与加密方式。\n- Android 设备的监控页可查看资源占用和进程。\n- 同步设置可单独同步全局出站代理，并可设置 WebDAV 和 S3 保留的备份版本数。\n- 全屏远程桌面可从顶部工具栏最小化。\n## 改进\n- 终端的回退字体可从所有已安装字体中选择，方便补齐中日韩字符。\n- 终端路径补全可连续按 Tab 进入只有一个候选项的目录。\n- AMD GPU 监控优先显示产品名称，便于识别设备。\n## 修复\n- 跳板机登录步骤可用已配置的密码应答静态密码提示，并保留交互式验证。\n- 远程容器自动检测能识别由 Podman 提供的 `docker` 兼容命令。\n- 修复部分 X11 转发窗口的重绘与关闭行为。\n- 修复文件预览对长段 ASCII 之后的旧编码文字识别错误，以及编码转换遇到无法表示的字符时丢失后续文字的问题。\n- 修复使用 BusyBox `ps` 的主机上进程列表不可用的问题。\n- 导入 SSH 配置时正确处理 `IdentityFile none`。\n- 修复 Android 文件列表时间受设备时区影响的问题。\n- 通过 SCP 浏览目录时，遇到无权访问的条目仍会显示可读取的文件。\n## 安装\n| 平台 | 包 |\n|---|---|\n| macOS (Apple Silicon) | `motty-0.5.24-darwin-arm64.dmg` |\n| macOS (Intel) | `motty-0.5.24-darwin-amd64.dmg` |\n| Windows (x64) | `motty-0.5.24-windows-amd64-setup.exe` |\n| Windows (ARM64) | `motty-0.5.24-windows-arm64-setup.exe` |\n| Linux (x64) | `motty_0.5.24_amd64.deb`、`motty-0.5.24-1.x86_64.rpm`、`motty-0.5.24-linux-amd64.AppImage` |\n| Linux (ARM64) | `motty_0.5.24_arm64.deb`、`motty-0.5.24-1.aarch64.rpm`、`motty-0.5.24-linux-arm64.AppImage` |\nBuilt against vivaui/viva `72b651cce754c19fa4b7e62de4743ed5e58e10f0`.",
+            "within_24_hours": true
+          },
+          "stars_total": 6627,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/t8y2/motty"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/t8y2/motty/releases/tag/v0.5.24"
+            }
+          ],
+          "signal": "Релиз · 01.01.2027, версия `v0.5.24`. Добавлены дополнительные режимы безопасности VNC и синхронизация глобального прокси в настройках."
+        },
+        {
+          "repository": "next-hat/nanocl",
+          "category": "Homelab и оркестрация",
+          "summary": "Оркестратор контейнеров и виртуальных машин на Rust с декларативными Statefile и Docker в роли runtime.",
+          "change": "Появилась команда nanocl vm resize для добавления vCPU и RAM работающей VM без перезапуска.",
+          "use_case": "Самостоятельный homelab: контейнеры, VM, маршрутизация и секреты в одном YAML, версионируемом в Git.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/next-hat/nanocl/releases/tag/nanocl-0.19.0",
+            "date": "2026-12-31T19:26:03Z",
+            "version": "nanocl-0.19.0",
+            "prerelease": false,
+            "notes": "# Changelog\nAll notable changes to this project will be documented in this file.\nThe format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),\nand this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n## [0.19.0] - 2026-12-31\n### Breaking\n- Moving from 0.18 to 0.19 requires recreating the entire cluster from\nStatefiles. Use the 0.19 CLI and daemon together.\n### Added\n- `nanocl vm resize` can add vCPUs and RAM to a running VM without a restart.\nFor example, `nanocl vm resize global.desktop --cpu 4 --memory 2048` requests\na total of 4 vCPUs and 2048 MiB. Reserve capacity with `--max-cpu` and\n`--max-memory` on `vm create` or `vm run`. Memory increases must be multiples\nof 128 MiB. The guest OS may need to bring the new CPUs or memory online.\n- `nanocl vm resize KEY --disk-size BYTES` grows the boot disk to a total size in bytes.\nExpand partitions and filesystems inside the guest as needed.\n- `nanocl vm resources` shows QEMU allocations, boot limits and whether CPU\nand memory changes will survive a restart. A resize can partially succeed.\nCheck `Persistent` before restarting and retry the same totals if false.\n- `nanocl vm status` reports QEMU execution state, including paused guests.\n`vm stop` and `vm restart` wait for guest shutdown. Expiry of `--timeout`\nnever forces power-off. Use `--force` for immediate power-off.\n- `--cloud-init`, `--cloud-init-user-data` and `--console` on `vm create`,\n`vm run` and `vm patch` control provisioning and browser console access.\n- Paginated configuration history and revision inspection for Cargoes, VMs,\nJobs, and Resources.\n- `nanocl job stop` cancels the current run. `nanocl job runs` lists retained\nexecutions and `--id` shows the selected run's configuration and step results.\n- `nanocl event watch --plain` prints one line per event with the local time,\nreporting node, severity, action, ",
+            "within_24_hours": true
+          },
+          "stars_total": 1007,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/next-hat/nanocl"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/next-hat/nanocl/releases/tag/nanocl-0.19.0"
+            }
+          ],
+          "signal": "Релиз · 31.12.2026, версия `nanocl-0.19.0`. Появилась команда nanocl vm resize для добавления vCPU и RAM работающей VM без перезапуска."
+        },
+        {
+          "repository": "SAMS0N1TE/LakeShark",
+          "category": "ESP32 и handheld SDR",
+          "summary": "Прошивка для ESP32-P4 handheld: SDR-сканеры, LoRa/MeshCore, GPS, поддержка Flipper .sub.",
+          "change": "В библиотеку SUB-GHZ добавлены папки, поиск, сортировка и фильтры, а также импорт .sub с предпросмотром.",
+          "use_case": "Автономный переносной SDR-приёмник с локальной библиотекой сигналов без ПК.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/SAMS0N1TE/LakeShark/releases/tag/v3.7.2",
+            "date": "2027-01-01T14:03:09Z",
+            "version": "v3.7.2",
+            "prerelease": false,
+            "notes": "# LakeShark 3.7.2\nFor every T-Display-P4 (AMOLED or TFT, SX1262 or LR2021). Update from UPDATE on the board, or install over USB-C from terminalbay.com.\n**New**\n- SAVED in SUB-GHZ is a library with folders, search, sorting, filters and favorites, shown as tiles or rows.\n- IMPORT takes a folder on the card or a .zip of Flipper .sub files and lists the contents before it copies anything.\n- Flipper key files open with their protocol and key. 19 fixed-code formats can be sent.\n- REMOTES builds a custom remote from saved signals, with your own names, colors and layout.\n- SAVE AS names a capture and picks its folder.\n- READ starts listening when it opens.\n- FALLS, SUB-GHZ, DIGI, METERS, FOX, COMPASS and SWEEP borrow a radio that another app is using and give it back when they close.\n- Lists with small rows follow a held finger and have an OPEN key.\n- DISSECT 1.3.0 in STORE has projects with groups and notes, and a file manager.\n**Fixed**\n- The send view stays on screen until it is closed.\n- READ keeps triggering after a noisy start, and it keeps remotes whose codes are not 24 bits long.\n- SUB-GHZ sends on the SX1262 keep steady pulse timing.\n- A change made just before an app closes is saved.\n- DISSECT names the app that holds the radio while it waits for it.\n- DISSECT reads OOK remotes that leak carrier between pulses, and sends recordings at the rate they were made.\n- One back swipe goes back.\n- FILES opens an entry with one tap, and folders with hundreds of files no longer slow it down.\n- Upright pages on the TFT use the space on both sides of the camera.\n- FALLS opens on the receiver that is already running.\n- A transfer error on a USB dongle no longer restarts the board.\n**Known limits**\n- Rolling-code files open for viewing and cannot be sent.\n- A few upright TFT pages, SWEEP, DIGI and STORE among them, still start below the camera.\n- FALLS live view on the SX1262 dra",
+            "within_24_hours": true
+          },
+          "stars_total": 344,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/SAMS0N1TE/LakeShark"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/SAMS0N1TE/LakeShark/releases/tag/v3.7.2"
+            }
+          ],
+          "signal": "Релиз · 01.01.2027, версия `v3.7.2`. В библиотеку SUB-GHZ добавлены папки, поиск, сортировка и фильтры, а также импорт .sub с предпросмотром."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "yuiseki/m5-cardputer-offgrid-tiny-map",
+          "minutes": 25,
+          "inputs": "M5Stack Cardputer, FAT32 microSD, файл map.pmtiles и релизные dark.tms и red.tms.",
+          "action": "Прошить full-бинарь, скопировать стили в /styles, ввести :style dark и :gps fake haneda.",
+          "success": "Карта отрисовывается в тёмной теме, метка на Ханэда помечена как sim."
+        },
+        {
+          "repository": "t8y2/motty",
+          "minutes": 20,
+          "inputs": "Docker на сервере homelab и SSH-доступ к тестовому Linux-хосту.",
+          "action": "Поднять веб-сборку из Docker-образа, открыть SSH-сессию и SFTP к тестовому хосту, добавить порт-форвард.",
+          "success": "Сессия, файловый панель и форвард работают в одном окне браузера."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "53149666446"
+}
