@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "timezone": "Europe/Kyiv",
+  "editions": [
+    {
+      "observed_at": "2027-01-02T12:47:45+00:00",
+      "window_start": "2027-01-01T12:47:45+00:00",
+      "model": "deepseek-flash",
+      "focus": "Как быстро проверить новый edge-стек: ESP32-устройства и self-hosted сервисы в homelab.",
+      "focus_repositories": [
+        "fdivitto/FabGL2",
+        "t8y2/motty",
+        "homeframe/homeframe"
+      ],
+      "search_topics": [
+        "Homelab и edge",
+        "ESP32"
+      ],
+      "priority_topics": [
+        "ESP32"
+      ],
+      "queries": [
+        "homelab self-hosted in:name,description,readme stars:>=15 pushed:>=2026-12-26",
+        "Home Assistant edge in:name,description,readme stars:>=15 pushed:>=2026-12-26",
+        "ESP32 ESP-IDF in:name,description,readme stars:>=15 pushed:>=2026-12-26",
+        "ESP32 ESPHome in:name,description,readme stars:>=15 pushed:>=2026-12-26",
+        "ESP32 Matter in:name,description,readme stars:>=15 pushed:>=2026-12-26",
+        "ESP32 GNSS stars:>=3 in:name,description,readme pushed:>=2026-12-26",
+        "ESP32 GPS tracker stars:>=3 in:name,description,readme pushed:>=2026-12-26"
+      ],
+      "github_topic_queries": [
+        "topic:awesome stars:>=15 created:>=2026-12-26",
+        "topic:python stars:>=15 created:>=2026-12-26"
+      ],
+      "trending": [
+        "https://github.com/trending?since=daily",
+        "https://github.com/trending/go?since=daily",
+        "https://github.com/trending?since=weekly"
+      ],
+      "candidate_count": 112,
+      "verified_count": 73,
+      "limitations": [],
+      "projects": [
+        {
+          "repository": "fdivitto/FabGL2",
+          "category": "ESP32 и embedded",
+          "summary": "Библиотека графики, звука и терминала для ESP32 как компонент ESP-IDF: VGA, PS/2, GUI, эмуляторы.",
+          "change": "Добавлены FabTouch, FabBASIC, пять эмуляторов и Web Flasher для установки приложений из браузера.",
+          "use_case": "Собрать ретро-терминал на ESP32 с VGA-выводом и клавиатурой PS/2.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/fdivitto/FabGL2/releases/tag/v2.2.0",
+            "date": "2027-01-02T12:43:41Z",
+            "version": "v2.2.0",
+            "prerelease": false,
+            "notes": "FabGL2 2.2.0 adds **FabTouch**, a new touch user interface, **FabBASIC**, a structured BASIC with its IDE, five new emulators and apps to learn assembly, play MIDI files and recognize chords. More than half of the apps now run on ESP32-S3 boards too, and all of them can be installed from the browser with the new **Web Flasher**.\n## Installation\n```\nidf.py add-dependency \"fdivitto/fabgl^2.2.0\"\n```\nor start from one of the apps:\n```\nidf.py create-project-from-example \"fdivitto/fabgl:FabBASIC\"\n```\nWithout ESP-IDF: connect the board with USB and open the [Web Flasher](https://www.fabglib.org/flasher/) (Chrome or Edge).\n- Documentation and user guide: https://www.fabglib.org\n- [FabGL2 Tutorial](https://github.com/fdivitto/FabGL2/blob/main/docs/tutorial/FabGL2_Tutorial.pdf) (PDF)\n- [FabBASIC Manual](https://github.com/fdivitto/FabGL2/blob/main/docs/fabbasic/FabBASIC_Manual.pdf) (PDF, [Italian](https://github.com/fdivitto/FabGL2/blob/main/docs/fabbasic/FabBASIC_Manuale.pdf))\n- [CPU Simulator Manual](https://github.com/fdivitto/FabGL2/blob/main/docs/cpusimulator/CPUSimulator_Manual.pdf) (PDF, [Italian](https://github.com/fdivitto/FabGL2/blob/main/docs/cpusimulator/CPUSimulator_Manuale.pdf))\n- [SongPlayer Tutorial](https://github.com/fdivitto/FabGL2/blob/main/docs/songplayer/SongPlayer_Tutorial.pdf) (PDF, [Italian](https://github.com/fdivitto/FabGL2/blob/main/docs/songplayer/SongPlayer_Tutorial_it.pdf))\n- [FabTouch Reference](https://github.com/fdivitto/FabGL2/blob/main/docs/fabtouch/FabTouch_Reference.pdf) (PDF)\n- Community: [Facebook group](https://www.facebook.com/groups/1140890122094049)\n## New apps\n**Emulators**\n- [AppleII](https://github.com/fdivitto/FabGL2/tree/main/apps/Emulators/AppleII): Apple II Plus, IIe and IIe Enhanced, with a free ROM and 12 programs included, disk images (dsk, po, 2mg, nib, woz).\n- [AtariST](https://github.com/fdivitto/FabGL2/tree/main/apps/Emu",
+            "within_24_hours": true
+          },
+          "stars_total": 34,
+          "license": "GPL-3.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/fdivitto/FabGL2"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/fdivitto/FabGL2/releases/tag/v2.2.0"
+            }
+          ],
+          "signal": "Релиз · 02.01.2027, версия `v2.2.0`. Добавлены FabTouch, FabBASIC, пять эмуляторов и Web Flasher для установки приложений из браузера."
+        },
+        {
+          "repository": "t8y2/motty",
+          "category": "Homelab и удалённый доступ",
+          "summary": "Нативный SSH/SFTP-клиент с порт-форвардингом, VNC/RDP и AI-ассистентом, также запускается в браузере через Docker.",
+          "change": "Добавлена возможность сохранять пароль для зашифрованного SSH-ключа и просматривать сохранённые пароли в хранилище.",
+          "use_case": "Управлять NAS и домашними серверами из одного окна без отдельного браузерного терминала.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/t8y2/motty/releases/tag/v0.5.25",
+            "date": "2027-01-02T06:02:44Z",
+            "version": "v0.5.25",
+            "prerelease": false,
+            "notes": "## 新功能\n- 粘贴加密 SSH 私钥时可以保存口令，也可以在密钥库查看已保存的口令。\n- 提供适用于 Windows 7 SP1 x64（需安装 KB2670838）的 SSH 便携包，从发布页手动更新。\n## 改进\n- 导入 WinSCP 时保留受支持的 FTP 和 FTPS 站点及其加密设置。\n- 导入 WindTerm 和 XPipe 会话时保留本地私钥路径，认证时仍可尝试默认密钥。\n## 修复\n- 终端补全保留 `~/` 路径的分隔符，在 `env` 变量赋值后不再提示 `env` 选项。\n- 终端不再把识别到的交互程序提示符当作 Shell 命令补全或记入命令历史。\n- 修复部分终端粘贴内容导致粘贴边界识别错误的问题。\n- 修复透明终端滚动条挡住窗口缩放边缘的问题。\n- 修复 Windows 上通过 SFTP 压缩上传时未遵循服务器默认文件权限的问题。\n- 修复 YMODEM 接收时因数据开始信号丢失而卡住的问题。\n- 导入 Xterminal 主机时保留多行备注，导入 JSON 命令片段列表时保留后台运行设置与主机绑定。\n- 修复重启后切换工作区时 AI 助手可能显示模型设置卡片的问题，以及部分路径下无法导入 cc-switch 数据库的问题。\n- 修复导入主机表格和读取 AI 附件时，部分 Excel 单元格中的转义字符显示错误的问题。\n- 修复带标签的 YAML 多行文本在格式化时缩进错误的问题。\n- Linux 安装包不再注册为 Markdown 文件处理程序。\n## 安装\n| 平台 | 包 |\n|---|---|\n| macOS (Apple Silicon) | `motty-0.5.25-darwin-arm64.dmg` |\n| macOS (Intel) | `motty-0.5.25-darwin-amd64.dmg` |\n| Windows (x64) | `motty-0.5.25-windows-amd64-setup.exe` |\n| Windows (ARM64) | `motty-0.5.25-windows-arm64-setup.exe` |\n| Windows 7 (x64) | `motty-0.5.25-windows-amd64-win7.zip` |\n| Linux (x64) | `motty_0.5.25_amd64.deb`、`motty-0.5.25-1.x86_64.rpm`、`motty-0.5.25-linux-amd64.AppImage` |\n| Linux (ARM64) | `motty_0.5.25_arm64.deb`、`motty-0.5.25-1.aarch64.rpm`、`motty-0.5.25-linux-arm64.AppImage` |\nBuilt against vivaui/viva `90a2ea35b9b939cb523e87537b47ba0868df334b`.",
+            "within_24_hours": true
+          },
+          "stars_total": 7249,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/t8y2/motty"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/t8y2/motty/releases/tag/v0.5.25"
+            }
+          ],
+          "signal": "Релиз · 02.01.2027, версия `v0.5.25`. Добавлена возможность сохранять пароль для зашифрованного SSH-ключа и просматривать сохранённые пароли в хранилище."
+        },
+        {
+          "repository": "homeframe/homeframe",
+          "category": "Homelab и Home Assistant",
+          "summary": "Настенные, планшетные и ТВ-экраны для Home Assistant с комнатными досками и уведомлениями.",
+          "change": "Гостевые и детские аккаунты получили ограничение только своими досками, а PIN на настенных экранах теперь считает попытки.",
+          "use_case": "Вывести календарь, свет и уведомление о звонке на общий кухонный экран.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/homeframe/homeframe/releases/tag/v0.6.0",
+            "date": "2027-01-02T12:38:13Z",
+            "version": "v0.6.0",
+            "prerelease": false,
+            "notes": "The phone apps are real apps now: your own tabs, favorites on the Home Screen,\nFace ID or a fingerprint for your PIN, sending a photo, and home or away. Also\nnew: a first setup that gets one screen working, games other people made,\nphotos on a Samsung Frame, room controls over any TV app, a meal plan and a\nheating schedule, a guest staying over, and the admin in Swedish.\nThree things change by themselves: someone's own phone app opens with tabs\ninstead of a board, a Guest's or Kid's account opens only its own boards, and\nwrong PINs on a wall screen now make it wait. The security changes come first.\n### Security\n- **Finishing setup fills \"Names this server answers to\".** It uses\nthe names you and your paired screens have reached it by, and the Done step\nshows them with a link to change them. The list applies at once, without a\nrestart. While it is empty, Home lists it as still to finish.\n- **The first account on a new server needs its setup code from\noutside the home network.** Until the first account exists, the server\nprints a one-time setup code in its log (`docker logs homeframe`). From a\nhome-network address, or through Home Assistant, the first-account form\nworks as before; from anywhere else it asks for the code. The install\nguides now say to make the account right after starting, and not to open the\nport to the internet before then.\n- **A Guest's or a Kid's account opens only its own boards.** That is\nthe guest board, the board an admin gave them (and their away board), and\nthe boards those lead to. Any other board's address shows \"This board isn't\nyours to open\". A Guest, on any board or screen, is no longer sent the state\nof a lock, the alarm, a garage door or a gate, in the board or in its states.\n- **PINs on wall screens are counted per screen and per house.** Every\nplace a screen takes an adult's PIN (its controls, the basic page, chores and\nrewards, the i",
+            "within_24_hours": true
+          },
+          "stars_total": 84,
+          "license": "Apache-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/homeframe/homeframe"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/homeframe/homeframe/releases/tag/v0.6.0"
+            }
+          ],
+          "signal": "Релиз · 02.01.2027, версия `v0.6.0`. Гостевые и детские аккаунты получили ограничение только своими досками, а PIN на настенных экранах теперь считает попытки."
+        },
+        {
+          "repository": "franzenhof/universal-weather-node",
+          "category": "ESP32 и метео-шлюз",
+          "summary": "Прошивка для Heltec LoRa 32, принимающая датчики Ecowitt, Bresser, TFA и Davis и передающая данные в Home Assistant.",
+          "change": "Добавлена высота облачной базы в футах для метрической станции, исправлен подсчёт дождя за сегодня и вчера.",
+          "use_case": "Заменить облачный шлюз погодной станции локальным приёмником на 868 МГц с MQTT.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/3.0.11",
+            "date": "2027-01-02T11:34:54Z",
+            "version": "3.0.11",
+            "prerelease": false,
+            "notes": "**Updating:** *Install now* (*Settings → System → Firmware update check*) or install `universal-weather-node-3.0.11.bin` by hand; all settings and data stay. For the Heltec V3 (and a V4 on this line). New functions come in [4.2.6](https://github.com/franzenhof/universal-weather-node/releases/tag/4.2.6) for the Heltec V4.\n**New**\n- **Cloud base in feet** on a metric station (#26).\n**Fixed**\n- **Records, *Rain per day*:** *Today* and *Yesterday* show the day totals.\n- **Status page:** the update check state is translated.\nDetails: [CHANGELOG](https://github.com/franzenhof/universal-weather-node/blob/3.x/CHANGELOG.md#3011).",
+            "within_24_hours": true
+          },
+          "stars_total": 47,
+          "license": "CERN-OHL-P-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/franzenhof/universal-weather-node"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/franzenhof/universal-weather-node/releases/tag/3.0.11"
+            }
+          ],
+          "signal": "Релиз · 02.01.2027, версия `3.0.11`. Добавлена высота облачной базы в футах для метрической станции, исправлен подсчёт дождя за сегодня и вчера."
+        },
+        {
+          "repository": "andrei-staicu/picolinux",
+          "category": "Edge-устройства",
+          "summary": "Linux 6.12, нативно работающий на Raspberry Pi Pico 2 W без PSRAM и SD-карты.",
+          "change": "Добавлены Tailscale, WireGuard, Bluetooth BLE, уведомления notify и потоковое обновление пакетов.",
+          "use_case": "Поднять маленький SSH-узел с MQTT и уведомлениями на микроконтроллере в домашней сети.",
+          "verified_signal": {
+            "kind": "release",
+            "url": "https://github.com/andrei-staicu/picolinux/releases/tag/v1.16",
+            "date": "2027-01-02T12:35:59Z",
+            "version": "v1.16",
+            "prerelease": true,
+            "notes": "**Public beta.** Files, settings and packages stay when you update. For the Raspberry Pi Pico 2 W, not for the Pi 3, 4 or 5.\nThis version joins the board to other things. [How each part works, and what has been tried where](https://github.com/andrei-staicu/picolinux/blob/main/docs/connections.md)\n**From anywhere.** `pkg install tailscale`, `tailscale up`: open the address that it shows, and the board is in your tailnet. `ssh` then works from every device of yours, without an open port. This is an unofficial, small client written for this board, not made or supported by Tailscale Inc. It needs about 150 KB of memory while it runs.\n**A VPN.** `pkg install wireguard` takes the `.conf` file of a VPN service, of your router or of a server of yours.\n**Bluetooth.** `pkg install bluetooth`: who is near, readings of BTHome thermometers, the board as such a sensor for Home Assistant, and a line from a telephone to your program or to the command line, after six digits that the board shows. Low Energy only.\n**Messages.** `pkg install notify`, then `notify \"The oven is hot\"` out of any script: Discord, Telegram, ntfy, a webhook or e-mail. `mail`, in the system, sends letters with attachments.\n**A folder of your computer, on the board.** `folder ana@mac.local:Documents /root/mac`, over SSH.\n**Small updates.** From this version on, `update` fetches only what has changed. To come here it still needs the whole file, once.\n**Also new**\n- Settings on the desktop has a second page, Connections, with buttons for all of this\n- `stats` and `settings`: libraries for PicoLyne programs of your own\n- Programs of packages need about 36 KB less memory each while they run\n**Fixed**\n- `\"$(command)\"` in quotes fell apart at blanks when it was the argument of a command\n- a long paste could stop the input of a terminal for ever\n- long lines: `input()` of PicoLyne cut them after 127 bytes\n- files in `/",
+            "within_24_hours": true
+          },
+          "stars_total": 137,
+          "license": "GPL-2.0",
+          "sources": [
+            {
+              "label": "Репозиторий",
+              "url": "https://github.com/andrei-staicu/picolinux"
+            },
+            {
+              "label": "Релиз",
+              "url": "https://github.com/andrei-staicu/picolinux/releases/tag/v1.16"
+            }
+          ],
+          "signal": "Релиз · 02.01.2027, предрелиз `v1.16`. Добавлены Tailscale, WireGuard, Bluetooth BLE, уведомления notify и потоковое обновление пакетов."
+        }
+      ],
+      "practical_checks": [
+        {
+          "repository": "fdivitto/FabGL2",
+          "minutes": 25,
+          "inputs": "ESP32-S3 или ESP32 с USB, Chrome или Edge для Web Flasher и пример FabBASIC из документации.",
+          "action": "В браузере открыть Web Flasher, прошить пример FabBASIC и подключить VGA-вывод либо просмотреть вывод в поддерживаемом режиме.",
+          "success": "Прошивка устанавливается без ESP-IDF, приложение запускается и показывает интерактивный экран FabBASIC."
+        },
+        {
+          "repository": "franzenhof/universal-weather-node",
+          "minutes": 20,
+          "inputs": "Heltec WiFi LoRa 32 V4, антенна 868 МГц, USB-C и тестовые данные датчика Ecowitt или Bresser.",
+          "action": "Прошить factory-bin через web.esphome.io, подключиться к веб-дашборду и добавить брокер MQTT Home Assistant.",
+          "success": "Датчик виден в локальном дашборде и публикует значения в указанный MQTT-топик без облачного шлюза."
+        }
+      ]
+    }
+  ],
+  "version": 1,
+  "workflow_run_id": "53299479684"
+}
